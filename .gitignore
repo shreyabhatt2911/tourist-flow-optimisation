@@ -1,0 +1,19 @@
+# Data: City Card data must never be committed
+*.csv
+*.parquet
+*.nc
+data/
+
+# Secrets
+*key*.txt
+.env
+.streamlit/secrets.toml
+
+# Python and tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
