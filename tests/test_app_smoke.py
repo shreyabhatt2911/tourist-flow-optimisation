@@ -1,0 +1,43 @@
+"""The dashboard must render end to end on the sample data without any exception."""
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from tests.conftest import REPO_ROOT, SAMPLE_CSV
+
+
+@pytest.fixture(scope="module")
+def app():
+    assert SAMPLE_CSV.is_file(), "run scripts/make_synthetic_data.py first"
+    return AppTest.from_file(str(REPO_ROOT / "app.py"), default_timeout=120).run()
+
+
+def test_app_renders_without_errors(app):
+    assert not app.exception, [e.value for e in app.exception]
+    assert not app.error, [e.value for e in app.error]
+    assert len(app.tabs) == 4
+
+
+def test_app_offers_every_venue(app):
+    location_pickers = [box for box in app.selectbox if len(box.options) > 50]
+    assert location_pickers, "expected a venue selector"
+    assert all(len(box.options) == 109 for box in location_pickers)
+
+
+def test_app_survives_a_manual_weather_scenario(app):
+    toggle = next(t for t in app.toggle if "KNMI" in t.label)
+    toggle.set_value(False).run()
+    assert not app.exception, [e.value for e in app.exception]
+    toggle.set_value(True).run()
+    assert not app.exception, [e.value for e in app.exception]
+
+
+def test_missing_data_shows_a_message_instead_of_crashing(monkeypatch, tmp_path):
+    monkeypatch.setenv("TFO_DATA_PATH", str(tmp_path / "missing.csv"))
+    import streamlit as st
+
+    st.cache_resource.clear()
+    broken = AppTest.from_file(str(REPO_ROOT / "app.py"), default_timeout=120).run()
+    st.cache_resource.clear()
+    assert not broken.exception, [e.value for e in broken.exception]
+    assert any("could not be loaded" in e.value for e in broken.error)
