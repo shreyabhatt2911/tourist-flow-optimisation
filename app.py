@@ -1,30 +1,54 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.graph_objects as go
+import logging
+
 import folium
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
 from folium.plugins import HeatMap
 from streamlit_folium import st_folium
-from settings import location_info
-from datetime import datetime
 
-# Algorithm service import
+from tourist_flow import config
+from tourist_flow import weather as tf_weather
+from tourist_flow.data import DataError, build_city_data, load_visits
+from tourist_flow.recommend import recommend
+
+logger = logging.getLogger(__name__)
+
+# Filled in by _init_city() right after st.set_page_config (see below).
+CITY = None
+ALGO_AVAILABLE = False
 ALGO_ERROR = None
-try:
-    import algorithm_service as algo
-    ALGO_AVAILABLE = True
-except ImportError as e:
-    ALGO_AVAILABLE = False
-    ALGO_ERROR = str(e)
-    algo = None
 
-# Google Maps API key
-GOOGLE_MAPS_KEY = None
-try:
-    with open('google_key.txt', 'r') as f:
-        GOOGLE_MAPS_KEY = f.read().strip()
-except FileNotFoundError:
-    pass
+# Optional: only needed for the Google Maps view. Read from the environment,
+# a .env file or Streamlit secrets (see tourist_flow/config.py).
+GOOGLE_MAPS_KEY = config.get_google_maps_api_key()
+
+
+@st.cache_resource(show_spinner="Loading visit data...")
+def _load_city():
+    """Load the visits and precompute all lookups once per server process."""
+    return build_city_data(load_visits())
+
+
+@st.cache_data(ttl=config.WEATHER_CACHE_TTL_S, show_spinner=False)
+def _live_weather(lat, lon):
+    """Latest KNMI weather, refreshed at most every few minutes."""
+    return tf_weather.get_live_weather(lat, lon)
+
+
+def _init_city():
+    global CITY, ALGO_AVAILABLE, ALGO_ERROR
+    try:
+        CITY = _load_city()
+        ALGO_AVAILABLE = True
+    except DataError as exc:
+        ALGO_ERROR = str(exc)
+
+
+def _fraction(value):
+    """Clamp a value to 0-1 for st.progress."""
+    return float(min(max(value, 0.0), 1.0))
 
 
 # --- UI Helpers ---
@@ -79,22 +103,22 @@ def get_dominant_factor(scores, weights):
 
 def get_all_locations():
     """Get all unique locations."""
-    if ALGO_AVAILABLE and algo.df is not None:
-        return sorted(algo.df['LOCATIE'].unique().tolist())
+    if ALGO_AVAILABLE and CITY.visits is not None:
+        return sorted(CITY.locations)
     return []
 
 
 def get_crowd_pressure(hour):
     """Calculate crowd pressure for districts at a given hour."""
-    if not ALGO_AVAILABLE or algo.df is None:
+    if not ALGO_AVAILABLE or CITY.visits is None:
         return pd.DataFrame()
     
     # Get unique districts
-    districts = algo.df['STADSDEEL'].dropna().unique().tolist()
+    districts = list(CITY.districts)
     
     results = []
     for district in districts:
-        pressure = algo.pressure_lookup.get((district, hour), 0.0)
+        pressure = CITY.pressure_lookup.get((district, hour), 0.0)
         load = int(pressure * 50)
         
         if pressure > 1.5:
@@ -116,11 +140,11 @@ def get_crowd_pressure(hour):
 
 def get_location_crowd_data(hour):
     """Get crowd/traffic data for all locations at a given hour."""
-    if not ALGO_AVAILABLE or algo.time_profile is None:
+    if not ALGO_AVAILABLE or CITY.time_profile is None:
         return pd.DataFrame()
     
-    hour_data = algo.time_profile[algo.time_profile['HOUR'] == hour].copy()
-    result = hour_data.merge(algo.coords, on='LOCATIE', how='left')
+    hour_data = CITY.time_profile[CITY.time_profile['HOUR'] == hour].copy()
+    result = hour_data.merge(CITY.coords, on='LOCATIE', how='left')
     result = result.rename(columns={
         'Latitude': 'lat',
         'Longitude': 'lon',
@@ -150,16 +174,16 @@ def get_quiet_locations(hour, threshold=0.3):
 
 def get_hourly_pressure_trend():
     """Get avg city-wide pressure for each hour (0-23)."""
-    if not ALGO_AVAILABLE or algo.pressure_lookup is None:
+    if not ALGO_AVAILABLE or CITY.pressure_lookup is None:
         return pd.DataFrame({'Hour': range(24), 'Pressure': [0.0]*24, 'Load': [0]*24})
     
     results = []
-    districts = algo.df['STADSDEEL'].dropna().unique().tolist() if algo.df is not None else []
+    districts = list(CITY.districts)
     
     for hour in range(24):
         pressures = []
         for district in districts:
-            p = algo.pressure_lookup.get((district, hour), 0.0)
+            p = CITY.pressure_lookup.get((district, hour), 0.0)
             pressures.append(p)
         
         avg_pressure = np.mean(pressures) if pressures else 1.0
@@ -226,15 +250,15 @@ def get_city_metrics(hour):
 
 def get_top_locations_in_district(district, hour, n=3):
     """Get n busiest locations in a district."""
-    if not ALGO_AVAILABLE or algo.df is None or algo.time_profile is None:
+    if not ALGO_AVAILABLE or CITY.visits is None or CITY.time_profile is None:
         return []
 
-    district_locs = algo.df[algo.df['STADSDEEL'] == district]['LOCATIE'].unique()
+    district_locs = CITY.locations_by_district.get(district, ())
     traffic_data = []
     for loc in district_locs:
-        loc_data = algo.time_profile[
-            (algo.time_profile['LOCATIE'] == loc) &
-            (algo.time_profile['HOUR'] == hour)
+        loc_data = CITY.time_profile[
+            (CITY.time_profile['LOCATIE'] == loc) &
+            (CITY.time_profile['HOUR'] == hour)
         ]
         if len(loc_data) > 0 and 'traffic_norm' in loc_data.columns:
             traffic = loc_data['traffic_norm'].values[0]
@@ -254,15 +278,15 @@ def get_top_locations_in_district(district, hour, n=3):
 
 def get_all_locations_in_district(district, hour):
     """Get all locations in a district, sorted by traffic."""
-    if not ALGO_AVAILABLE or algo.df is None or algo.time_profile is None:
+    if not ALGO_AVAILABLE or CITY.visits is None or CITY.time_profile is None:
         return []
 
-    district_locs = algo.df[algo.df['STADSDEEL'] == district]['LOCATIE'].unique()
+    district_locs = CITY.locations_by_district.get(district, ())
     traffic_data = []
     for loc in district_locs:
-        loc_data = algo.time_profile[
-            (algo.time_profile['LOCATIE'] == loc) &
-            (algo.time_profile['HOUR'] == hour)
+        loc_data = CITY.time_profile[
+            (CITY.time_profile['LOCATIE'] == loc) &
+            (CITY.time_profile['HOUR'] == hour)
         ]
         if len(loc_data) > 0 and 'traffic_norm' in loc_data.columns:
             traffic = loc_data['traffic_norm'].values[0]
@@ -339,10 +363,16 @@ def get_swap_recommendations(start_loc, hour=14, k=5, travel_mode="walk",
 
     diversity_lambda = 0.9 - (mix_variety_pct / 100) * 0.6
 
+    # In live mode the sidebar stores the current KNMI weather in the session.
+    if weather_override is None:
+        weather_override = st.session_state.get('live_weather_data') or None
+
     try:
-        result = algo.recommend(
+        result = recommend(
+            CITY,
             start_loc=start_loc,
             hour=hour,
+            month=config.now_local().month,
             w_rel=w_rel,
             w_nov=w_nov,
             w_time=w_time,
@@ -368,7 +398,8 @@ def get_swap_recommendations(start_loc, hour=14, k=5, travel_mode="walk",
         result['reason'] = reasons
         return result
         
-    except Exception as e:
+    except Exception:
+        logger.exception("Recommendation failed for %s", start_loc)
         return pd.DataFrame()
 
 
@@ -377,9 +408,9 @@ def get_impact_metrics(adoption_rate):
     max_potential = 25
     avg_reduction = (adoption_rate / 100) * max_potential
 
-    if ALGO_AVAILABLE and algo.df is not None:
-        total_transactions = len(algo.df)
-        date_range = (algo.df['DATUM'].max() - algo.df['DATUM'].min()).days
+    if ALGO_AVAILABLE and CITY.visits is not None:
+        total_transactions = CITY.n_visits
+        date_range = (CITY.date_max - CITY.date_min).days
         if date_range > 0:
             avg_daily_visitors = total_transactions / date_range
         else:
@@ -387,7 +418,7 @@ def get_impact_metrics(adoption_rate):
 
         tourists_redirected = int(avg_daily_visitors * (adoption_rate / 100) * 0.3)
 
-        district_counts = algo.df['STADSDEEL'].value_counts()
+        district_counts = CITY.district_visits
         if not district_counts.empty:
             top_improved = district_counts.idxmax()
         else:
@@ -490,6 +521,9 @@ def get_capacity_status(capacity_pct):
 
 # Page config
 st.set_page_config(page_title="Amsterdam Tourist Flow", layout="wide", page_icon="🗺️")
+_init_city()
+if not ALGO_AVAILABLE:
+    st.error(f"The visit data could not be loaded. {ALGO_ERROR}")
 
 # --- Sidebar ---
 st.sidebar.header("🎛️ Configuration")
@@ -504,7 +538,7 @@ use_current_time = st.sidebar.toggle(
 )
 
 if use_current_time:
-    global_hour = datetime.now().hour
+    global_hour = config.now_local().hour
     st.sidebar.caption(f"📍 Current time: {global_hour}:00")
 else:
     global_hour = st.sidebar.slider(
@@ -548,7 +582,7 @@ if use_live_weather:
     if ALGO_AVAILABLE:
         try:
             with st.spinner("Connecting to KNMI..."):
-                weather_data = algo.get_live_weather_knmi("Rijksmuseum")
+                weather_data = _live_weather(*config.CITY_CENTER)
 
             temp = weather_data.get("Temperature_C", 15)
             rain = weather_data.get("Rain_mm", 0)
@@ -556,7 +590,7 @@ if use_live_weather:
             visibility = weather_data.get("Visibility_m", 10000)
             gust = weather_data.get("Gust_kmh", wind)
             is_sunny = weather_data.get("Is_Sunny", False)
-            source = weather_data.get("Source", "Unknown")
+            source = weather_data.get("source", "Unknown")
             station = weather_data.get("KNMI_Station", "Unknown")
 
             if rain > 0.5:
@@ -590,8 +624,8 @@ if use_live_weather:
             | ☀️ **Sunshine** | **{"Yes" if is_sunny else "No"}** |
             """)
 
-            if source == "Fail-safe":
-                st.sidebar.warning("⚠️ API Connection Failed - Using Backup Data")
+            if source == tf_weather.SOURCE_FALLBACK:
+                st.sidebar.warning("⚠️ Live weather unavailable - showing neutral conditions")
             else:
                 st.sidebar.caption(f"📡 Source: KNMI Live (Stn {station})")
 
@@ -624,25 +658,34 @@ else:
         "❄️ Winter":     {"temp": -2, "rain": 0.0, "wind": 10, "visibility": 15000, "gust": 20, "sunny": True},
     }
 
-    selected_scenario = st.sidebar.selectbox("📋 Quick Preset", list(presets.keys()))
+    slider_defaults = {'man_temp': 15, 'man_rain': 0.0, 'man_wind': 10,
+                       'man_vis': 10000, 'man_gust': 15, 'man_sunny': False}
+    for state_key, default in slider_defaults.items():
+        st.session_state.setdefault(state_key, default)
 
-    if selected_scenario != "Custom":
-        vals = presets[selected_scenario]
-        st.session_state['man_temp'] = vals['temp']
-        st.session_state['man_rain'] = vals['rain']
-        st.session_state['man_wind'] = vals['wind']
-        st.session_state['man_vis'] = vals['visibility']
-        st.session_state['man_gust'] = vals['gust']
-        st.session_state['man_sunny'] = vals['sunny']
+    def _apply_weather_preset():
+        """Copy a preset into the sliders once, when the preset is picked."""
+        vals = presets.get(st.session_state.get('weather_preset'))
+        if vals:
+            st.session_state['man_temp'] = vals['temp']
+            st.session_state['man_rain'] = vals['rain']
+            st.session_state['man_wind'] = vals['wind']
+            st.session_state['man_vis'] = vals['visibility']
+            st.session_state['man_gust'] = vals['gust']
+            st.session_state['man_sunny'] = vals['sunny']
 
-    manual_temp = st.sidebar.slider("🌡️ Temp (°C)", -5, 35, key='man_temp', value=15)
-    manual_rain = st.sidebar.slider("🌧️ Rain (mm/h)", 0.0, 20.0, key='man_rain', value=0.0)
-    manual_wind = st.sidebar.slider("💨 Wind (km/h)", 0, 60, key='man_wind', value=10)
+    selected_scenario = st.sidebar.selectbox(
+        "📋 Quick Preset", list(presets.keys()), key='weather_preset', on_change=_apply_weather_preset
+    )
+
+    manual_temp = st.sidebar.slider("🌡️ Temp (°C)", -5, 35, key='man_temp')
+    manual_rain = st.sidebar.slider("🌧️ Rain (mm/h)", 0.0, 20.0, key='man_rain')
+    manual_wind = st.sidebar.slider("💨 Wind (km/h)", 0, 60, key='man_wind')
 
     with st.sidebar.expander("🔬 Advanced Weather"):
-        manual_vis = st.slider("👁️ Visibility (m)", 100, 20000, key='man_vis', value=10000, step=500)
-        manual_gust = st.slider("🌬️ Gusts (km/h)", 0, 80, key='man_gust', value=15)
-        manual_sunny = st.toggle("☀️ Sunshine", key='man_sunny', value=False)
+        manual_vis = st.slider("👁️ Visibility (m)", 100, 20000, key='man_vis', step=500)
+        manual_gust = st.slider("🌬️ Gusts (km/h)", 0, 80, key='man_gust')
+        manual_sunny = st.toggle("☀️ Sunshine", key='man_sunny')
 
     weather_params = {
         "Temperature_C": manual_temp,
@@ -755,7 +798,7 @@ with tab1:
     st.header("📊 City-Wide Crowd Overview")
     st.caption("Real-time visitor distribution across Amsterdam for operational decision-making")
 
-    selected_hour = st.session_state.get('global_selected_hour', datetime.now().hour)
+    selected_hour = st.session_state.get('global_selected_hour', config.now_local().hour)
     control_row = st.columns([1, 2])
 
     with control_row[0]:
@@ -888,13 +931,13 @@ with tab1:
                     showlegend=False
                 )
                 
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 
                 # Peak warning caption
                 if peak_hours:
                     peak_str = ", ".join([f"{h}:00" for h in sorted(peak_hours)])
                     if selected_hour in peak_hours:
-                        st.warning(f"⚠️ **Peak time right now!** Consider visiting quieter districts.")
+                        st.warning("⚠️ **Peak time right now!** Consider visiting quieter districts.")
                     elif selected_hour < min(peak_hours):
                         st.caption(f"📌 Peak expected at {peak_str}")
             
@@ -985,7 +1028,7 @@ with tab2:
             all_locations = get_all_locations()
             
             # Get global time from sidebar
-            swap_hour = st.session_state.get('global_selected_hour', datetime.now().hour)
+            swap_hour = st.session_state.get('global_selected_hour', config.now_local().hour)
 
             # Filters row
             filter_col1, filter_col2 = st.columns([1, 2])
@@ -1268,15 +1311,15 @@ Estimated number of tourists who will follow these recommendations daily, based 
                                 """)
                                 nudge_type = "Opportunity"
                         else:
-                            st.info("""
+                            st.info(f"""
                             **🎨 Similarity & Social Proof Nudge**
                             
-                            *"Tourists who loved {0} also enjoyed this!"*
+                            *"Tourists who loved {start_location} also enjoyed this!"*
                             
                             **Psychology:** The **social proof principle** suggests we follow others' 
                             choices when uncertain. By highlighting that similar tourists made this 
                             choice, we reduce decision anxiety and increase acceptance.
-                            """.format(start_location))
+                            """)
                             nudge_type = "Social Proof"
                     
                     with st.container(border=True):
@@ -1309,7 +1352,7 @@ Estimated number of tourists who will follow these recommendations daily, based 
                         
                         # Confidence meter
                         confidence = int(top_rec.get('NormalizedScore', 0))
-                        st.progress(confidence / 100, f"Recommendation Strength: {confidence}%")
+                        st.progress(_fraction(confidence / 100), f"Recommendation Strength: {confidence}%")
                     
                     with st.expander("🔬 Algorithm Transparency", expanded=False):
                         st.markdown("**How did the system decide this?**")
@@ -1349,7 +1392,7 @@ Estimated number of tourists who will follow these recommendations daily, based 
                             margin=dict(l=0, r=0, t=10, b=30),
                             xaxis=dict(range=[0, 1])
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                         
                         # Weight explanation
                         st.caption("""
@@ -1375,7 +1418,7 @@ with tab3:
     st.caption("Interactive map showing real-time crowd density across Amsterdam")
 
     # Get global time from sidebar
-    map_hour = st.session_state.get('global_selected_hour', datetime.now().hour)
+    map_hour = st.session_state.get('global_selected_hour', config.now_local().hour)
 
     # Map Controls Row
     control_cols = st.columns([1, 1, 1, 1, 1])
@@ -1463,7 +1506,7 @@ with tab3:
                     clean_key = GOOGLE_MAPS_KEY.strip() if GOOGLE_MAPS_KEY else ""
 
                     if not clean_key:
-                        st.warning("⚠️ Google Maps API key not found. Check `google_key.txt`.")
+                        st.warning("⚠️ Google Maps API key not found. Set GOOGLE_MAPS_API_KEY (see README).")
                     elif crowd_data.empty:
                         st.warning("No crowd data available for this hour.")
                     else:
@@ -1792,18 +1835,20 @@ def create_hourly_impact_chart(adoption_rate):
 with tab4:
     st.header("📈 Projected Impact Analysis")
     st.caption("Measure the projected effect of visitor redistribution on Amsterdam's neighborhoods")
+    st.warning("Illustrative estimates — not yet backed by simulation. "
+               "The figures on this tab come from fixed formulas, not from measured results.")
 
     # Info box with adoption context
     st.info(f"""
     **Current Model: {adoption_rate}% Adoption Rate**
     This shows projected impact if {adoption_rate}% of tourists follow recommendations.
-    Maximum potential reduction at 100% adoption: ~25% (based on research).
+    Assumed maximum reduction at 100% adoption: ~25% (an assumption, not a measured result).
     """)
 
     if ALGO_AVAILABLE:
         try:
             # Get global time from sidebar
-            impact_hour = st.session_state.get('global_selected_hour', datetime.now().hour)
+            impact_hour = st.session_state.get('global_selected_hour', config.now_local().hour)
 
             # Filters row
             filter_cols = st.columns([2, 2, 2])
@@ -1897,7 +1942,7 @@ with tab4:
 
                         with col1:
                             st.caption("BEFORE")
-                            st.progress(before_pct / 100)
+                            st.progress(_fraction(before_pct / 100))
                             st.markdown(f":{before_color}[{before_pct}% - {before_status}]")
 
                         with col2:
@@ -1905,7 +1950,7 @@ with tab4:
 
                         with col3:
                             st.caption("AFTER")
-                            st.progress(after_pct / 100)
+                            st.progress(_fraction(after_pct / 100))
                             st.markdown(f":{after_color}[{after_pct}% - {after_status}]")
 
                         # Summary metrics
@@ -1927,7 +1972,7 @@ with tab4:
                             _, color = get_capacity_status(capacity_pct)
 
                             st.markdown(f"**{loc_name}**")
-                            st.progress(capacity_pct / 100)
+                            st.progress(_fraction(capacity_pct / 100))
                             st.markdown(f":{color}[{capacity_pct}% capacity]")
                             st.caption(f"+~{est_gain} visitors expected")
             else:
@@ -1940,12 +1985,12 @@ with tab4:
             with chart_col1:
                 st.subheader("🏙️ District Comparison")
                 before_after_fig = create_before_after_chart(comparison)
-                st.plotly_chart(before_after_fig, use_container_width=True)
+                st.plotly_chart(before_after_fig, width="stretch")
 
             with chart_col2:
                 st.subheader("🕐 Impact by Hour")
                 hourly_fig = create_hourly_impact_chart(adoption_rate)
-                st.plotly_chart(hourly_fig, use_container_width=True)
+                st.plotly_chart(hourly_fig, width="stretch")
 
             if view_mode == "Detailed":
                 st.divider()
@@ -1968,7 +2013,7 @@ with tab4:
 
                         with detail_cols[0]:
                             st.markdown(f"**Capacity:** {row['Before']:.0f}% → {row['After']:.0f}%")
-                            st.progress(improvement / 35, text=f"↓ {improvement:.1f}% reduction")
+                            st.progress(_fraction(improvement / 35), text=f"↓ {improvement:.1f}% reduction")
 
                         with detail_cols[1]:
                             before_color = "🔴" if row['Before'] >= 75 else "🟡" if row['Before'] >= 50 else "🟢"

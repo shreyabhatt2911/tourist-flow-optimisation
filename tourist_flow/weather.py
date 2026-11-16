@@ -21,7 +21,7 @@ import logging
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 import requests
@@ -266,7 +266,7 @@ class Observations:
 #: fx / gff = wind gust (m/s), vv = horizontal visibility (m),
 #: ss = sunshine duration within the 10-minute interval (minutes, 0-10).
 _KNMI_VARIABLES = ("ta", "tx", "R1H", "pr", "ff", "fx", "gff", "vv", "ss")
-_KNMI_EPOCH = datetime(1950, 1, 1, tzinfo=timezone.utc)  # "seconds since 1950-01-01"
+_KNMI_EPOCH = datetime(1950, 1, 1, tzinfo=UTC)  # "seconds since 1950-01-01"
 _MS_TO_KMH = 3.6
 
 
@@ -385,7 +385,7 @@ def weather_at(obs: Observations, lat: float, lon: float, *, now: datetime | Non
     Returns :func:`fallback_weather` when the observation is older than
     ``config.WEATHER_MAX_AGE_MINUTES`` or when temperature, rain and wind are all unavailable.
     """
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     age_minutes = (now - obs.observed_at).total_seconds() / 60.0
     if age_minutes > config.WEATHER_MAX_AGE_MINUTES:
         return fallback_weather(f"latest KNMI observation is {age_minutes:.0f} minutes old")
