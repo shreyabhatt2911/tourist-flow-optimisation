@@ -1,4 +1,13 @@
-# This file contains shared constants for the project
+"""Venue reference data: the single copy of ``location_info`` plus name normalisation.
+
+``location_info`` maps a *normalised* venue name to its coordinates and whether it is an
+indoor or outdoor attraction. The raw City Card export uses underscores instead of spaces
+(``Van_Gogh_museum``); :func:`normalize_location_name` is the one place that converts them.
+"""
+
+from __future__ import annotations
+
+DEFAULT_VENUE_TYPE = "Indoor"  # venues missing from ``location_info`` are treated as indoor
 
 location_info = {
     "Rijksmuseum": {"coords": [52.359997, 4.885219], "type": "Indoor"},
@@ -113,5 +122,31 @@ location_info = {
 }
 
 
-#Extra shared info
-DISTRICT_NAMES = ['Centrum', 'Noord', 'West', 'Zuid', 'Oost', 'Nieuw-West', 'Zuidoost']
+# Amsterdam's seven city districts (stadsdelen). The data's STADSDEEL column also contains
+# "Algemeen" and surrounding municipalities, so this is reference data, not a filter.
+DISTRICT_NAMES = ["Centrum", "Noord", "West", "Zuid", "Oost", "Nieuw-West", "Zuidoost"]
+
+
+def normalize_location_name(name: str) -> str:
+    """Convert a raw LOCATIE value to the name used throughout the project.
+
+    Underscores become spaces and surrounding whitespace is stripped. Runs of spaces are kept
+    on purpose (``Rent__Event_Volendam`` -> ``Rent  Event Volendam``) because the keys of
+    ``location_info`` contain them.
+    """
+    return name.replace("_", " ").strip()
+
+
+def venue_coords(name: str) -> tuple[float, float] | None:
+    """``(lat, lon)`` of a venue, or ``None`` when it is not in ``location_info``."""
+    info = location_info.get(name)
+    if info is None:
+        return None
+    lat, lon = info["coords"]
+    return float(lat), float(lon)
+
+
+def venue_type(name: str) -> str:
+    """``"Indoor"`` or ``"Outdoor"``; unknown venues default to ``DEFAULT_VENUE_TYPE``."""
+    info = location_info.get(name)
+    return info["type"] if info is not None else DEFAULT_VENUE_TYPE
