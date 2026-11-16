@@ -21,3 +21,6 @@ venv/
 .pytest_cache/
 .DS_Store
 
+
+# Results computed on the real data stay local until approved for publication
+results/real/
