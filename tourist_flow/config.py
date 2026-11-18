@@ -44,8 +44,9 @@ _LEGACY_KEY_FILES = {
 TIMEZONE = "Europe/Amsterdam"
 
 # --------------------------------------------------------------------------- data
-REQUIRED_COLUMNS = ("CCID_UPPER", "LOCATIE", "DATUM", "STADSDEEL")
-MIN_VALID_DATE = "2019-01-01"  # rows before this date are dropped on load
+REQUIRED_COLUMNS = ("CCID_UPPER", "LOCATIE", "KAARTDUUR", "DATUM", "STADSDEEL")
+MIN_VALID_DATE = "2022-04-01"  # earlier rows are distorted by COVID and dropped on load
+CARD_REUSE_MARGIN_H = 24  # a gap longer than the card's validity plus this means the id was reused
 PRESSURE_CAP = 3.0  # district x hour relative pressure is clipped to [0, PRESSURE_CAP]
 
 # --------------------------------------------------------------------------- recommender defaults

@@ -16,7 +16,7 @@ def test_load_visits_cleans_the_raw_export(raw_frame, visits):
     assert not visits["LOCATIE"].str.contains("_").any()
     assert pd.api.types.is_datetime64_any_dtype(visits["DATUM"])
     assert list(visits.columns)[0] == "CCID_UPPER", "the UTF-8 byte-order mark must not leak into the header"
-    assert len(visits) == len(raw_frame)
+    assert len(visits) == len(raw_frame.drop_duplicates())
 
 
 def test_every_venue_in_the_data_is_known(visits):

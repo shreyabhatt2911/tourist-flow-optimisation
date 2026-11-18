@@ -2,16 +2,17 @@
 
 Two steps, both explicit (nothing happens at import time):
 
-* :func:`load_visits` reads the CSV export and is the ONE place where the raw file is
-  cleaned (BOM, timestamp parsing, date window, venue-name normalisation).
+* :func:`load_visits` reads the CSV export and :func:`clean_visits` is the ONE place where the
+  rows are cleaned (duplicates, date window, unknown times, reused card ids, districts).
 * :func:`build_city_data` turns the visits into a :class:`CityData`: small per-venue tables
   plus dense arrays, so that a recommendation never has to scan the visits again.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Literal, overload
 
 import numpy as np
 import pandas as pd
@@ -32,13 +33,112 @@ class DataFormatError(DataError, ValueError):
     """The visits CSV exists but is not a usable City Card export."""
 
 
-def load_visits(path: str | Path | None = None) -> pd.DataFrame:
-    """Read and clean the City Card visits CSV.
+UNKNOWN_DISTRICT = "Unknown"  # venues that are not in the venue table
+
+
+@dataclass(frozen=True)
+class CleaningReport:
+    """How many rows each cleaning rule of :func:`clean_visits` affected (counts only)."""
+
+    rows_read: int
+    duplicates_removed: int
+    early_rows_removed: int
+    missing_venue_removed: int
+    time_unknown_marked: int
+    card_ids_split: int
+    """New card ids created because an id was reused."""
+    rows_relabelled: int
+    """Rows whose ``STADSDEEL`` differs from the export after applying the venue table."""
+    rows_unknown_venue: int
+    rows_kept: int
+
+    def as_dict(self) -> dict[str, int]:
+        return asdict(self)
+
+
+def _split_reused_cards(visits: pd.DataFrame) -> tuple[pd.Series, int]:
+    """Card ids with reuse resolved: ``<id>``, ``<id>#2``, ... and the number of new ids.
+
+    A new card starts when the gap to the previous scan exceeds that card's validity
+    (``KAARTDUUR`` hours) plus ``config.CARD_REUSE_MARGIN_H``.
+    """
+    ordered = visits.sort_values(["CCID_UPPER", "DATUM"], kind="stable")
+    by_card = ordered.groupby("CCID_UPPER", sort=False)
+    gap_h = by_card["DATUM"].diff().dt.total_seconds() / 3600
+    validity_h = pd.to_numeric(ordered["KAARTDUUR"], errors="coerce").groupby(ordered["CCID_UPPER"], sort=False).shift()
+    starts_new_card = gap_h > validity_h + config.CARD_REUSE_MARGIN_H
+    sequence = starts_new_card.groupby(ordered["CCID_UPPER"], sort=False).cumsum()
+
+    card_ids = visits["CCID_UPPER"].copy()
+    reused = sequence[sequence > 0]
+    if not reused.empty:
+        card_ids = card_ids.astype(object)
+        card_ids.loc[reused.index] = (
+            ordered.loc[reused.index, "CCID_UPPER"].astype(str) + "#" + (reused + 1).astype(str)
+        )
+    return card_ids, int(starts_new_card.sum())
+
+
+def clean_visits(visits: pd.DataFrame) -> tuple[pd.DataFrame, CleaningReport]:
+    """Apply the cleaning rules, in order, to visits with parsed ``DATUM`` and normalised names.
+
+    1. Drop exact duplicate rows.
+    2. Drop rows before ``config.MIN_VALID_DATE`` (and rows without a venue).
+    3. Mark date-only timestamps (exactly midnight) in the boolean column ``time_unknown``.
+       They still count for daily totals but must be left out of anything hourly.
+    4. Give reused card ids a new id per use (``<id>#2``, ...).
+    5. Replace ``STADSDEEL`` by the venue table's district; the export's label is kept in
+       ``STADSDEEL_RAW``.
+    """
+    rows_read = len(visits)
+    cleaned = visits.drop_duplicates()
+    duplicates_removed = rows_read - len(cleaned)
+
+    in_window = cleaned["DATUM"] >= pd.Timestamp(config.MIN_VALID_DATE)
+    early_rows_removed = int((~in_window).sum())
+    cleaned = cleaned[in_window]
+    has_venue = cleaned["LOCATIE"].notna()
+    missing_venue_removed = int((~has_venue).sum())
+    cleaned = cleaned[has_venue].reset_index(drop=True)
+
+    cleaned["time_unknown"] = cleaned["DATUM"] == cleaned["DATUM"].dt.normalize()
+    cleaned["CCID_UPPER"], card_ids_split = _split_reused_cards(cleaned)
+
+    cleaned["STADSDEEL_RAW"] = cleaned["STADSDEEL"]
+    districts = {name: info["district"] for name, info in location_info.items()}
+    cleaned["STADSDEEL"] = cleaned["LOCATIE"].map(districts).fillna(UNKNOWN_DISTRICT)
+
+    report = CleaningReport(
+        rows_read=rows_read,
+        duplicates_removed=duplicates_removed,
+        early_rows_removed=early_rows_removed,
+        missing_venue_removed=missing_venue_removed,
+        time_unknown_marked=int(cleaned["time_unknown"].sum()),
+        card_ids_split=card_ids_split,
+        rows_relabelled=int((cleaned["STADSDEEL"] != cleaned["STADSDEEL_RAW"]).sum()),
+        rows_unknown_venue=int((cleaned["STADSDEEL"] == UNKNOWN_DISTRICT).sum()),
+        rows_kept=len(cleaned),
+    )
+    return cleaned, report
+
+
+@overload
+def load_visits(path: str | Path | None = None, return_report: Literal[False] = False) -> pd.DataFrame: ...
+@overload
+def load_visits(path: str | Path | None, return_report: Literal[True]) -> tuple[pd.DataFrame, CleaningReport]: ...
+@overload
+def load_visits(*, return_report: Literal[True]) -> tuple[pd.DataFrame, CleaningReport]: ...
+
+
+def load_visits(
+    path: str | Path | None = None, return_report: bool = False
+) -> pd.DataFrame | tuple[pd.DataFrame, CleaningReport]:
+    """Read the City Card visits CSV and clean it with :func:`clean_visits`.
 
     ``path`` defaults to :func:`tourist_flow.config.get_data_path` (``TFO_DATA_PATH``, else the
-    bundled sample dataset). Returns one row per visit with a parsed ``DATUM``, normalised
-    ``LOCATIE`` names (see :func:`tourist_flow.venues.normalize_location_name`) and only rows
-    from ``config.MIN_VALID_DATE`` onwards.
+    bundled sample dataset). Returns one row per visit with a parsed ``DATUM`` and normalised
+    ``LOCATIE`` names (see :func:`tourist_flow.venues.normalize_location_name`); with
+    ``return_report=True``, a ``(visits, CleaningReport)`` tuple.
 
     Raises :class:`DataNotFoundError` or :class:`DataFormatError` with a user-friendly message.
     """
@@ -71,8 +171,8 @@ def load_visits(path: str | Path | None = None) -> pd.DataFrame:
     names = {raw: normalize_location_name(raw) for raw in visits["LOCATIE"].dropna().unique()}
     visits["LOCATIE"] = visits["LOCATIE"].map(names)
 
-    keep = (visits["DATUM"] >= config.MIN_VALID_DATE) & visits["LOCATIE"].notna()
-    return visits[keep].reset_index(drop=True)
+    cleaned, report = clean_visits(visits)
+    return (cleaned, report) if return_report else cleaned
 
 
 @dataclass(frozen=True, eq=False)
@@ -186,7 +286,9 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
     if visits.empty:
         raise DataFormatError("The visits table is empty: there is nothing to build recommendations from.")
 
-    hour = visits["DATUM"].dt.hour.rename("HOUR")
+    # Date-only timestamps say nothing about the hour of the visit.
+    timed = visits[~visits["time_unknown"]] if "time_unknown" in visits.columns else visits
+    hour = timed["DATUM"].dt.hour.rename("HOUR")
     locations = tuple(visits["LOCATIE"].unique())
     index = {loc: i for i, loc in enumerate(locations)}
     n = len(locations)
@@ -203,7 +305,7 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
     locations_by_district = {
         district: tuple(loc for loc in locations if loc2dist.get(loc) == district) for district in districts
     }
-    pressure_lookup = _pressure_lookup(visits, hour)
+    pressure_lookup = _pressure_lookup(timed, hour)
     pressure_by_hour = np.array(
         [
             [pressure_lookup.get((loc2dist.get(loc), h), np.nan) for h in range(scoring.HOURS_PER_DAY)]
@@ -218,7 +320,7 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
     pop_norm = popularity.set_index("LOCATIE")["pop_norm"].reindex(locations).to_numpy()
     novelty = scoring.novelty_scores(popularity).reindex(locations).to_numpy()
 
-    time_profile = visits.groupby(["LOCATIE", hour]).size().reset_index(name="traffic")
+    time_profile = timed.groupby(["LOCATIE", hour]).size().reset_index(name="traffic")
     time_profile["traffic_norm"] = time_profile["traffic"] / time_profile.groupby("LOCATIE")["traffic"].transform("max")
 
     # --- transitions and similarity ---

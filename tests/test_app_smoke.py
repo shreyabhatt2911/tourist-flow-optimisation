@@ -4,6 +4,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from tests.conftest import REPO_ROOT, SAMPLE_CSV
+from tourist_flow.data import load_visits
 
 
 @pytest.fixture(scope="module")
@@ -21,7 +22,8 @@ def test_app_renders_without_errors(app):
 def test_app_offers_every_venue(app):
     location_pickers = [box for box in app.selectbox if len(box.options) > 50]
     assert location_pickers, "expected a venue selector"
-    assert all(len(box.options) == 109 for box in location_pickers)
+    n_venues = load_visits(SAMPLE_CSV)["LOCATIE"].nunique()  # venues with scans in the valid date window
+    assert all(len(box.options) == n_venues for box in location_pickers)
 
 
 def test_app_survives_a_manual_weather_scenario(app):
