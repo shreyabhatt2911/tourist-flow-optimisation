@@ -1,0 +1,110 @@
+name,lat,lon,coord_verified,district,region,category,type,fixed_location,open_hour,close_hour,hours_source
+Rijksmuseum,52.359843,4.885039,true,Zuid,Amsterdam,museum,Indoor,true,9,17,official
+Moco Museum,52.358716,4.881961,true,Zuid,Amsterdam,museum,Indoor,true,9,19,official
+Rembrandt Huis,52.3693692,4.9012497,true,Centrum,Amsterdam,museum,Indoor,true,10,18,official
+Lookout,52.3838564,4.9021028,true,Noord,Amsterdam,attraction,Outdoor,true,11,19,official
+Amsterdam Circle Line,52.3779,4.8995,false,Centrum,Amsterdam,canal_cruise,Outdoor,false,10,18,category_default
+Onze lieve heer op solder,52.3750957,4.8992904,true,Centrum,Amsterdam,museum,Indoor,true,10,18,official
+Stedelijk Museum,52.3579003,4.8798598,true,Zuid,Amsterdam,museum,Indoor,true,10,18,official
+Hortus Botanicus,52.366806,4.9077777,true,Centrum,Amsterdam,zoo_garden,Outdoor,true,10,17,official
+Diamant Museum Amsterdam,52.3594104,4.8825054,true,Zuid,Amsterdam,museum,Indoor,true,10,17,category_default
+De Kat Verfmolen,52.4749894,4.8178602,true,Outside Amsterdam,Zaanstreek,attraction,Outdoor,true,10,18,category_default
+Micropia,52.3668906,4.9126888,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Artis Royal zoo,52.3662382,4.9165461,true,Centrum,Amsterdam,zoo_garden,Outdoor,true,9,17,official
+Museum Van Loon,52.363464,4.8933781,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Huis Willet Holthuysen,52.3656031,4.8990152,true,Centrum,Amsterdam,museum,Indoor,true,10,17,official
+De Oude Kerk,52.3743621,4.8980733,true,Centrum,Amsterdam,church,Indoor,true,10,18,official
+Rederij Lovers,52.3789245,4.8976532,true,Centrum,Amsterdam,canal_cruise,Outdoor,false,10,18,category_default
+NEMO Science Museum,52.3738532,4.9121113,true,Centrum,Amsterdam,museum,Indoor,true,10,18,official
+Amsterdam Tulip Museum,52.3763169,4.8841751,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+This is Holland,52.3842002,4.902329,true,Noord,Amsterdam,attraction,Indoor,true,10,19,official
+Outsider Art Museum,52.3656522,4.9022137,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Amsterdam Museum aan de Amstel,52.3656522,4.9022137,true,Centrum,Amsterdam,museum,Indoor,true,10,17,official
+HART,52.3656522,4.9022137,true,Centrum,Amsterdam,museum,Indoor,true,10,17,official
+Stromma,52.3769495,4.8998343,true,Centrum,Amsterdam,canal_cruise,Outdoor,false,10,18,category_default
+Joods Historisch Museum,52.3671491,4.9037833,true,Centrum,Amsterdam,museum,Indoor,true,11,17,official
+Amsterdam Icebar Xtracold,52.3664159,4.8999753,true,Centrum,Amsterdam,tasting,Indoor,true,12,20,category_default
+Volendams Museum,52.4949006,5.0706758,true,Outside Amsterdam,Volendam-Marken,museum,Indoor,true,10,17,category_default
+Rent  Event Volendam,52.4921363,5.0736148,true,Outside Amsterdam,Volendam-Marken,bike_rental,Outdoor,true,9,18,category_default
+Madame Tussauds Amsterdam,52.3725869,4.8925927,true,Centrum,Amsterdam,attraction,Indoor,true,10,20,official
+Eye Film Institute Netherlands,52.384335,4.900812,true,Noord,Amsterdam,museum,Indoor,true,10,19,official
+Amsterdam Museum,52.3704312,4.8904288,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Heineken Experience,52.3578404,4.891784,true,Zuid,Amsterdam,tasting,Indoor,true,10,20,official
+Yellowbike,52.3761551,4.893994,true,Centrum,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Blue Boat Company,52.3618254,4.8826864,true,Zuid,Amsterdam,canal_cruise,Outdoor,false,10,18,category_default
+A Bike,52.3620991,4.8800566,true,West,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Pijpenkabinet,52.3641246,4.8853385,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Amsterdam Boat Cruises,52.378,4.898,false,Centrum,Amsterdam,canal_cruise,Outdoor,false,10,18,category_default
+Museum van het Nederlands Uurwerk,52.4718222,4.8153227,true,Outside Amsterdam,Zaanstreek,museum,Indoor,true,10,17,category_default
+Zaans Museum,52.4735241,4.8223781,true,Outside Amsterdam,Zaanstreek,museum,Indoor,true,10,17,category_default
+Grachtenmuseum,52.3678921,4.8862198,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Fabrique des Lumieres,52.3861071,4.8721438,true,West,Amsterdam,attraction,Indoor,true,10,18,category_default
+Huis Marseille,52.3676412,4.8848369,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Rembrandts Amsterdam Experience,52.362414,4.883547,true,Centrum,Amsterdam,attraction,Indoor,true,10,18,category_default
+De Nieuwe Kerk,52.3739231,4.8916924,true,Centrum,Amsterdam,church,Indoor,true,10,17,official
+Portugeese Synagoge,52.367534,4.905356,true,Centrum,Amsterdam,church,Indoor,true,11,17,official
+Rijksmuseum Muiderslot,52.3343768,5.071109,true,Outside Amsterdam,Muiden-Pampus,museum,Outdoor,true,10,17,official
+Van Gogh museum,52.358367,4.88109,true,Zuid,Amsterdam,museum,Indoor,true,9,18,official
+Wereldmuseum Tropenmuseum,52.362688,4.9224397,true,Oost,Amsterdam,museum,Indoor,true,10,17,official
+MacBike Amsterdam CS,52.3789674,4.9022391,true,Centrum,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Het Jonge Schaap Houtmolen,52.4761654,4.8165699,true,Outside Amsterdam,Zaanstreek,attraction,Outdoor,true,10,18,category_default
+Wevershuis,52.4734079,4.8198892,true,Outside Amsterdam,Zaanstreek,museum,Indoor,true,10,17,category_default
+MacBike Vondelpark,52.363047,4.877021,true,West,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Houseboat Museum   Woonbootmuseum,52.3701526,4.882602,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Het Scheepvaart museum,52.372005,4.9149527,true,Centrum,Amsterdam,museum,Indoor,true,10,17,official
+National Holocaust Museum,52.3668719,4.9110104,true,Centrum,Amsterdam,museum,Indoor,true,10,17,official
+WIA Walking Tour,52.373,4.893,false,Centrum,Amsterdam,tour,Outdoor,false,,,data
+MacBike Waterlooplein,52.3670614,4.9024542,true,Centrum,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Body Worlds,52.3747535,4.8948907,true,Centrum,Amsterdam,attraction,Indoor,true,10,18,category_default
+NXT Museum,52.3911937,4.9040367,true,Noord,Amsterdam,museum,Indoor,true,11,21,official
+Verzetsmuseum,52.3678083,4.912728,true,Centrum,Amsterdam,museum,Indoor,true,10,17,official
+Oliemolen de Zoeker,52.4760123,4.8175578,true,Outside Amsterdam,Zaanstreek,attraction,Outdoor,true,10,18,category_default
+Rondvaart Haarlem Smidtje,52.3799149,4.6405508,true,Outside Amsterdam,Haarlem,canal_cruise,Outdoor,false,10,18,category_default
+De Zaansche Molen Molenmuseum,52.4788064,4.8138403,true,Outside Amsterdam,Zaanstreek,museum,Indoor,true,10,17,category_default
+Molen van Sloten  Kuiperijmuseum,52.3416012,4.7922698,true,Nieuw-West,Amsterdam,museum,Outdoor,true,10,17,category_default
+DIY Foodie Tour,52.375,4.885,false,Centrum,Amsterdam,tour,Outdoor,false,,,data
+Allard Pierson Museum,52.3688053,4.8930549,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Foam Fotografiemuseum,52.3639884,4.8932631,true,Centrum,Amsterdam,museum,Indoor,true,10,18,official
+Architectuurcentrum Amsterdam,52.3715088,4.9124742,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Amsterdam ArenA Stadiontours,52.314353,4.9428431,true,Zuidoost,Amsterdam,attraction,Indoor,true,10,18,category_default
+De Bonte Hen Oliemolen,52.4780208,4.8132921,true,Outside Amsterdam,Zaanstreek,attraction,Outdoor,true,10,18,category_default
+Luther Museum,52.3655242,4.9088495,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Mokumboot,52.3482699,4.8921987,true,Zuid,Amsterdam,canal_cruise,Outdoor,false,10,18,category_default
+Volendam Marken Express,52.494202,5.07653,true,Outside Amsterdam,Volendam-Marken,ferry,Outdoor,false,,,data
+Red Light Secrets,52.3736461,4.8989754,true,Centrum,Amsterdam,attraction,Indoor,true,10,18,category_default
+Fashion for Good,52.369384,4.891866,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Kuiperij Tiemstra,52.4724853,4.8186404,true,Outside Amsterdam,Zaanstreek,museum,Indoor,true,10,17,category_default
+Tony Chocolonely Super Store,52.3755177,4.8968668,true,Centrum,Amsterdam,other,Indoor,true,,,data
+ARTIS Groote Museum,52.3661497,4.9131288,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+MacBike Oosterdok,52.3762132,4.9065154,true,Centrum,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Multatuli Museum,52.3774872,4.8911258,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Teylermuseum,52.3803526,4.6403433,true,Outside Amsterdam,Haarlem,museum,Indoor,true,10,17,official
+Frans Hals Museum,52.3766062,4.6336897,true,Outside Amsterdam,Haarlem,museum,Indoor,true,11,17,official
+De Drie Fleschjes,52.3743114,4.8923128,true,Centrum,Amsterdam,tasting,Indoor,true,12,20,category_default
+House of Bols,52.3590426,4.8812819,true,Zuid,Amsterdam,tasting,Indoor,true,12,20,category_default
+Fun Forest,52.327316,4.855735,true,Outside Amsterdam,Amstelveen,attraction,Outdoor,true,10,18,category_default
+Forteiland Pampus,52.364766,5.068984,true,Outside Amsterdam,Muiden-Pampus,attraction,Outdoor,true,10,18,category_default
+Embassy of the Free Mind,52.376342,4.8874494,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Naarden Vestingmuseum,52.2924045,5.1598451,true,Outside Amsterdam,Gooi,museum,Outdoor,true,10,17,category_default
+Straat Museum,52.4019462,4.8938542,true,Noord,Amsterdam,museum,Indoor,true,10,17,category_default
+Geelvinck Pianola Museum,52.378619,4.8836352,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+Zaanferry,52.3785,4.899,false,Centrum,Amsterdam,ferry,Outdoor,false,,,data
+Boom Chicago,52.372808,4.879009,true,Centrum,Amsterdam,other,Indoor,true,,,data
+Tsaar Peterhuis,52.4373267,4.823418,true,Outside Amsterdam,Zaanstreek,attraction,Indoor,true,10,18,category_default
+"NEMO ""De Studio""",52.375501,4.9142739,true,Centrum,Amsterdam,other,Indoor,true,,,data
+Cultuurferry,52.378,4.9,false,Centrum,Amsterdam,ferry,Outdoor,false,,,data
+Our House,52.3660776,4.8995135,true,Centrum,Amsterdam,attraction,Indoor,true,10,18,category_default
+Verwey Museum Haarlem,52.3770879,4.6340556,true,Outside Amsterdam,Haarlem,museum,Indoor,true,10,17,category_default
+Het Schip,52.3904885,4.8737264,true,West,Amsterdam,museum,Indoor,true,10,17,category_default
+Zuiderzeemuseum Enkhuizen,52.7037496,5.297174,true,Outside Amsterdam,Enkhuizen,museum,Outdoor,true,10,17,category_default
+Amsterbike,52.3777634,4.9141084,true,Oost,Amsterdam,bike_rental,Outdoor,true,9,18,category_default
+Cobra Museum,52.304012,4.857855,true,Outside Amsterdam,Amstelveen,museum,Indoor,true,10,17,category_default
+DIY Foodie Tour Jordaan,52.376,4.88,false,Centrum,Amsterdam,tour,Outdoor,false,,,data
+The Amsterdam Dungeon,52.3701984,4.892168,true,Centrum,Amsterdam,attraction,Indoor,true,10,18,category_default
+De Dageraad,52.3498616,4.8990404,true,Zuid,Amsterdam,museum,Indoor,true,10,17,category_default
+Yellowbike Noord Tour,52.3761551,4.893994,true,Centrum,Amsterdam,tour,Outdoor,false,,,data
+Museum Tot Zover,52.3460841,4.9383072,true,Oost,Amsterdam,museum,Indoor,true,10,17,category_default
+Singer Laren,52.2595168,5.2223127,true,Outside Amsterdam,Gooi,museum,Indoor,true,10,17,category_default
+Hollandsche Schouwburg,52.3664388,4.911154,true,Centrum,Amsterdam,museum,Indoor,true,10,17,category_default
+De Schoolmeester Molen,52.4679024,4.7866239,true,Outside Amsterdam,Zaanstreek,attraction,Outdoor,true,10,18,category_default
+Vincent meets Rembrandt,52.379629,4.886399,true,Centrum,Amsterdam,attraction,Indoor,true,10,18,category_default

@@ -6,6 +6,8 @@ data/*
 # ...except the synthetic sample dataset, which is generated and safe to share
 !data/sample/
 !data/sample/*.csv
+# ...and the venue reference table, which holds public facts only
+!tourist_flow/venues.csv
 
 # Secrets
 *key*.txt
