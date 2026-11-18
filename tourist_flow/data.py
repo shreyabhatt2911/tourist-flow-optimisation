@@ -234,6 +234,9 @@ class CityData:
     """``(n, n)``: ``[i, j]`` = P(next = j | current = i); 0 when never observed."""
     similarity_matrix: np.ndarray
     """``(n, n)``: :attr:`similarity` on the ``locations`` axis; 0 for venues missing from it."""
+    active_by_day: np.ndarray
+    """``(days, n)``: venue has a scan in the ``config.ACTIVE_WINDOW_DAYS`` days up to that day.
+    Row 0 is the day of :attr:`date_min`."""
 
     @property
     def n_visits(self) -> int:
@@ -245,6 +248,18 @@ class CityData:
         if i is None or np.isnan(self.lat[i]) or np.isnan(self.lon[i]):
             return None
         return float(self.lat[i]), float(self.lon[i])
+
+    def active_mask(self, as_of: object) -> np.ndarray:
+        """Boolean per venue: is it active on the date ``as_of``? All false outside the data."""
+        day = (pd.Timestamp(as_of).normalize() - self.date_min.normalize()).days
+        if 0 <= day < len(self.active_by_day):
+            return self.active_by_day[day]
+        return np.zeros(len(self.locations), dtype=bool)
+
+    def is_active(self, venue: str, date: object) -> bool:
+        """Whether ``venue`` has at least one scan in the 30 days up to and including ``date``."""
+        i = self.index.get(venue)
+        return i is not None and bool(self.active_mask(date)[i])
 
 
 def build_transitions(visits: pd.DataFrame) -> pd.DataFrame:
@@ -290,6 +305,26 @@ def build_transitions(visits: pd.DataFrame) -> pd.DataFrame:
             "gap_h": gap_h[keep].to_numpy(),
         }
     )
+
+
+def activity_table(visits: pd.DataFrame) -> pd.DataFrame:
+    """Venue x calendar month table: ``True`` when the venue has at least one scan that month."""
+    months = visits["DATUM"].dt.to_period("M")
+    table = visits.groupby(["LOCATIE", months]).size().unstack(fill_value=0) > 0
+    every_month = pd.period_range(months.min(), months.max(), freq="M")
+    return table.reindex(columns=every_month, fill_value=False)
+
+
+def _active_by_day(visits: pd.DataFrame, index: dict[str, int]) -> np.ndarray:
+    """``(days, venues)`` rolling activity, running until the window after the last scan has passed."""
+    first = visits["DATUM"].min().normalize()
+    day = (visits["DATUM"].dt.normalize() - first).dt.days.to_numpy()
+    window = config.ACTIVE_WINDOW_DAYS
+    scanned = np.zeros((int(day.max()) + window, len(index)), dtype=np.int64)
+    scanned[day, visits["LOCATIE"].map(index).to_numpy()] = 1
+    running = np.cumsum(scanned, axis=0)
+    before_window = np.vstack([np.zeros((window, len(index)), dtype=np.int64), running[:-window]])
+    return running - before_window > 0
 
 
 def _transition_probabilities(visits: pd.DataFrame) -> pd.DataFrame:
@@ -403,4 +438,5 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
         pressure_by_hour=pressure_by_hour,
         transition_matrix=transition_matrix,
         similarity_matrix=similarity_matrix,
+        active_by_day=_active_by_day(visits, index),
     )

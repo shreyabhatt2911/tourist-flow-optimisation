@@ -125,6 +125,7 @@ def recommend(
     w_dcap: float = config.DEFAULT_WEIGHTS["w_dcap"],
     counters: Counters | None = None,
     weather_override: Mapping | None = None,
+    as_of: object | None = None,
 ) -> pd.DataFrame:
     """Recommend up to ``k`` next venues for a visitor currently at ``start_loc``.
 
@@ -159,6 +160,10 @@ def recommend(
         Weather dict (``Temperature_C``, ``Rain_mm``, ``Wind_kmh``, optionally ``Visibility_m``,
         ``Gust_kmh``, ``Is_Sunny``) — live weather from :mod:`tourist_flow.weather` or a manual
         scenario. ``None`` means neutral weather; this function never fetches anything.
+    as_of:
+        Date to recommend for. Venues without a scan in the 30 days up to this date are not on
+        offer (see :meth:`tourist_flow.data.CityData.is_active`). ``None`` means the last date
+        in the data.
 
     Returns
     -------
@@ -191,8 +196,8 @@ def recommend(
     for venue_type in set(city.venue_types.values()):
         weather_score[city.venue_type == venue_type] = compute_weather_score(weather, venue_type.lower(), month)
 
-    # --- hard filters: not the current venue, within reach, not a top-popularity venue ---
-    eligible = np.ones(n, dtype=bool)
+    # --- hard filters: active, not the current venue, within reach, not a top-popularity venue ---
+    eligible = city.active_mask(city.date_max if as_of is None else as_of).copy()
     if start is not None:
         eligible[start] = False
         dist_km = haversine_km(city.lat[start], city.lon[start], city.lat, city.lon)

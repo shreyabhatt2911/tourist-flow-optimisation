@@ -53,6 +53,12 @@ def city(visits):
     return build_city_data(visits)
 
 
+@pytest.fixture(scope="session")
+def sample_city():
+    """The committed sample dataset, for checks that depend on its three-year span."""
+    return build_city_data(load_visits(SAMPLE_CSV))
+
+
 @pytest.fixture
 def calm_weather():
     return dict(CALM_WEATHER)
