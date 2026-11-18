@@ -96,6 +96,19 @@ def _hour_column(table: np.ndarray, hour: int, default: float) -> np.ndarray:
     return np.full(table.shape[0], default)
 
 
+def _open_on_arrival(city: CityData, hour: int, dist_km: np.ndarray) -> np.ndarray:
+    """Boolean per venue: open at the hour the visitor gets there.
+
+    Venues more than ``config.NEXT_HOUR_ARRIVAL_KM`` away are reached one hour later; an arrival
+    after 23:59 falls outside the day and counts as closed.
+    """
+    arrival = hour + (np.nan_to_num(dist_km, nan=0.0) > config.NEXT_HOUR_ARRIVAL_KM).astype(int)
+    in_day = (arrival >= 0) & (arrival < city.open_by_hour.shape[1])
+    is_open = np.zeros(arrival.shape, dtype=bool)
+    is_open[in_day] = city.open_by_hour[np.flatnonzero(in_day), arrival[in_day]]
+    return is_open
+
+
 def recommend(
     city: CityData,
     start_loc: str,
@@ -138,7 +151,8 @@ def recommend(
         relevance and without a distance limit.
     hour, month:
         Hour of day (0-23) and month (1-12) to recommend for. ``None`` means "now" in
-        ``config.TIMEZONE`` (Europe/Amsterdam), not the server's local time.
+        ``config.TIMEZONE`` (Europe/Amsterdam), not the server's local time. Only venues open
+        when the visitor arrives are offered, so the result is empty when everything is closed.
     w_rel, w_nov, w_time, w_weather:
         Weights of the base score: relevance (where visitors of ``start_loc`` usually go next),
         novelty (less-visited venues), time (quiet at ``hour``) and weather suitability.
@@ -196,7 +210,7 @@ def recommend(
     for venue_type in set(city.venue_types.values()):
         weather_score[city.venue_type == venue_type] = compute_weather_score(weather, venue_type.lower(), month)
 
-    # --- hard filters: active, not the current venue, within reach, not a top-popularity venue ---
+    # --- hard filters: active, open on arrival, not the current venue, in reach, not top-popularity ---
     eligible = city.active_mask(city.date_max if as_of is None else as_of).copy()
     if start is not None:
         eligible[start] = False
@@ -205,6 +219,7 @@ def recommend(
         eligible &= dist_km <= max_km  # unknown coordinates (NaN) are never within reach
     else:
         dist_km = np.full(n, np.nan)
+    eligible &= _open_on_arrival(city, hour, dist_km)
     if top_pct and top_pct > 0:
         eligible &= pop_norm <= city.popularity["pop_norm"].quantile(1 - top_pct)
 

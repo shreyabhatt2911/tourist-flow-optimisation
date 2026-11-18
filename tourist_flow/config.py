@@ -49,6 +49,7 @@ MIN_VALID_DATE = "2022-04-01"  # earlier rows are distorted by COVID and dropped
 MIN_TRANSITION_GAP_MIN = 5  # scans closer together than this are not a move between venues
 MAX_TRANSITION_GAP_H = 4  # scans further apart than this are not one continuous outing
 ACTIVE_WINDOW_DAYS = 30  # a venue is active on a date if it has a scan in this many days up to that date
+MIN_OPEN_HOUR_SHARE = 0.02  # without known hours, a venue is open when the hour holds this share of its scans
 CARD_REUSE_MARGIN_H = 24  # a gap longer than the card's validity plus this means the id was reused
 PRESSURE_CAP = 3.0  # district x hour relative pressure is clipped to [0, PRESSURE_CAP]
 
@@ -56,6 +57,8 @@ PRESSURE_CAP = 3.0  # district x hour relative pressure is clipped to [0, PRESSU
 #: Hard distance cap (km, great-circle) per travel mode. Unknown modes use ``DEFAULT_DISTANCE_CAP_KM``.
 DISTANCE_CAPS_KM = {"walk": 2.0, "bike": 5.0, "transit": 10.0}
 DEFAULT_DISTANCE_CAP_KM = 2.0
+#: Venues further away than this (km) are reached one hour after the request.
+NEXT_HOUR_ARRIVAL_KM = 3.0
 #: Travel mode -> Google Maps ``travelmode`` value.
 GOOGLE_TRAVEL_MODES = {"walk": "walking", "bike": "bicycling", "transit": "transit"}
 

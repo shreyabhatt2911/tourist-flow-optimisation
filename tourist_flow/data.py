@@ -227,7 +227,9 @@ class CityData:
     pop_norm: np.ndarray
     novelty: np.ndarray
     time_score_by_hour: np.ndarray
-    """``(n, 24)``: 1 - traffic_norm; 0 for hours without visits."""
+    """``(n, 24)``: 1 - traffic_norm for open hours; 0 for closed hours."""
+    open_by_hour: np.ndarray
+    """``(n, 24)``: whether the venue is open in that hour (see :func:`_open_by_hour`)."""
     pressure_by_hour: np.ndarray
     """``(n, 24)``: pressure of the venue's district; NaN when unknown."""
     transition_matrix: np.ndarray
@@ -248,6 +250,11 @@ class CityData:
         if i is None or np.isnan(self.lat[i]) or np.isnan(self.lon[i]):
             return None
         return float(self.lat[i]), float(self.lon[i])
+
+    def is_open(self, venue: str, hour: int) -> bool:
+        """Whether ``venue`` is open in ``hour`` (0-23). Unknown venues and other hours: ``False``."""
+        i = self.index.get(venue)
+        return i is not None and 0 <= hour < scoring.HOURS_PER_DAY and bool(self.open_by_hour[i, hour])
 
     def active_mask(self, as_of: object) -> np.ndarray:
         """Boolean per venue: is it active on the date ``as_of``? All false outside the data."""
@@ -313,6 +320,28 @@ def activity_table(visits: pd.DataFrame) -> pd.DataFrame:
     table = visits.groupby(["LOCATIE", months]).size().unstack(fill_value=0) > 0
     every_month = pd.period_range(months.min(), months.max(), freq="M")
     return table.reindex(columns=every_month, fill_value=False)
+
+
+def _open_by_hour(timed: pd.DataFrame, hour: pd.Series, locations: tuple[str, ...]) -> np.ndarray:
+    """``(n, 24)`` opening table: the venue table's hours, else the hours that hold enough scans.
+
+    Without known hours a venue counts as open when the hour holds at least
+    ``config.MIN_OPEN_HOUR_SHARE`` of its scans, so a few stray scans do not open it.
+    """
+    counts = timed.groupby(["LOCATIE", hour]).size().unstack(fill_value=0)
+    counts = counts.reindex(index=list(locations), columns=range(scoring.HOURS_PER_DAY), fill_value=0).to_numpy()
+    totals = counts.sum(axis=1, keepdims=True)
+    shares = np.divide(counts, totals, out=np.zeros(counts.shape, dtype=float), where=totals > 0)
+    table = shares >= config.MIN_OPEN_HOUR_SHARE
+    table[totals[:, 0] == 0] = False
+
+    for i, loc in enumerate(locations):
+        info = location_info.get(loc, {})
+        opens, closes = info.get("open_hour"), info.get("close_hour")
+        if opens is not None and closes is not None:
+            table[i] = False
+            table[i, opens:closes] = True
+    return table
 
 
 def _active_by_day(visits: pd.DataFrame, index: dict[str, int]) -> np.ndarray:
@@ -401,6 +430,8 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
     time_profile = timed.groupby(["LOCATIE", hour]).size().reset_index(name="traffic")
     time_profile["traffic_norm"] = time_profile["traffic"] / time_profile.groupby("LOCATIE")["traffic"].transform("max")
 
+    open_by_hour = _open_by_hour(timed, hour, locations)
+
     # --- transitions and similarity ---
     transition_prob = _transition_probabilities(visits)
     transition_matrix = np.zeros((n, n), dtype=float)
@@ -434,7 +465,8 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
         venue_type=np.array([venue_types[loc] for loc in locations], dtype=object),
         pop_norm=pop_norm,
         novelty=novelty,
-        time_score_by_hour=scoring.time_score_table(time_profile, locations),
+        time_score_by_hour=scoring.time_score_table(time_profile, locations, open_by_hour),
+        open_by_hour=open_by_hour,
         pressure_by_hour=pressure_by_hour,
         transition_matrix=transition_matrix,
         similarity_matrix=similarity_matrix,

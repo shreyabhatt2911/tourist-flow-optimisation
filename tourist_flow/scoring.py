@@ -39,16 +39,18 @@ def novelty_scores(popularity: pd.DataFrame) -> pd.Series:
     return pd.Series(novelty.to_numpy(), index=popularity["LOCATIE"].to_numpy(), name="novelty")
 
 
-def time_score_table(time_profile: pd.DataFrame, locations: Sequence[str]) -> np.ndarray:
+def time_score_table(time_profile: pd.DataFrame, locations: Sequence[str], open_by_hour: np.ndarray) -> np.ndarray:
     """``(n_venues, 24)`` table of quietness: ``1 - traffic / venue's busiest-hour traffic``.
 
-    An hour without any historical visit scores 0: the venue is assumed to be closed then.
+    An open hour without any recorded visit is fully quiet (1). Closed hours score 0, but being
+    closed is decided by ``open_by_hour`` and enforced as a filter in ``recommend``, not here.
     """
     position = {loc: i for i, loc in enumerate(locations)}
-    table = np.zeros((len(locations), HOURS_PER_DAY), dtype=float)
+    table = np.ones((len(locations), HOURS_PER_DAY), dtype=float)
     rows = time_profile["LOCATIE"].map(position).to_numpy()
     hours = time_profile["HOUR"].to_numpy()
     table[rows, hours] = 1.0 - time_profile["traffic_norm"].to_numpy()
+    table[~open_by_hour] = 0.0
     return table
 
 
