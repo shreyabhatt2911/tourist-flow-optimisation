@@ -33,3 +33,9 @@ All counts labelled "real data" are aggregates from the private City Card export
 
 After cleaning: 359,464 cards and 108 venues. No row is labelled `Algemeen` and no venue is missing
 from the table. One venue has scans only before the cutoff, so it drops out of the data.
+
+## 2.3 Transitions (real data)
+
+`build_transitions` keeps 800,587 of 1,472,834 consecutive scan pairs (54.4%), slightly under the
+55-65% the plan expected. The median gap of a kept pair is 1.65 hours. The recommender's transition
+table now uses these moves only, so overnight and long-gap pairs no longer count as "next venue".

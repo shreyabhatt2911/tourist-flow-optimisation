@@ -247,13 +247,56 @@ class CityData:
         return float(self.lat[i]), float(self.lon[i])
 
 
+def build_transitions(visits: pd.DataFrame) -> pd.DataFrame:
+    """Moves between venues: the one definition of "next visit" used across the project.
+
+    A transition is two consecutive scans of the same card on the same calendar day, more than
+    ``config.MIN_TRANSITION_GAP_MIN`` minutes and at most ``config.MAX_TRANSITION_GAP_H`` hours
+    apart, at two different venues, neither with an unknown time.
+
+    Returns one row per transition with columns
+    ``card, date, origin, dest, t_origin, t_dest, gap_h``.
+    """
+    columns = ["CCID_UPPER", "LOCATIE", "DATUM"]
+    has_flag = "time_unknown" in visits.columns
+    ordered = visits[columns + ["time_unknown"] if has_flag else columns].sort_values(
+        ["CCID_UPPER", "DATUM"], kind="stable"
+    )
+    unknown = ordered["time_unknown"].to_numpy(dtype=bool) if has_flag else np.zeros(len(ordered), dtype=bool)
+
+    cards = ordered["CCID_UPPER"].to_numpy()
+    venues = ordered["LOCATIE"].to_numpy()
+    times = ordered["DATUM"].reset_index(drop=True)
+    t_origin, t_dest = times.iloc[:-1].reset_index(drop=True), times.iloc[1:].reset_index(drop=True)
+    gap_h = (t_dest - t_origin).dt.total_seconds() / 3600
+
+    keep = (
+        (cards[:-1] == cards[1:])
+        & (venues[:-1] != venues[1:])
+        & ~unknown[:-1]
+        & ~unknown[1:]
+        & (t_origin.dt.normalize() == t_dest.dt.normalize()).to_numpy()
+        & (gap_h > config.MIN_TRANSITION_GAP_MIN / 60).to_numpy()
+        & (gap_h <= config.MAX_TRANSITION_GAP_H).to_numpy()
+    )
+    return pd.DataFrame(
+        {
+            "card": cards[:-1][keep],
+            "date": t_origin[keep].dt.normalize().to_numpy(),
+            "origin": venues[:-1][keep],
+            "dest": venues[1:][keep],
+            "t_origin": t_origin[keep].to_numpy(),
+            "t_dest": t_dest[keep].to_numpy(),
+            "gap_h": gap_h[keep].to_numpy(),
+        }
+    )
+
+
 def _transition_probabilities(visits: pd.DataFrame) -> pd.DataFrame:
-    """P(next venue | current venue) from each card's consecutive visits."""
-    ordered = visits.sort_values(["CCID_UPPER", "DATUM"])
-    next_location = ordered.groupby("CCID_UPPER")["LOCATIE"].shift(-1)
+    """P(next venue | current venue) from the transitions of :func:`build_transitions`."""
     transitions = (
-        ordered.assign(Next_Location=next_location)
-        .dropna(subset=["Next_Location"])
+        build_transitions(visits)
+        .rename(columns={"origin": "LOCATIE", "dest": "Next_Location"})
         .groupby(["LOCATIE", "Next_Location"])
         .size()
         .reset_index(name="count")
