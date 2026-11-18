@@ -80,6 +80,14 @@ def venue_coords(name: str) -> tuple[float, float] | None:
     return float(lat), float(lon)
 
 
+def venue_area(name: str) -> str | None:
+    """District of an Amsterdam venue, region of any other venue, ``None`` when unknown."""
+    info = location_info.get(name)
+    if info is None:
+        return None
+    return info["region"] if info["district"] == OUTSIDE_AMSTERDAM else info["district"]
+
+
 def venue_type(name: str) -> str:
     """``"Indoor"`` or ``"Outdoor"``; unknown venues default to ``DEFAULT_VENUE_TYPE``."""
     info = location_info.get(name)

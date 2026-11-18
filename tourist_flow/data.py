@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, scoring
-from .venues import DEFAULT_VENUE_TYPE, location_info, normalize_location_name
+from .venues import DEFAULT_VENUE_TYPE, DISTRICT_NAMES, location_info, normalize_location_name, venue_area
 
 
 class DataError(Exception):
@@ -190,7 +190,7 @@ class CityData:
     locations: tuple[str, ...]
     """Venue names in order of first appearance; the axis of every per-venue array."""
     districts: tuple[str, ...]
-    """``STADSDEEL`` values in order of first appearance."""
+    """Areas with visits: Amsterdam's districts first, then the regions outside the city."""
     index: dict[str, int]
     """Venue name -> position in :attr:`locations`."""
 
@@ -208,14 +208,15 @@ class CityData:
 
     # --- lookups ---
     loc2dist: dict[str, str]
-    """Venue -> district (its most frequent ``STADSDEEL``)."""
+    """Venue -> area: its district in Amsterdam, its region elsewhere."""
     locations_by_district: dict[str, tuple[str, ...]]
     venue_types: dict[str, str]
     """Venue -> ``"Indoor"`` / ``"Outdoor"``."""
     pressure_lookup: dict[tuple[str, int], float]
-    """``(district, hour)`` -> relative pressure (visits / district's hourly mean), capped."""
+    """``(area, hour)`` -> scans per day in that hour / the area's mean over its open hours, capped.
+    Only hours in which at least one venue of the area is open have an entry."""
     district_visits: pd.Series
-    """Number of visits per district, most visited first."""
+    """Number of visits per area, most visited first."""
     date_min: pd.Timestamp
     date_max: pd.Timestamp
 
@@ -370,19 +371,33 @@ def _transition_probabilities(visits: pd.DataFrame) -> pd.DataFrame:
     return transitions
 
 
-def _pressure_lookup(visits: pd.DataFrame, hour: pd.Series) -> dict[tuple[str, int], float]:
-    """Relative district pressure per hour: visits / the district's mean over its active hours."""
-    table = visits.groupby(["STADSDEEL", hour]).size().reset_index(name="visitors")
-    district_mean = table.groupby("STADSDEEL")["visitors"].transform("mean")
-    pressure = (table["visitors"] / district_mean).clip(lower=0, upper=config.PRESSURE_CAP)
-    keys = zip(table["STADSDEEL"], table["HOUR"].astype(int))
-    return {key: float(value) for key, value in zip(keys, pressure)}
+def _pressure_lookup(
+    timed: pd.DataFrame,
+    hour: pd.Series,
+    area_of: dict[str, str],
+    locations: tuple[str, ...],
+    open_by_hour: np.ndarray,
+) -> dict[tuple[str, int], float]:
+    """Relative pressure per area and open hour.
 
+    Pressure is the mean number of scans per day in that hour, divided by the area's mean of the
+    same quantity over its open hours (hours in which at least one of its venues is open).
+    """
+    n_days = max(timed["DATUM"].dt.normalize().nunique(), 1)
+    per_day = (timed.groupby([timed["LOCATIE"].map(area_of), hour]).size() / n_days).to_dict()
 
-def _most_frequent_district(visits: pd.DataFrame) -> dict[str, str]:
-    counts = visits.groupby(["LOCATIE", "STADSDEEL"]).size().reset_index(name="n")
-    top = counts.sort_values("n", ascending=False, kind="stable").drop_duplicates("LOCATIE")
-    return dict(zip(top["LOCATIE"], top["STADSDEEL"]))
+    lookup: dict[tuple[str, int], float] = {}
+    for area in dict.fromkeys(area_of.values()):
+        members = [i for i, loc in enumerate(locations) if area_of[loc] == area]
+        open_hours = np.flatnonzero(open_by_hour[members].any(axis=0))
+        if open_hours.size == 0:
+            continue
+        scans_per_day = np.array([per_day.get((area, int(h)), 0.0) for h in open_hours])
+        mean = scans_per_day.mean()
+        pressure = scans_per_day / mean if mean > 0 else np.zeros(open_hours.size)
+        for h, value in zip(open_hours, np.clip(pressure, 0, config.PRESSURE_CAP)):
+            lookup[(area, int(h))] = float(value)
+    return lookup
 
 
 def build_city_data(visits: pd.DataFrame) -> CityData:
@@ -407,12 +422,14 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
     coords = pd.DataFrame({"LOCATIE": locations, "Latitude": lat, "Longitude": lon})
 
     # --- districts ---
-    districts = tuple(visits["STADSDEEL"].dropna().unique())
-    loc2dist = _most_frequent_district(visits)
+    loc2dist = {loc: venue_area(loc) or UNKNOWN_DISTRICT for loc in locations}
+    present = set(loc2dist.values())
+    districts = tuple(d for d in DISTRICT_NAMES if d in present) + tuple(sorted(present - set(DISTRICT_NAMES)))
     locations_by_district = {
-        district: tuple(loc for loc in locations if loc2dist.get(loc) == district) for district in districts
+        district: tuple(loc for loc in locations if loc2dist[loc] == district) for district in districts
     }
-    pressure_lookup = _pressure_lookup(timed, hour)
+    open_by_hour = _open_by_hour(timed, hour, locations)
+    pressure_lookup = _pressure_lookup(timed, hour, loc2dist, locations, open_by_hour)
     pressure_by_hour = np.array(
         [
             [pressure_lookup.get((loc2dist.get(loc), h), np.nan) for h in range(scoring.HOURS_PER_DAY)]
@@ -429,8 +446,6 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
 
     time_profile = timed.groupby(["LOCATIE", hour]).size().reset_index(name="traffic")
     time_profile["traffic_norm"] = time_profile["traffic"] / time_profile.groupby("LOCATIE")["traffic"].transform("max")
-
-    open_by_hour = _open_by_hour(timed, hour, locations)
 
     # --- transitions and similarity ---
     transition_prob = _transition_probabilities(visits)
@@ -457,7 +472,7 @@ def build_city_data(visits: pd.DataFrame) -> CityData:
         locations_by_district=locations_by_district,
         venue_types=venue_types,
         pressure_lookup=pressure_lookup,
-        district_visits=visits["STADSDEEL"].value_counts(),
+        district_visits=visits["LOCATIE"].map(loc2dist).value_counts(),
         date_min=visits["DATUM"].min(),
         date_max=visits["DATUM"].max(),
         lat=lat,

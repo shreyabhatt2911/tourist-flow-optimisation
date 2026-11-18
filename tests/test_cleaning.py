@@ -42,7 +42,7 @@ def test_unknown_times_do_not_enter_hourly_tables():
     cleaned, _ = clean_visits(_frame(rows))
     city = build_city_data(cleaned)
     assert set(city.time_profile["HOUR"]) == {10}
-    assert all(hour == 10 for _, hour in city.pressure_lookup)
+    assert {hour for (_, hour), value in city.pressure_lookup.items() if value > 0} == {10}
 
 
 def test_a_gap_beyond_validity_plus_a_day_starts_a_new_card():
