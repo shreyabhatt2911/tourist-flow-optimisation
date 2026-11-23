@@ -8,6 +8,8 @@ data/*
 !data/sample/*.csv
 # ...and the venue reference table, which holds public facts only
 !tourist_flow/venues.csv
+# ...and the saved venue research (public OSM lookups, no visit data)
+!docs/research/venue_facts.csv
 
 # Secrets
 *key*.txt

@@ -1,0 +1,110 @@
+location_info_key,current_lat,current_lon,verified_lat,verified_lon,distance_m,flag_gt_150m,district,current_type,coord_source
+Rijksmuseum,52.359997,4.885219,52.359843,4.885039,21,,Zuid,Indoor,OSM Nominatim: tourism=museum 'Rijksmuseum'
+Moco Museum,52.358658,4.883991,52.358716,4.881961,138,,Zuid,Indoor,"OSM Nominatim: tourism=museum 'Moco Museum', Honthorststraat 20"
+Rembrandt Huis,52.369325,4.901309,52.3693692,4.9012497,6,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Rembrandthuis' (node/250624673)
+Lookout,52.384379,4.901306,52.3838564,4.9021028,79,,Noord,Outdoor,OSM Nominatim: tourism/viewpoint 'A'dam Lookout' (node/4382053996)
+Amsterdam Circle Line,52.3779,4.8995,,,,,,Outdoor,PENDING
+Onze lieve heer op solder,52.3752,4.8988,52.3750957,4.8992904,35,,Centrum,Indoor,OSM Nominatim: amenity/place_of_worship 'Ons' Lieve Heer op Solder' (way/601100282)
+Stedelijk Museum,52.358102,4.879793,52.3579003,4.8798598,23,,Zuid,Indoor,OSM Nominatim: tourism/museum 'Stedelijk Museum Amsterdam' (way/44508819)
+Hortus Botanicus,52.366967,4.907718,52.366806,4.9077777,18,,Centrum,Outdoor,OSM Nominatim: leisure/garden 'Hortus Botanicus' (way/31527079)
+Diamant Museum Amsterdam,52.359853,4.883726,52.3594104,4.8825054,96,,Zuid,Indoor,"OSM Overpass node/10946356652 'Diamant Museum Amsterdam', Paulus Potterstraat 8"
+De Kat Verfmolen,52.474668,4.817688,52.4749894,4.8178602,38,,outside Amsterdam,Outdoor,OSM Nominatim: building/yes 'De Kat' (way/285317879)
+Micropia,52.366579,4.912643,52.3668906,4.9126888,35,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Micropia' (node/4383681597)
+Artis Royal zoo,52.36605,4.9163,52.3662382,4.9165461,27,,Centrum,Outdoor,OSM Nominatim: tourism/zoo 'Artis' (way/4366723)
+Museum Van Loon,52.363711,4.893817,52.363464,4.8933781,41,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Museum Van Loon' (node/34050759)
+Huis Willet Holthuysen,52.364858,4.897819,52.3656031,4.8990152,116,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Willet-Holthuysen' (node/34050744)
+De Oude Kerk,52.374351,4.897972,52.3743621,4.8980733,7,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Oude Kerk' (way/57857592)
+Rederij Lovers,52.3784,4.8989,52.3789245,4.8976532,103,,Centrum,Outdoor,"OSM Overpass node/6761981946 'Lovers canal cruises' ticket office, Prins Hendrikkade opp. Centraal"
+NEMO Science Museum,52.374136,4.912382,52.3738532,4.9121113,36,,Centrum,Indoor,OSM Nominatim: tourism/museum 'NEMO Science Museum' (node/2741083161)
+Amsterdam Tulip Museum,52.376887,4.882142,52.3763169,4.8841751,152,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Amsterdam Tulip Museum' (node/2720969403)
+This is Holland,52.38379,4.903423,52.3842002,4.902329,87,,Noord,Indoor,OSM Nominatim: tourism/attraction 'This is Holland' (node/4831331895)
+Outsider Art Museum,52.365,4.9025,52.3656522,4.9022137,75,,Centrum,Indoor,OSM Nominatim: tourism/museum 'H'ART Museum' (node/2742811299)
+Amsterdam Museum aan de Amstel,52.365,4.9025,52.3656522,4.9022137,75,,Centrum,Indoor,OSM Nominatim: tourism/museum 'H'ART Museum' (node/2742811299)
+HART,52.365,4.9025,52.3656522,4.9022137,75,,Centrum,Indoor,OSM Nominatim: tourism/museum 'H'ART Museum' (node/2742811299)
+Stromma,52.3777,4.9,52.3769495,4.8998343,84,,Centrum,Outdoor,OSM Nominatim: tourism/attraction 'Stromma' (node/6072615802)
+Joods Historisch Museum,52.3671,4.9063,52.3671491,4.9037833,171,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Joods Museum' (way/57857987)
+Amsterdam Icebar Xtracold,52.3663,4.8993,52.3664159,4.8999753,48,,Centrum,Indoor,OSM Nominatim: amenity/bar 'Icebar' (node/2725878691)
+Volendams Museum,52.4975,5.0633,52.4949006,5.0706758,577,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Volendams Museum' (node/34050805)
+Rent  Event Volendam,52.495,5.07,52.4921363,5.0736148,402,YES,outside Amsterdam,Outdoor,OSM Nominatim: amenity/events_venue 'Rent & Event' (node/2845672848)
+Madame Tussauds Amsterdam,52.3727,4.8926,52.3725869,4.8925927,13,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Madame Tussauds Amsterdam' (node/11964914826)
+Eye Film Institute Netherlands,52.3844,4.9003,52.384335,4.900812,35,,Noord,Indoor,OSM Nominatim: tourism/museum 'Eye Filmmuseum' (node/12662916563)
+Amsterdam Museum,52.3705,4.8904,52.3704312,4.8904288,8,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Amsterdam Museum' (node/34050790)
+Heineken Experience,52.3579,4.8917,52.3578404,4.891784,9,,Zuid,Indoor,OSM Nominatim: tourism/museum 'Heineken Experience' (node/2817515795)
+Yellowbike,52.3766,4.8943,52.3761551,4.893994,54,,Centrum,Outdoor,OSM Nominatim: amenity/bicycle_rental 'Yellow Bike' (node/2375431045)
+Blue Boat Company,52.3606,4.8834,52.3618254,4.8826864,145,,Zuid,Outdoor,"OSM Overpass node/2730037419 'Blue Boat', Stadhouderskade 501"
+A Bike,52.362,4.882,52.3620991,4.8800566,132,,West,Outdoor,OSM Nominatim: amenity/bicycle_rental 'A-Bike' (node/2809430470)
+Pijpenkabinet,52.3647,4.8875,52.3641246,4.8853385,160,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Pijpenkabinet' (node/8335928712)
+Amsterdam Boat Cruises,52.378,4.898,,,,,,Outdoor,PENDING
+Museum van het Nederlands Uurwerk,52.474,4.816,52.4718222,4.8153227,246,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Museum Zaanse Tijd' (node/2889794998)
+Zaans Museum,52.4735,4.819,52.4735241,4.8223781,229,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Zaans Museum' (node/3945659249)
+Grachtenmuseum,52.3662,4.8879,52.3678921,4.8862198,220,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Grachtenhuis' (node/4909411075)
+Fabrique des Lumieres,52.3865,4.8727,52.3861071,4.8721438,58,,West,Indoor,OSM Nominatim: tourism/attraction 'Fabrique des Lumières' (node/2788449124)
+Huis Marseille,52.3663,4.8845,52.3676412,4.8848369,151,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Huis Marseille' (node/1237228907)
+Rembrandts Amsterdam Experience,52.3655,4.895,52.362414,4.883547,850,YES,Centrum,Indoor,"OSM Nominatim: tourism=museum 'Rembrandts Amsterdam Experience', Max Euweplein"
+De Nieuwe Kerk,52.3739,4.8924,52.3739231,4.8916924,48,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Nieuwe Kerk' (node/4672250949)
+Portugeese Synagoge,52.3675,4.9064,52.367534,4.905356,71,,Centrum,Indoor,"OSM Nominatim: 'Portugese Synagoge', Mr. Visserplein 3"
+Rijksmuseum Muiderslot,52.3338,5.0709,52.3343768,5.071109,66,,outside Amsterdam,Outdoor,OSM Nominatim: tourism/museum 'Muiderslot' (relation/3711947)
+Van Gogh museum,52.3584,4.8811,52.358367,4.88109,4,,Zuid,Indoor,"OSM Nominatim: tourism=museum 'Van Gogh Museum', Paulus Potterstraat 7"
+Wereldmuseum Tropenmuseum,52.3629,4.9216,52.362688,4.9224397,62,,Oost,Indoor,OSM Nominatim: tourism/museum 'Wereldmuseum Amsterdam' (node/26611707)
+MacBike Amsterdam CS,52.3785,4.9006,52.3789674,4.9022391,123,,Centrum,Outdoor,OSM Nominatim: amenity/bicycle_rental 'Yellow Bike' (node/4612246079)
+Het Jonge Schaap Houtmolen,52.475,4.818,52.4761654,4.8165699,162,YES,outside Amsterdam,Outdoor,OSM Nominatim: building/yes 'Het Jonge Schaap' (way/285317884)
+Wevershuis,52.4755,4.819,52.4734079,4.8198892,240,YES,outside Amsterdam,Indoor,"OSM Overpass way/404101259 'Wevershuisje' (museum), Zaanse Schans"
+MacBike Vondelpark,52.3615,4.8825,52.363047,4.877021,410,YES,West,Outdoor,OSM Nominatim: address Overtoom 45
+Houseboat Museum   Woonbootmuseum,52.367,4.8826,52.3701526,4.882602,351,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Houseboat Museum' (node/1727571380)
+Het Scheepvaart museum,52.3716,4.915,52.372005,4.9149527,45,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Het Scheepvaartmuseum' (way/1287492683)
+National Holocaust Museum,52.3665,4.908,52.3668719,4.9110104,209,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Nationaal Holocaustmuseum' (node/2742884279)
+WIA Walking Tour,52.373,4.893,,,,,,Outdoor,PENDING
+MacBike Waterlooplein,52.3685,4.903,52.3670614,4.9024542,164,YES,Centrum,Outdoor,OSM Nominatim: amenity/bicycle_rental 'MacBike' (node/60868596)
+Body Worlds,52.3734,4.894,52.3747535,4.8948907,162,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Body Worlds' (node/2721723210)
+NXT Museum,52.392,4.908,52.3911937,4.9040367,283,YES,Noord,Indoor,OSM Nominatim: tourism/museum 'Nxt Museum' (node/2847159974)
+Verzetsmuseum,52.3677,4.9127,52.3678083,4.912728,12,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Verzetsmuseum' (node/440419242)
+Oliemolen de Zoeker,52.4745,4.817,52.4760123,4.8175578,172,YES,outside Amsterdam,Outdoor,OSM Nominatim: building/yes 'De Zoeker' (way/837624418)
+Rondvaart Haarlem Smidtje,52.381,4.639,52.3799149,4.6405508,160,YES,outside Amsterdam,Outdoor,OSM Nominatim: shop/travel_agency 'Smidtje Canal Cruises' (node/10670178743)
+De Zaansche Molen Molenmuseum,52.4738,4.8185,52.4788064,4.8138403,640,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Molenmuseum' (node/2889795555)
+Molen van Sloten  Kuiperijmuseum,52.3425,4.795,52.3416012,4.7922698,211,YES,Nieuw-West,Outdoor,OSM Nominatim: building/yes 'Molen van Sloten' (way/57860670)
+DIY Foodie Tour,52.375,4.885,,,,,,Outdoor,PENDING
+Allard Pierson Museum,52.3689,4.8936,52.3688053,4.8930549,38,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Allard Pierson Museum' (node/34050791)
+Foam Fotografiemuseum,52.3636,4.8916,52.3639884,4.8932631,121,,Centrum,Indoor,OSM Nominatim: tourism/museum 'foam' (node/250624672)
+Architectuurcentrum Amsterdam,52.3725,4.91,52.3715088,4.9124742,201,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Arcam' (node/2741083668)
+Amsterdam ArenA Stadiontours,52.3144,4.9419,52.314353,4.9428431,64,,Zuidoost,Indoor,OSM Nominatim: leisure/stadium 'Johan Cruijff ArenA' (relation/1458682)
+De Bonte Hen Oliemolen,52.4755,4.8175,52.4780208,4.8132921,400,YES,outside Amsterdam,Outdoor,OSM Nominatim: building/yes 'Oliemolen De Bonte Hen' (way/837941450)
+Luther Museum,52.365,4.909,52.3655242,4.9088495,59,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Luther Museum Amsterdam' (node/4457150327)
+Mokumboot,52.355,4.89,52.3482699,4.8921987,763,YES,Zuid,Outdoor,OSM Nominatim: amenity/boat_rental 'Mokumboot' (node/12227974077)
+Volendam Marken Express,52.496,5.075,52.494202,5.07653,225,YES,outside Amsterdam,Outdoor,"OSM Nominatim: address Haven 39, Volendam"
+Red Light Secrets,52.374,4.8985,52.3736461,4.8989754,51,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Red Light Secrets' (node/4866733949)
+Fashion for Good,52.369,4.891,52.369384,4.891866,73,,Centrum,Indoor,OSM Nominatim: address Rokin 102
+Kuiperij Tiemstra,52.473,4.818,52.4724853,4.8186404,72,,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Kuiperij Tiemstra' (node/9546015063)
+Tony Chocolonely Super Store,52.3755,4.8965,52.3755177,4.8968668,25,,Centrum,Indoor,OSM Nominatim: shop/chocolate 'Tony's Chocolonely' (node/6142970285)
+ARTIS Groote Museum,52.3662,4.916,52.3661497,4.9131288,195,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Groote Museum' (node/2742996045)
+MacBike Oosterdok,52.3765,4.906,52.3762132,4.9065154,47,,Centrum,Outdoor,OSM Nominatim: shop/rental 'MacBike Oosterdokskade' (node/296044190)
+Multatuli Museum,52.375,4.89,52.3774872,4.8911258,287,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Multatuli Museum' (node/1293163366)
+Teylermuseum,52.3805,4.64,52.3803526,4.6403433,28,,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Teylers Museum' (node/2709820075)
+Frans Hals Museum,52.3795,4.633,52.3766062,4.6336897,325,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Frans Hals Museum' (node/34050774)
+De Drie Fleschjes,52.374,4.892,52.3743114,4.8923128,41,,Centrum,Indoor,OSM Nominatim: amenity/bar 'De Drie Fleschjes' (node/1886938082)
+House of Bols,52.3582,4.8805,52.3590426,4.8812819,108,,Zuid,Indoor,OSM Nominatim: tourism/museum 'House of Bols' (node/13874687468)
+Fun Forest,52.316,4.845,52.327316,4.855735,1455,YES,outside Amsterdam,Outdoor,"OSM Nominatim: leisure=sports_centre 'Fun Forest Amsterdam', Bosbaanweg 3"
+Forteiland Pampus,52.3645,5.069,52.364766,5.068984,30,,outside Amsterdam,Outdoor,OSM Nominatim: historic=fort 'Fort Pampus' (island)
+Embassy of the Free Mind,52.3755,4.887,52.376342,4.8874494,98,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Embassy of the Free Mind' (node/7800877214)
+Naarden Vestingmuseum,52.296,5.163,52.2924045,5.1598451,454,YES,outside Amsterdam,Outdoor,OSM Nominatim: tourism/museum 'Nederlands Vestingmuseum' (node/4208960495)
+Straat Museum,52.4,4.894,52.4019462,4.8938542,217,YES,Noord,Indoor,OSM Nominatim: tourism/museum 'STRAAT' (node/6741685223)
+Geelvinck Pianola Museum,52.378,4.883,52.378619,4.8836352,81,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Pianola Museum' (node/1982750021)
+Zaanferry,52.3785,4.899,,,,,,Outdoor,PENDING
+Boom Chicago,52.366,4.88,52.372808,4.879009,760,YES,Centrum,Indoor,OSM Nominatim: amenity/theatre 'Boom Chicago' (node/1591108293)
+Tsaar Peterhuis,52.435,4.823,52.4373267,4.823418,260,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Czaar Peterhuisje' (way/285724247)
+"NEMO ""De Studio""",52.371,4.918,52.375501,4.9142739,561,YES,Centrum,Indoor,OSM Nominatim: amenity/restaurant 'Scheepskameel' (node/4470032578)
+Cultuurferry,52.378,4.9,,,,,,Outdoor,PENDING
+Our House,52.366,4.897,52.3660776,4.8995135,171,YES,Centrum,Indoor,OSM Nominatim: tourism/museum 'Our House' (node/9271847554)
+Verwey Museum Haarlem,52.3815,4.638,52.3770879,4.6340556,559,YES,outside Amsterdam,Indoor,OSM Nominatim: tourism/museum 'Verwey Museum Haarlem' (node/2709387561)
+Het Schip,52.388,4.872,52.3904885,4.8737264,300,YES,West,Indoor,OSM Nominatim: tourism/museum 'Museum Het Schip' (node/441327444)
+Zuiderzeemuseum Enkhuizen,52.705,5.295,52.7037496,5.297174,202,YES,outside Amsterdam,Outdoor,OSM Nominatim: tourism/museum 'Zuiderzeemuseum - binnen' (node/1453686701)
+Amsterbike,52.376,4.908,52.3777634,4.9141084,459,YES,Oost,Outdoor,OSM Nominatim: amenity/bicycle_rental 'Amsterbike' (node/3901577743)
+Cobra Museum,52.304,4.86,52.304012,4.857855,146,,outside Amsterdam,Indoor,"OSM Nominatim: tourism=museum 'Cobra Museum', Amstelveen"
+DIY Foodie Tour Jordaan,52.376,4.88,,,,,,Outdoor,PENDING
+The Amsterdam Dungeon,52.371,4.892,52.3701984,4.892168,90,,Centrum,Indoor,OSM Nominatim: tourism/attraction 'The Amsterdam Dungeon' (node/251528292)
+De Dageraad,52.348,4.903,52.3498616,4.8990404,339,YES,Zuid,Indoor,OSM Nominatim: tourism/museum 'Museum De Dageraad' (node/2506563644)
+Yellowbike Noord Tour,52.385,4.9,52.3761551,4.893994,1065,YES,Centrum,Outdoor,OSM Nominatim: amenity/bicycle_rental 'Yellow Bike' (node/2375431045)
+Museum Tot Zover,52.351,4.935,52.3460841,4.9383072,591,YES,Oost,Indoor,OSM Nominatim: tourism/museum 'Tot Zover' (node/2839358054)
+Singer Laren,52.258,5.223,52.2595168,5.2223127,175,YES,outside Amsterdam,Indoor,OSM Nominatim: amenity/theatre 'Singer (theater)' (node/393781952)
+Hollandsche Schouwburg,52.367,4.911,52.3664388,4.911154,63,,Centrum,Indoor,OSM Nominatim: tourism/museum 'Hollandsche Schouwburg' (node/432506873)
+De Schoolmeester Molen,52.465,4.805,52.4679024,4.7866239,1286,YES,outside Amsterdam,Outdoor,"OSM Overpass node/434050074 'De Schoolmeester' windmill, Guispad 3 Westzaan"
+Vincent meets Rembrandt,52.373,4.893,52.379629,4.886399,863,YES,Centrum,Indoor,"OSM Nominatim: 'Noorderkerk' (host venue), Noordermarkt 48"
