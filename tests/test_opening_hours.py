@@ -88,6 +88,14 @@ def test_without_known_hours_two_percent_of_scans_is_enough():
     assert city.is_open(venue, 9)
 
 
+def test_scans_add_hours_to_the_table_but_stray_scans_do_not():
+    # Rijksmuseum's table hours are 9-17; 5% of these scans are at 18:00 and 1% at 20:00.
+    city = build_city_data(_scans("Rijksmuseum", {10: 60, 12: 34, 18: 5, 20: 1}))
+    assert city.is_open("Rijksmuseum", 18), "an hour with real use is open even outside the table hours"
+    assert not city.is_open("Rijksmuseum", 20), "1% of scans is not enough"
+    assert city.is_open("Rijksmuseum", 9), "scans never remove an hour the table lists"
+
+
 def test_an_open_hour_without_scans_counts_as_quiet_and_closed_hours_score_zero():
     city = build_city_data(_scans("Rijksmuseum", {10: 5, 11: 10}))
     i = city.index["Rijksmuseum"]

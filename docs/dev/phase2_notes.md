@@ -52,30 +52,45 @@ the default winter view.
 `recommend` offers only venues open at the arrival hour: the request hour, or one hour later for
 venues more than 3 km away. On the real data no venue is offered at 03:00 from any start venue.
 
-**Open question.** The table's hours do not always match when scans happen. Real
-data, scans with a known time at venues that have table hours:
+**Table hours against real scans.** The table's hours do not always match when scans happen.
+Real data, scans with a known time at venues that have table hours:
 
-| measure | value |
-|---|---:|
-| all scans outside table hours | 6.2% |
-| at venues with `official` hours | 4.4% |
-| at venues with `category_default` hours | 9.3% |
-| venues over 10% (of 77 with at least 1,000 scans) | 15 |
-| venues over 25% | 5 |
+| measure | table hours only | table hours plus scan hours (adopted) |
+|---|---:|---:|
+| scans outside open hours | 6.2% | 0.8% |
+| venues over 10% (of 77 with at least 1,000 scans) | 15 | 0 |
 
-The five over 25%: Red Light Secrets 62%, Mokumboot 30%, Rederij Lovers 26%, Lookout 26%,
-Body Worlds 26%. Nearly all of these scans are later than the table's closing hour, so these venues
-are filtered out during evening hours when they were in fact in use. The hours were left as the
-plan specifies. Phase 3 measures overflow over open hours, so this should be settled before then.
+With table hours only, the worst venues were Red Light Secrets (62% of scans outside), Mokumboot
+(30%), Rederij Lovers, Lookout and Body Worlds (26% each). Nearly all of those scans were after the
+table's closing hour, so the venues were filtered out in evening hours when they were in use.
+
+**Decision (2026-11-23).** An hour is open when the table lists it, or when it holds at least
+2% of the venue's own scans. The scans can only add hours; they never close an hour the table lists.
+The rule was chosen for these reasons:
+
+- It uses the plan's existing 2% threshold. No new cutoff was tuned on the real data, and no venue
+  was picked by hand.
+- It applies the same way to every venue and every dataset.
+- No hours derived from the private data are written to the committed venue table.
+
+On the real data it adds 69 venue-hours at 41 venues, for example Red Light Secrets 18-22,
+Lookout 10 and 19-20, and Body Worlds 18-20. Heineken Experience gains 9:00 and 20-23 and still has
+5.4% of scans outside, mostly before 9:00. Its 23:00 hour holds more than 2% of its scans, later
+than any published hours. This is recorded as found, not corrected.
+
+**For Phase 3:** opening hours are computed from the visits passed to `build_city_data`, so a fit on
+the training period must build its tables from training visits only.
 
 ## 2.6 District pressure
 
 Pressure is the mean number of scans per day in an hour, divided by the area's mean over its open
-hours. The real data shows 14 areas and no `Algemeen`: Centrum, Noord, West, Zuid, Oost, Nieuw-West,
+hours (the opening rule above, so added evening hours lower the mean and raise daytime
+pressure). The real data shows 14 areas and no `Algemeen`: Centrum, Noord, West, Zuid, Oost, Nieuw-West,
 Zuidoost, Amstelveen, Enkhuizen, Gooi, Haarlem, Muiden-Pampus, Volendam-Marken and Zaanstreek.
 
 ## Phase 2 acceptance
 
+- No venue is offered at 03:00 from any start venue, real data, with the adopted rule.
 - The dashboard renders with no exception or error on the real data and on the sample (API keys
   disabled for the check).
 - Effect on recommendations, real data. Top five for 14:00 in July, walking, calm weather, comparing
@@ -83,9 +98,9 @@ Zuidoost, Amstelveen, Enkhuizen, Gooi, Haarlem, Muiden-Pampus, Volendam-Marken a
 
 | start venue | before | after | kept |
 |---|---|---|---:|
-| Rijksmuseum | WIA Walking Tour, DIY Foodie Tour Jordaan, Hollandsche Schouwburg, Tony Chocolonely Super Store, Our House | MacBike Vondelpark, De Dageraad, Mokumboot, WIA Walking Tour, House of Bols | 1 |
+| Rijksmuseum | WIA Walking Tour, DIY Foodie Tour Jordaan, Hollandsche Schouwburg, Tony Chocolonely Super Store, Our House | MacBike Vondelpark, WIA Walking Tour, Yellowbike Noord Tour, De Dageraad, De Drie Fleschjes | 1 |
 | Rembrandt Huis | WIA Walking Tour, Zaanferry, Yellowbike Noord Tour, Amsterbike, DIY Foodie Tour Jordaan | Amsterbike, WIA Walking Tour, Yellowbike Noord Tour, Hortus Botanicus, De Oude Kerk | 3 |
-| Heineken Experience | WIA Walking Tour, Mokumboot, DIY Foodie Tour, De Dageraad, MacBike Waterlooplein | MacBike Vondelpark, WIA Walking Tour, Mokumboot, De Dageraad, House of Bols | 3 |
+| Heineken Experience | WIA Walking Tour, Mokumboot, DIY Foodie Tour, De Dageraad, MacBike Waterlooplein | MacBike Vondelpark, WIA Walking Tour, Mokumboot, De Dageraad, De Drie Fleschjes | 3 |
 | NEMO Science Museum | Amsterbike, Zaanferry, Yellowbike Noord Tour, WIA Walking Tour, Tony Chocolonely Super Store | Amsterbike, Yellowbike Noord Tour, WIA Walking Tour, Het Scheepvaart museum, Wereldmuseum Tropenmuseum | 3 |
 | Zaans Museum | De Kat Verfmolen, Wevershuis, De Schoolmeester Molen, De Bonte Hen Oliemolen, De Zaansche Molen Molenmuseum | De Kat Verfmolen, Wevershuis, De Bonte Hen Oliemolen, Oliemolen de Zoeker, De Zaansche Molen Molenmuseum | 4 |
 

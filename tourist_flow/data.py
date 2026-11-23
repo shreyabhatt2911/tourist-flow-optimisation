@@ -324,10 +324,13 @@ def activity_table(visits: pd.DataFrame) -> pd.DataFrame:
 
 
 def _open_by_hour(timed: pd.DataFrame, hour: pd.Series, locations: tuple[str, ...]) -> np.ndarray:
-    """``(n, 24)`` opening table: the venue table's hours, else the hours that hold enough scans.
+    """``(n, 24)`` opening table: the venue table's hours plus every hour that holds enough scans.
 
-    Without known hours a venue counts as open when the hour holds at least
-    ``config.MIN_OPEN_HOUR_SHARE`` of its scans, so a few stray scans do not open it.
+    An hour is open when the venue table lists it, or when it holds at least
+    ``config.MIN_OPEN_HOUR_SHARE`` of the venue's scans with a known time. The scans can only add
+    hours: the table's hours are 2026 values applied to 2022-2024 data, and an hour in which a
+    venue clearly had visitors was open then. The share threshold keeps stray scans from opening
+    an hour. Computed from the visits passed in, so a fit on training data uses training scans only.
     """
     counts = timed.groupby(["LOCATIE", hour]).size().unstack(fill_value=0)
     counts = counts.reindex(index=list(locations), columns=range(scoring.HOURS_PER_DAY), fill_value=0).to_numpy()
@@ -340,7 +343,6 @@ def _open_by_hour(timed: pd.DataFrame, hour: pd.Series, locations: tuple[str, ..
         info = location_info.get(loc, {})
         opens, closes = info.get("open_hour"), info.get("close_hour")
         if opens is not None and closes is not None:
-            table[i] = False
             table[i, opens:closes] = True
     return table
 
