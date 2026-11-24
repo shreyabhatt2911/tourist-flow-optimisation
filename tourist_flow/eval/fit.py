@@ -33,6 +33,8 @@ class Fitted:
     """``(n,)`` card holders present at the venue's busy level (see :func:`.crowding.capacity`)."""
     forecast: np.ndarray
     """``(7, 12, n, 24)`` mean train occupancy by weekday and month: what a planner expects."""
+    forecast_arrivals: np.ndarray
+    """``(7, 12, n, 24)`` mean train arrivals by weekday and month (``forecast`` is their occupancy)."""
     choice: ChoiceModel
     legacy_city: CityData
     """The current recommender's lookups, built from train visits, with replay-safe activity."""
@@ -77,7 +79,8 @@ def fit(
     dwell = estimate_dwell(moves, space.venues, coords, categories, multiplier=dwell_multiplier)
 
     days = period_days("train")
-    load = occupancy(arrivals_by_day(train, space.venues, days), dwell.kernel)
+    arrivals = arrivals_by_day(train, space.venues, days)
+    load = occupancy(arrivals, dwell.kernel)
     cap = capacity(load, space.open_by_hour, space.active_on_days(days), quantile=capacity_quantile, min_capacity=min_capacity)
 
     # The legacy recommender keeps its own venue axis; give it the same past-only activity.
@@ -89,6 +92,7 @@ def fit(
         dwell=dwell,
         capacity=cap,
         forecast=_forecast(load, days),
+        forecast_arrivals=_forecast(arrivals.astype(float), days),
         choice=fit_choice(train, moves, space.venues, alpha=alpha),
         legacy_city=legacy_city,
         dwell_multiplier=dwell_multiplier,

@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from .. import config
+from ..allocate import PriceParams
 from ..data import load_visits
 from .choice import SCENARIOS, evaluate_choice
 from .crowding import CAPACITY_QUANTILE, MIN_CAPACITY
@@ -53,6 +54,14 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--min-capacity", type=float, default=None,
                    help=f"capacity floor (default {MIN_CAPACITY:g}; {SAMPLE_MIN_CAPACITY:g} on the bundled sample)")
     p.add_argument("--alpha", type=float, default=None, help="choice-model smoothing (default: tuned on validation)")
+    defaults = PriceParams()
+    p.add_argument("--lam", type=float, default=defaults.lam, help="priced: steering strength")
+    p.add_argument("--eps", type=float, default=defaults.eps, help="priced: temperature")
+    p.add_argument("--theta", type=float, default=defaults.theta, help="priced: prices start at this load / capacity")
+    p.add_argument("--plan-compliance", type=float, default=defaults.a, help="priced: planned compliance a")
+    p.add_argument("--kappa", type=float, default=defaults.kappa, help="priced: share of headroom the plan may fill")
+    p.add_argument("--no-nowcast", action="store_true", help="priced: use the weekday-month forecast only")
+    p.add_argument("--no-guard", action="store_true", help="priced: switch the headroom guard off")
     p.add_argument("--max-days", type=int, default=None, help=argparse.SUPPRESS)  # for quick checks and tests
     p.add_argument("--confirm-test-run", action="store_true", help="required to run the held-out test period")
     return p
@@ -90,9 +99,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.max_days:
         days = days[: args.max_days]
     policies = args.policies.split(",")
+    priced = PriceParams(eps=args.eps, lam=args.lam, theta=args.theta, a=args.plan_compliance, kappa=args.kappa,
+                         guard=not args.no_guard, nowcast=not args.no_nowcast)
     records, by_day, receivers = [], [], []
     for scenario in scenarios:
-        result = replay(opps, fitted, [make_policy(p, args.travel_mode) for p in policies], deltas[scenario],
+        result = replay(opps, fitted, [make_policy(p, args.travel_mode, priced) for p in policies], deltas[scenario],
                         range(args.seeds), k=args.k, days=days)
         records += summarize(result, scenario)
         by_day.append(day_means(result.by_day).assign(scenario=scenario))
@@ -103,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
         "note": "Synthetic sample: illustrative only." if is_sample else "Real City Card data: private until approved for publication.",
         "period": args.period,
         "policies": policies,
+        "priced_params": priced.as_dict() if "priced" in policies else None,
         "scenarios": {s: SCENARIOS[s] for s in scenarios},
         "seeds": args.seeds,
         "days": len(days),

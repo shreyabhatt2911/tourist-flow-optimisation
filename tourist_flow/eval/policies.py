@@ -7,6 +7,7 @@
 | ``legacy`` | the current :func:`tourist_flow.recommend.recommend`, with live load counters for the day |
 | ``least_loaded`` | the ``k`` feasible venues with the lowest forecast occupancy / capacity at arrival |
 | ``oracle`` | knows the day's true arrivals; shows the venues where one more arrival removes the most overflow |
+| ``priced`` | the capacity-priced allocation of :mod:`tourist_flow.allocate` (Phase 4) |
 
 Feasible means active, open at arrival, within the travel-mode distance cap, not the origin and not
 already visited by the card that day (see :mod:`.opportunities`).
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from ..allocate import ComplianceEstimate, DayProjection, PriceParams, gumbel_noise, gumbel_top_k, scores
 from ..recommend import Counters, record_recommendation
 from ..recommend import recommend as legacy_recommend
 from .replay import POLICY_STREAM, DayContext, DayState, Policy, apply_move
@@ -141,9 +143,62 @@ class Oracle(Policy):
         return _fill(np.argsort(-benefit, axis=1, kind="stable"), benefit > BENEFIT_TOL, day.k)
 
 
-def make_policy(name: str, travel_mode: str = "walk") -> Policy:
+class Priced(Policy):
+    """The capacity-priced allocation (``docs/PLAN.md`` task 4.1), one projection per seed.
+
+    It sees only the past: hours before the origin scan's hour hold actual arrivals (including the
+    moves it caused), later hours the weekday-month forecast plus the expected load of its own lists.
+    """
+
+    name = "priced"
+
+    def __init__(self, params: PriceParams | None = None):
+        self.params = params or PriceParams()
+        self.compliance: ComplianceEstimate | None = None
+
+    def start_day(self, day, state):
+        fitted = day.fitted
+        copies = len(day.seeds)
+        if self.compliance is None or len(self.compliance.shown) != copies:
+            self.compliance = ComplianceEstimate.start(self.params.a, copies)
+        elif hasattr(self, "shown_today"):
+            self.compliance.add(self.shown_today, self.moved_today)  # outcomes of the previous replayed day
+        a = self.compliance.planning_value() if self.params.learn_compliance else None
+        forecast = fitted.forecast_arrivals[day.date.dayofweek, day.date.month - 1]
+        self.projection = DayProjection.start(forecast, fitted.dwell.kernel, fitted.capacity, fitted.space.open_by_hour,
+                                              self.params, copies=copies, a=a)
+        self.shown_today = np.zeros(copies)
+        self.moved_today = np.zeros(copies)
+        n = day.feasible.shape[1]
+        self.noise = np.stack([gumbel_noise(np.random.default_rng([POLICY_STREAM, POLICY_IDS[self.name], s, day.d]), (day.m, n))
+                               for s in day.seeds])
+
+    def recommend(self, i, day, state):
+        self.last_shown = None
+        feasible = day.feasible[i]
+        if not feasible.any():
+            return None
+        proj = self.projection
+        proj.observe_hours(int(day.now_hour[i]), state.arrivals)
+        hour = int(day.hour[i])
+        mask = feasible[None, :] & proj.allowed(hour, day.k)
+        score = scores(day.u[i][None, :], proj.price(hour), mask, self.params, proj.a)
+        lists = gumbel_top_k(score, day.k, self.noise[:, i])
+        proj.commit(lists, day.p0[i], hour)
+        self.last_shown = (lists >= 0).any(axis=1)
+        return lists
+
+    def observe(self, i, new, day, state):
+        # Outcomes only feed the estimate used from the next day on, so the plan never uses them early.
+        if getattr(self, "last_shown", None) is not None:
+            self.shown_today += self.last_shown
+            self.moved_today += self.last_shown & (new != day.actual[i])
+            self.last_shown = None
+
+
+def make_policy(name: str, travel_mode: str = "walk", priced: PriceParams | None = None) -> Policy:
     factories = {"organic": Organic, "random": RandomPolicy, "legacy": lambda: LegacyPolicy(travel_mode),
-                 "least_loaded": LeastLoaded, "oracle": Oracle}
+                 "least_loaded": LeastLoaded, "oracle": Oracle, "priced": lambda: Priced(priced)}
     if name not in factories:
         raise ValueError(f"unknown policy {name!r}; expected one of {', '.join(factories)}")
     return factories[name]()

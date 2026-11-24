@@ -53,6 +53,8 @@ class DayContext:
     origin: np.ndarray
     actual: np.ndarray
     hour: np.ndarray
+    now_hour: np.ndarray
+    """Hour of the origin scan: every arrival in an earlier hour has already happened."""
     u: np.ndarray
     p0: np.ndarray
     support: np.ndarray
@@ -103,7 +105,8 @@ class Policy:
 @dataclass
 class DayResult:
     stats: dict[str, np.ndarray]
-    """Per seed: ``n_opp, shown, moves, ov_org, ov, relief, harm, newly_over, util, follow, extra_km``."""
+    """Per seed: ``n_opp, shown, moves, ov_org, ov, relief, harm, newly_over, util, follow, extra_km``, and the
+    overflow and harm split into venues at the capacity floor and above it."""
     receivers: np.ndarray
     """``(S, n)`` accepted redirects received by each venue."""
     harm_by_venue: np.ndarray
@@ -165,6 +168,8 @@ def replay_day(day: DayContext, policy: Policy, delta: float, uniforms: np.ndarr
     ov_org_cell = overflow(load_org, cap, open_mask)
     ov_pol_cell = overflow(load_pol, cap, open_mask)
     change = ov_pol_cell - ov_org_cell[None]
+    floor = cap <= fitted.min_capacity
+    harm_cell = np.clip(change, 0, None)
     newly = ((load_org <= cap[:, None])[None] & (load_pol > cap[None, :, None]) & open_mask[None]).sum(axis=(1, 2))
     stats = {
         "n_opp": np.full(n_seeds, day.m),
@@ -178,11 +183,15 @@ def replay_day(day: DayContext, policy: Policy, delta: float, uniforms: np.ndarr
         "util": util,
         "follow": follow,
         "extra_km": np.array([sum(e) for e in extra]),
+        "ov_org_above_floor": np.full(n_seeds, ov_org_cell[~floor].sum()),
+        "ov_above_floor": ov_pol_cell[:, ~floor].sum(axis=(1, 2)),
+        "harm_floor": harm_cell[:, floor].sum(axis=(1, 2)),
+        "harm_above_floor": harm_cell[:, ~floor].sum(axis=(1, 2)),
     }
     return DayResult(
         stats=stats,
         receivers=receivers,
-        harm_by_venue=np.clip(change, 0, None).sum(axis=2),
+        harm_by_venue=harm_cell.sum(axis=2),
         extra_km=[np.array(e) for e in extra],
         arrivals=state.arrivals if keep_arrivals else None,
     )
@@ -199,6 +208,7 @@ def day_context(opps: Opportunities, d: int, fitted: Fitted, seeds: Sequence[int
         origin=origin,
         actual=opps.actual[rows],
         hour=hour,
+        now_hour=pd.DatetimeIndex(opps.t_origin[rows]).hour.to_numpy(dtype=int),
         u=u,
         p0=masked_softmax(u, support),
         support=support,
