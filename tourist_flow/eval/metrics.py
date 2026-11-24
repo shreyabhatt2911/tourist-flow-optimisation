@@ -25,7 +25,8 @@ from .replay import ReplayResult
 
 BOOTSTRAP_RESAMPLES = 1000
 BOOTSTRAP_SEED = 20240101
-SUM_COLUMNS = ["n_opp", "shown", "moves", "ov_org", "ov", "relief", "harm", "newly_over", "util", "follow", "extra_km"]
+SUM_COLUMNS = ["n_opp", "shown", "moves", "ov_org", "ov", "relief", "harm", "newly_over", "util", "follow", "extra_km",
+               "ov_org_above_floor", "ov_above_floor", "harm_floor", "harm_above_floor"]
 
 
 def day_means(by_day: pd.DataFrame) -> pd.DataFrame:
@@ -47,6 +48,9 @@ def _ratios(t: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
             "follow_rate": t["follow"] / t["shown"],
             "share_of_opportunities_shown": t["shown"] / t["n_opp"],
             "extra_km_per_redirect": t["extra_km"] / t["moves"],
+            "NOR_above_floor": 1 - t["ov_above_floor"] / t["ov_org_above_floor"],
+            "harm_floor_share_of_organic": t["harm_floor"] / t["ov_org"],
+            "harm_above_floor_share_of_organic": t["harm_above_floor"] / t["ov_org"],
         }
 
 
@@ -106,6 +110,7 @@ def summarize(result: ReplayResult, scenario: str, resamples: int = BOOTSTRAP_RE
         n_seeds = result.by_day.loc[result.by_day["policy"] == p, "seed"].nunique()
         for metric, value in {
             "OV": totals_p["ov"], "OV_organic": totals_p["ov_org"], "relief": totals_p["relief"], "harm": totals_p["harm"],
+            "harm_floor_venues": totals_p["harm_floor"], "harm_above_floor_venues": totals_p["harm_above_floor"],
             "newly_over_venue_hours": totals_p["newly_over"], "accepted_redirects": totals_p["moves"],
             "opportunities": totals_p["n_opp"], "days": float(len(dates)), "seeds": float(n_seeds),
         }.items():

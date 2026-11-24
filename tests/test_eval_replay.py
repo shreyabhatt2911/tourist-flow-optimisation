@@ -137,3 +137,12 @@ def test_legacy_runs_and_shows_only_feasible_venues(test_opps, fitted, summer_da
     assert rows["shown"].sum() > 0
     per_seed = rows.groupby("seed")[["shown", "util"]].sum()
     assert per_seed["shown"].nunique() == 1, "the current recommender's lists do not depend on the seed"
+
+
+def test_harm_and_overflow_split_by_capacity_floor_add_up(test_opps, fitted, summer_days, deltas):
+    result = replay(test_opps, fitted, [Organic(), RandomPolicy()], deltas["central"], SEEDS, days=summer_days[:10])
+    rows = result.by_day[result.by_day["policy"] == "random"]
+    assert np.allclose(rows["harm_floor"] + rows["harm_above_floor"], rows["harm"])
+    assert (rows["ov_org_above_floor"] <= rows["ov_org"] + 1e-9).all()
+    organic = result.by_day[result.by_day["policy"] == "organic"]
+    assert np.allclose(organic["ov_above_floor"], organic["ov_org_above_floor"])

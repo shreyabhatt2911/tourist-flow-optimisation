@@ -30,12 +30,14 @@ def test_nor_on_a_hand_built_two_venue_day():
 
 def _result(rows, receivers):
     by_day = pd.DataFrame(rows, columns=["policy", "seed", "date", "n_opp", "shown", "moves", "ov_org", "ov", "relief", "harm",
-                                         "newly_over", "util", "follow", "extra_km"])
+                                         "newly_over", "util", "follow", "extra_km",
+                                         "ov_org_above_floor", "ov_above_floor", "harm_floor", "harm_above_floor"])
     return ReplayResult(by_day=by_day, receivers=receivers, extra_km={p: [np.array([0.5, 1.5])] for p in receivers})
 
 
 def _rows(policy, ovs, ov_org=10.0):
-    return [(policy, 0, pd.Timestamp("2024-01-01") + pd.Timedelta(days=d), 100, 50, 5, ov_org, ov, ov_org - ov, 0.0, 0, -1.0, 4.0, 2.0)
+    return [(policy, 0, pd.Timestamp("2024-01-01") + pd.Timedelta(days=d), 100, 50, 5, ov_org, ov, ov_org - ov, 0.0, 0, -1.0, 4.0, 2.0,
+             ov_org / 2, ov / 2, 0.0, 0.0)
             for d, ov in enumerate(ovs)]
 
 
@@ -53,6 +55,7 @@ def test_summary_point_values_intervals_and_paired_differences():
     assert _value(records, "oracle", "oracle_gap_closed")["value"] == pytest.approx(1.0)
     assert _value(records, "random", "overflow_removed_per_100_redirects")["value"] == pytest.approx(100 * (60 - sum(ovs)) / 30)
     assert _value(records, "random", "follow_rate")["value"] == pytest.approx(4 / 50)
+    assert _value(records, "random", "NOR_above_floor")["value"] == pytest.approx(nor["value"])
     assert summarize(_result(rows, receivers), "central", resamples=500) == records, "the bootstrap is seeded"
 
 
