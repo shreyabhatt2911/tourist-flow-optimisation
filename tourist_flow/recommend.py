@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
@@ -19,6 +20,10 @@ from .data import CityData
 from .geo import haversine_km
 from .routing import gmaps_directions_link, google_travel_mode, maps_anchor
 from .weather import compute_weather_score, normalize_weather
+
+if TYPE_CHECKING:
+    from .allocate import PriceParams
+    from .eval.fit import Fitted
 
 #: Columns of the frame returned by :func:`recommend`, in order.
 RESULT_COLUMNS = [
@@ -40,6 +45,9 @@ RESULT_COLUMNS = [
     "Venue_Type",
     "maps",
 ]
+#: Extra columns returned with ``method="priced"`` (after :data:`RESULT_COLUMNS`).
+PRICED_COLUMNS = ["utility", "crowding_price", "load_ratio", "sampling_prob"]
+METHODS = ("legacy", "priced")
 _INT_COLUMNS = ("assigned_so_far", "rec_count", "dist_hour_count")
 _TEXT_COLUMNS = ("LOCATIE", "Venue_Type", "maps")
 NEUTRAL_PRESSURE = 1.0  # used when a venue's district x hour pressure is unknown
@@ -139,6 +147,9 @@ def recommend(
     counters: Counters | None = None,
     weather_override: Mapping | None = None,
     as_of: object | None = None,
+    method: str = "legacy",
+    fitted: Fitted | None = None,
+    priced_params: PriceParams | None = None,
 ) -> pd.DataFrame:
     """Recommend up to ``k`` next venues for a visitor currently at ``start_loc``.
 
@@ -178,6 +189,14 @@ def recommend(
         Date to recommend for. Venues without a scan in the 30 days up to this date are not on
         offer (see :meth:`tourist_flow.data.CityData.is_active`). ``None`` means the last date
         in the data.
+    method, fitted, priced_params:
+        ``"legacy"`` (default) is the weighted score described above. ``"priced"`` is the
+        capacity-priced allocation of :mod:`tourist_flow.allocate`: it needs ``fitted`` (from
+        :func:`tourist_flow.eval.fit.fit`) and uses ``priced_params`` (default: the Phase 4
+        settings). It ranks by ``(utility - a * crowding price) / eps`` and returns the top ``k``
+        with each venue's sampling probability; a live system would show random draws from these
+        probabilities instead of the top ``k``. The weight, diversity, popularity and counter
+        arguments do not apply to it; the weather score is reported but not used.
 
     Returns
     -------
@@ -189,6 +208,13 @@ def recommend(
         hour = now.hour if hour is None else hour
         month = now.month if month is None else month
     hour = int(hour)
+    if method not in METHODS:
+        raise ValueError(f"unknown method {method!r}; expected one of {', '.join(METHODS)}")
+    if method == "priced":
+        if fitted is None:
+            raise ValueError('method="priced" needs fitted= (tourist_flow.eval.fit.fit on the visits)')
+        return _recommend_priced(city, start_loc, hour, month, k=k, travel_mode=travel_mode, as_of=as_of,
+                                 fitted=fitted, params=priced_params, weather_override=weather_override)
     counters = counters if counters is not None else Counters()
 
     n = len(city.locations)
@@ -302,4 +328,105 @@ def recommend(
             "maps": [maps_anchor(link) for link in links],
         },
         columns=RESULT_COLUMNS,
+    )
+
+
+def _eligible(city: CityData, start: int | None, hour: int, travel_mode: str, as_of: object | None) -> tuple[np.ndarray, np.ndarray]:
+    """Active, open on arrival, within reach and not the current venue; and the distance to each venue."""
+    eligible = city.active_mask(city.date_max if as_of is None else as_of).copy()
+    if start is not None:
+        eligible[start] = False
+        dist_km = haversine_km(city.lat[start], city.lon[start], city.lat, city.lon)
+        eligible &= dist_km <= config.DISTANCE_CAPS_KM.get(travel_mode, config.DEFAULT_DISTANCE_CAP_KM)
+    else:
+        dist_km = np.full(len(city.locations), np.nan)
+    eligible &= _open_on_arrival(city, hour, dist_km)
+    return eligible, dist_km
+
+
+def _links(city: CityData, start: int | None, chosen: np.ndarray, travel_mode: str) -> list[str]:
+    links: list[str | None] = [None] * chosen.size
+    if start is not None:
+        gm_mode = google_travel_mode(travel_mode)
+        origin = (float(city.lat[start]), float(city.lon[start]))
+        links = [
+            gmaps_directions_link(*origin, float(city.lat[i]), float(city.lon[i]), mode=gm_mode)
+            if not (np.isnan(city.lat[i]) or np.isnan(city.lon[i]))
+            else None
+            for i in chosen
+        ]
+    return [maps_anchor(link) for link in links]
+
+
+def _recommend_priced(city: CityData, start_loc: str, hour: int, month: int, *, k: int, travel_mode: str,
+                      as_of: object | None, fitted: Fitted, params: PriceParams | None,
+                      weather_override: Mapping | None) -> pd.DataFrame:
+    from .allocate import DayProjection, PriceParams, sampling_probabilities, scores
+
+    params = params or PriceParams()
+    start = city.index.get(start_loc)
+    eligible, dist_km = _eligible(city, start, hour, travel_mode, as_of)
+    space = fitted.space
+    pos = np.array([space.index.get(v, -1) for v in city.locations])
+    eligible &= pos >= 0
+    if not eligible.any():
+        return _empty_result().assign(**{c: pd.Series(dtype="float64") for c in PRICED_COLUMNS})
+
+    # Utility of the choice model for each venue at its own arrival hour.
+    arrival = np.clip(hour + (np.nan_to_num(dist_km, nan=0.0) > config.NEXT_HOUR_ARRIVAL_KM).astype(int), 0, 23)
+    origin = space.index.get(start_loc)
+    relevance = fitted.choice.log_relevance()[origin] if origin is not None else np.log(fitted.choice.pop)
+    safe = np.where(pos >= 0, pos, 0)
+    utility = relevance[safe] + fitted.choice.beta[safe, arrival]
+
+    # Crowding price from the forecast for that weekday and month (the dashboard has no live scans).
+    day = pd.Timestamp(city.date_max if as_of is None else as_of)
+    month = int(month) if month else day.month
+    projection = DayProjection.start(fitted.forecast_arrivals[day.dayofweek, month - 1], fitted.dwell.kernel,
+                                     fitted.capacity, space.open_by_hour, params)
+    price = np.zeros(len(city.locations))
+    load_ratio = np.zeros(len(city.locations))
+    for h in np.unique(arrival[eligible]):
+        at = eligible & (arrival == h)
+        price[at] = projection.price(int(h))[0][pos[at]]
+        load_ratio[at] = projection.lhat[0][pos[at], h] / fitted.capacity[pos[at]]
+
+    score = scores(utility, price, eligible, params)
+    prob = sampling_probabilities(score)
+    order = np.flatnonzero(eligible)
+    chosen = order[np.argsort(-score[order], kind="stable")][:k]
+
+    weather = normalize_weather(weather_override)
+    weather_score = np.array([compute_weather_score(weather, city.venue_type[i].lower(), month) for i in chosen])
+    final = score[chosen]
+    lo, hi = final.min(), final.max()
+    normalized = np.clip(np.round((final - lo) / (hi - lo) * 100, 1), 0, 100) if hi > lo else np.full(final.shape, 50.0)
+    time_score = _hour_column(city.time_score_by_hour, hour, 0.0)
+    pressure = _hour_column(city.pressure_by_hour, hour, np.nan)
+    direct = city.transition_matrix[start][chosen] if start is not None else np.zeros(chosen.size)
+    return pd.DataFrame(
+        {
+            "LOCATIE": [city.locations[i] for i in chosen],
+            "NormalizedScore": normalized,
+            "FinalScore": final,
+            "relevance": np.exp(relevance[safe[chosen]]),
+            "novelty": city.novelty[chosen],
+            "time_score": time_score[chosen],
+            "weather_score": weather_score,
+            "pop_norm": city.pop_norm[chosen],
+            "dist_km": dist_km[chosen],
+            "pressure_capped": np.where(np.isnan(pressure[chosen]), NEUTRAL_PRESSURE, pressure[chosen]),
+            "cap": fitted.capacity[pos[chosen]],
+            "assigned_so_far": np.zeros(chosen.size, dtype="int64"),
+            "rec_count": np.zeros(chosen.size, dtype="int64"),
+            "dist_hour_count": np.zeros(chosen.size, dtype="int64"),
+            "prob": np.where(direct > 0, direct, np.nan),
+            "Venue_Type": city.venue_type[chosen],
+            "maps": _links(city, start, chosen, travel_mode),
+            "utility": utility[chosen],
+            "crowding_price": price[chosen],
+            "load_ratio": load_ratio[chosen],
+            "sampling_prob": prob[chosen],
+        },
+        columns=RESULT_COLUMNS + PRICED_COLUMNS,
     )

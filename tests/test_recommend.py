@@ -117,3 +117,23 @@ def test_rain_favours_indoor_venues(city):
     outdoor_sunny = (_rec(city, weather_override=sunny, **kwargs)["Venue_Type"] == "Outdoor").mean()
     outdoor_storm = (_rec(city, weather_override=storm, **kwargs)["Venue_Type"] == "Outdoor").mean()
     assert outdoor_storm < outdoor_sunny
+
+
+def test_priced_method_returns_probabilities_prices_and_only_open_feasible_venues(sample_city, fitted):
+    from tourist_flow.recommend import PRICED_COLUMNS
+
+    start = sample_city.locations[0]
+    result = recommend(sample_city, start, hour=14, month=7, k=5, method="priced", fitted=fitted)
+    assert list(result.columns) == RESULT_COLUMNS + PRICED_COLUMNS
+    assert 0 < len(result) <= 5 and start not in set(result["LOCATIE"])
+    assert (result["sampling_prob"] > 0).all() and result["sampling_prob"].sum() <= 1 + 1e-9
+    assert (result["crowding_price"] >= 0).all()
+    assert result["FinalScore"].is_monotonic_decreasing
+    assert recommend(sample_city, start, hour=3, month=7, method="priced", fitted=fitted).empty
+
+
+def test_priced_method_needs_a_fitted_model(city):
+    with pytest.raises(ValueError):
+        recommend(city, START, method="priced")
+    with pytest.raises(ValueError):
+        recommend(city, START, method="nope")
