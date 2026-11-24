@@ -26,9 +26,33 @@ GOOGLE_MAPS_KEY = config.get_google_maps_api_key()
 
 
 @st.cache_resource(show_spinner="Loading visit data...")
+def _load_visits():
+    return load_visits()
+
+
+@st.cache_resource(show_spinner="Loading visit data...")
 def _load_city():
     """Load the visits and precompute all lookups once per server process."""
-    return build_city_data(load_visits())
+    return build_city_data(_load_visits())
+
+
+@st.cache_resource(show_spinner="Fitting the crowding model...")
+def _load_fitted():
+    """Choice model, dwell, capacity and forecast for the priced method (fitted on the training period)."""
+    from tourist_flow.eval.crowding import MIN_CAPACITY
+    from tourist_flow.eval.fit import fit
+    from tourist_flow.eval.run import SAMPLE_MIN_CAPACITY
+
+    is_sample = config.get_data_path().resolve() == config.DEFAULT_DATA_PATH.resolve()
+    return fit(_load_visits(), min_capacity=SAMPLE_MIN_CAPACITY if is_sample else MIN_CAPACITY)
+
+
+def _fitted_or_none():
+    try:
+        return _load_fitted()
+    except (ValueError, DataError):
+        logger.exception("The priced method is unavailable")
+        return None
 
 
 @st.cache_data(ttl=config.WEATHER_CACHE_TTL_S, show_spinner=False)
@@ -340,10 +364,13 @@ def find_peak_hours(trend_df, threshold=0.9):
 
 def get_swap_recommendations(start_loc, hour=14, k=5, travel_mode="walk",
                               hidden_gems_pct=25, avoid_busy_pct=50, mix_variety_pct=50,
-                              weather_override=None):
+                              weather_override=None, method="priced"):
     """Get swap recommendations based on user preferences."""
     if not ALGO_AVAILABLE:
         return pd.DataFrame()
+    fitted = _fitted_or_none() if method == "priced" else None
+    if method == "priced" and fitted is None:
+        method = "legacy"
 
     # Calculate weights from slider percentages
     w_weather = 0.20
@@ -380,11 +407,19 @@ def get_swap_recommendations(start_loc, hour=14, k=5, travel_mode="walk",
             k=k,
             diversity_lambda=diversity_lambda,
             travel_mode=travel_mode,
-            weather_override=weather_override
+            weather_override=weather_override,
+            method=method,
+            fitted=fitted,
         )
         
         reasons = []
         for _, row in result.iterrows():
+            if method == "priced":
+                ratio = row.get('load_ratio', 0)
+                reason = ("Usually quiet at this hour" if ratio < 0.5 else
+                          "Some room left at this hour" if ratio < 0.9 else "Busy: ranked down by its crowding price")
+                reasons.append(reason)
+                continue
             if row.get('novelty', 0) > 0.7:
                 reason = "Hidden gem - rarely visited!"
             elif row.get('time_score', 0) > 0.7:
@@ -700,6 +735,16 @@ st.sidebar.divider()
 
 # Algorithm Parameters
 st.sidebar.subheader("⚙️ Algorithm Parameters")
+method_label = st.sidebar.radio(
+    "Recommendation method",
+    options=["Priced (crowding prices)", "Legacy (weighted score)"],
+    index=0,
+    key="rec_method",
+    help="**Priced**: ranks venues by how likely visitors are to go there minus a crowding price "
+         "that rises once a venue-hour is forecast to pass 70-90% of its usual busy level. "
+         "**Legacy**: the original weighted score; the sliders below only affect this method.",
+)
+rec_method = "priced" if method_label.startswith("Priced") else "legacy"
 st.sidebar.caption("Adjust recommendation weights using percentage sliders")
 
 slider_options = [0, 25, 50, 75, 100]
@@ -770,6 +815,7 @@ st.sidebar.caption(f"📈 Modeling: **{adoption_rate}%** adoption")
 st.sidebar.divider()
 
 st.session_state.preferences = {
+    'method': rec_method,
     'transport_mode': transport_mode,
     'weather_override': weather_params,
     'hidden_gems_pct': hidden_gems_pct,
@@ -1058,7 +1104,8 @@ with tab2:
                     hidden_gems_pct=hidden_gems_pct,
                     avoid_busy_pct=avoid_busy_pct,
                     mix_variety_pct=mix_variety_pct,
-                    weather_override=st.session_state.preferences.get('weather_override')
+                    weather_override=st.session_state.preferences.get('weather_override'),
+                    method=rec_method,
                 )
 
                 # If no recommendations within preferred radius, try with extended radius
@@ -1071,7 +1118,8 @@ with tab2:
                         hidden_gems_pct=hidden_gems_pct,
                         avoid_busy_pct=avoid_busy_pct,
                         mix_variety_pct=mix_variety_pct,
-                        weather_override=st.session_state.preferences.get('weather_override')
+                        weather_override=st.session_state.preferences.get('weather_override'),
+                        method=rec_method,
                     )
                     if not recommendations.empty:
                         extended_radius = True
@@ -1091,6 +1139,11 @@ with tab2:
                         st.warning(f"No alternatives found within your {radius_info[transport_mode]} {transport_mode} radius. "
                                    f"Showing alternatives within extended range (10 km). "
                                    f"Consider changing your mobility profile in the sidebar.")
+
+                    if rec_method == "priced" and 'sampling_prob' in recommendations.columns:
+                        st.info("Priced method: these are the venues with the highest score (utility minus crowding "
+                                "price). A live system would give each visitor a random draw from the sampling "
+                                "probabilities instead, so that not everyone is sent to the same place.")
 
                     # Store selected recommendation for phone preview
                     if 'selected_swap' not in st.session_state:
@@ -1118,6 +1171,16 @@ with tab2:
                                 crowd_emoji, crowd_label = get_crowd_status(time_score)
                                 st.metric("👥 Crowd", f"{crowd_emoji} {crowd_label}")
                             
+                            if 'sampling_prob' in rec.index:
+                                pcols = st.columns(4)
+                                pcols[0].metric("Utility", f"{rec['utility']:.2f}",
+                                                help="Log-odds that a visitor here goes to this venue next (choice model, train period).")
+                                pcols[1].metric("Crowding price", f"{rec['crowding_price']:.2f}",
+                                                help="Rises once the forecast load passes the threshold share of the venue's usual busy level.")
+                                pcols[2].metric("Forecast load", f"{rec['load_ratio']:.0%}",
+                                                help="Forecast card-holder occupancy at arrival, relative to the venue's usual busy level (not a headcount).")
+                                pcols[3].metric("Sampling probability", f"{rec['sampling_prob']:.1%}")
+
                             with st.expander("📊 Score breakdown", expanded=False):
                                 score_cols = st.columns(5)
                                 with score_cols[0]:

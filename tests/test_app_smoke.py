@@ -43,3 +43,13 @@ def test_missing_data_shows_a_message_instead_of_crashing(monkeypatch, tmp_path)
     st.cache_resource.clear()
     assert not broken.exception, [e.value for e in broken.exception]
     assert any("could not be loaded" in e.value for e in broken.error)
+
+
+def test_app_defaults_to_the_priced_method_and_can_switch_to_legacy(app):
+    radio = next(r for r in app.radio if r.label == "Recommendation method")
+    assert radio.value.startswith("Priced")
+    assert any(m.label == "Sampling probability" for m in app.metric)
+    radio.set_value("Legacy (weighted score)").run()
+    assert not app.exception, [e.value for e in app.exception]
+    assert not any(m.label == "Sampling probability" for m in app.metric)
+    radio.set_value("Priced (crowding prices)").run()
