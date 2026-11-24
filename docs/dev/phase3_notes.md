@@ -199,3 +199,29 @@ flag shown). NOR in percent.
 **The ranking oracle > legacy > random > least_loaded does not change in any run.** NOR rises
 with the follow rate for every policy, including legacy. The audit's prototype found the opposite
 (legacy worse at higher adoption), and this harness does not reproduce that.
+
+## Code map (for Phase 4)
+
+Everything lives in `tourist_flow/eval/`. Venue arrays are indexed by `Fitted.space.venues`
+(`n` venues); `S` = seeds, `m` = opportunities in a day, hours 0-23.
+
+| module | key contents |
+|---|---|
+| `split.py` | `PERIODS`, `period_bounds`, `period_days`, `card_periods` (period of each card's first scan, `None` outside), `split_visits` |
+| `dwell.py` | constants `WALK_KMH 4.8`, `DETOUR_FACTOR 1.3`, `NEAR_KM 1.0`, `DWELL_QUANTILE 0.30`, `MIN_PAIRS 200`, `PRIOR_WEIGHT 200`, `DWELL_CLAMP_H (0.25, 4)`, `SIGMA 0.5`, `KERNEL_HOURS 6`; `DwellModel(venues, median_h, n_pairs, source, kernel)`; `survival_kernel`, `nearby_residuals`, `estimate_dwell(..., multiplier)` |
+| `crowding.py` | `MIN_CAPACITY 10`, `CAPACITY_QUANTILE 0.90`; `arrivals_by_day -> (D, n, 24)`, `occupancy(arrivals, kernel)`, `capacity(load, open_by_hour, active, quantile, min_capacity)`, `overflow(load, cap, open_by_hour)` |
+| `opportunities.py` | `ACTIVE_WINDOW_DAYS 30`; `VenueSpace` (lat, lon, `dist_km`, category, `open_by_hour`, causal `active`, `active_on(day)`); `causal_activity`; `Opportunities` (per row: day, `t_origin`, origin, actual, hour, `support`, `forced`, `feasible`; `rows_of_day(d)`); `build_opportunities(visits, period, space, max_km)` |
+| `choice.py` | `BETA_CLIP 2`, `ALPHA_GRID (5, 20, 50, 100)`, `SLOT_WEIGHTS (1, 0.6, 0.36)`, `SCENARIOS`; `ChoiceModel(counts, pop, beta, alpha)` with `utilities(origin, hour)`; `masked_softmax`, `salience`, `response_probabilities`, `follow_rate`, `random_lists`, `calibrate_delta` (bisection), `prediction_scores`, `evaluate_choice` |
+| `fit.py` | `Fitted(space, dwell, capacity (n,), forecast (7, 12, n, 24) weekday x month mean train occupancy, choice, legacy_city, dwell_multiplier, capacity_quantile, min_capacity)`; `fit(train visits, ...)`, `tune_alpha`, `calibrate_scenarios` (20,000 rows, seed 20231231) |
+| `replay.py` | `couple(q, p0, actual, u_keep, u_draw)`; `DayContext(d, date, origin, actual, hour, u, p0, support, feasible, arrivals, fitted, seeds, k)`; `DayState(arrivals (S, n, 24), load (S, n, 24))`; `apply_move`; `Policy` with `start_day(day, state)`, `recommend(i, day, state) -> (S, k)` indices with -1 for empty slots or `None`, `observe(i, new, day, state)`; `replay_day`, `day_context`, `response_uniforms` (stream `[1, seed, day]`), `replay(opps, fitted, policies, delta, seeds, k=3, days=None)` |
+| `policies.py` | `POLICY_IDS` (`priced` reserved as 5); `Organic`, `RandomPolicy` (stream `[2, policy id, seed, day]`), `LegacyPolicy`, `LeastLoaded`, `Oracle`; `make_policy(name, travel_mode)`. New policies must be added here |
+| `metrics.py` | `BOOTSTRAP_RESAMPLES 1000`, `BOOTSTRAP_SEED 20240101`; `summarize(result, scenario)` -> records `{policy, scenario, metric, value, ci_low, ci_high}`; `receivers_table`, `table` |
+| `run.py` | the CLI (`--help` lists flags); `SAMPLE_MIN_CAPACITY 1`; writes `summary.json` (meta + results), `by_day.csv`, `receivers.csv`; test period needs `--confirm-test-run` |
+
+Test fixtures in `tests/conftest.py`: `eval_visits` (the bundled sample) and `fitted`
+(`fit(eval_visits, min_capacity=1.0)`). Phase 4 tests should reuse them.
+
+**What Phase 4's `priced` policy can use directly:** `day.u` (utilities), `day.p0`, `day.feasible`,
+`fitted.dwell.kernel` (the `S_j(k)` of 4.1), `fitted.capacity` (`C`), `fitted.forecast` (the
+starting `Lhat`), `state.load` (actual arrivals so far, including moves), and `observe` for
+updating its own projection. The plan's `theta`, `lam`, `eps`, `a`, `kappa` are not implemented yet.
