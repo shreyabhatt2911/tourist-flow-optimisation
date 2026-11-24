@@ -170,7 +170,7 @@ class Priced(Policy):
         self.shown_today = np.zeros(copies)
         self.moved_today = np.zeros(copies)
         n = day.feasible.shape[1]
-        self.noise = np.stack([gumbel_noise(np.random.default_rng([POLICY_STREAM, POLICY_IDS[self.name], s, day.d]), (day.m, n))
+        self.noise = np.stack([gumbel_noise(np.random.default_rng([POLICY_STREAM, POLICY_IDS["priced"], s, day.d]), (day.m, n))
                                for s in day.seeds])
 
     def recommend(self, i, day, state):
