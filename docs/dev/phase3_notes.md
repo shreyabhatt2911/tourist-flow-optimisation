@@ -137,14 +137,19 @@ uv run python -m tourist_flow.eval.run --period validation --scenario central --
 There are 184 days and 140,678 opportunities. Overflow without any policy (organic) is 19,923
 card-holder-hours.
 
-| policy | NOR [95% CI] | minus random [95% CI] | harm / relief | top-3 receiver share | effective receivers | overflow removed per 100 redirects | accepted per shown list |
-|---|---|---|---:|---:|---:|---|---:|
-| random | 6.6% [6.0, 7.3] | 0 | 0.32 | 14% | 36.6 | 9.4 [8.4, 10.4] | 10.0% |
-| legacy | 12.2% [11.3, 13.2] | +5.6 pp [+5.1, +6.1] | 0.20 | 19% | 26.7 | 13.7 [12.0, 15.3] | 12.9% |
-| least_loaded | 3.0% [2.7, 3.3] | -3.6 pp [-4.1, -3.2] | 0.07 | 34% | 18.0 | 14.0 [12.0, 15.9] | 3.3% |
-| oracle | 26.0% [23.8, 28.5] | +19.4 pp [+17.7, +21.2] | 0.00 | 47% | 9.8 | 71.9 [68.8, 74.8] | 19.8% |
+| policy | NOR [95% CI] | minus random [95% CI] | harm / relief | top-3 receiver share | effective receivers | overflow removed per 100 redirects | follow rate | accepted per shown list |
+|---|---|---|---:|---:|---:|---|---:|---:|
+| random | 6.6% [6.0, 7.3] | 0 | 0.32 | 14% | 36.6 | 9.4 [8.4, 10.4] | 10.0% | 10.0% |
+| legacy | 12.2% [11.3, 13.2] | +5.6 pp [+5.0, +6.1] | 0.20 | 19% | 26.7 | 13.7 [12.0, 15.3] | 12.9% | 12.7% |
+| least_loaded | 3.0% [2.7, 3.3] | -3.6 pp [-4.1, -3.2] | 0.07 | 34% | 18.0 | 14.0 [12.0, 15.9] | 3.3% | 3.0% |
+| oracle | 26.0% [23.8, 28.4] | +19.4 pp [+17.7, +21.2] | 0.00 | 47% | 9.8 | 71.9 [68.8, 74.8] | 15.1% | 19.8% |
 
 Legacy closes 29% [26, 32] of the gap between random and the oracle.
+
+*Follow rate* is the share of opportunities whose next venue is on the shown list, minus the share
+that would have gone there anyway (the quantity the scenarios calibrate for random lists). *Accepted
+per shown list* is the share of shown lists that changed the next venue. The oracle shows a list in
+only 26% of opportunities, so the two differ most for it.
 
 **This does not confirm the audit's hypothesis.** The audit expected legacy below random and heavy
 herding. Here legacy beats random by 5.6 points, with an interval that excludes zero, and sends 19%
@@ -152,7 +157,7 @@ of redirects to its top three receivers, not 57-59%. The lost prototype cannot b
 These are the differences that are known:
 
 1. **Acceptance.** Legacy lists venues the choice model rates as attractive, and a salience bonus
-   moves more people toward attractive venues, so 12.9% of its lists are followed against random's
+   moves more people toward attractive venues, so legacy's follow rate is 12.9% against random's
    calibrated 10%. This is a property of the assumed response model. Under a response in which
    acceptance does not depend on attractiveness, the gap would be smaller.
 2. **Targeting.** Per accepted redirect, legacy removes more overflow (13.7 against 9.4 per 100,
@@ -165,12 +170,12 @@ These are the differences that are known:
 **Other findings:**
 
 - **`least_loaded` is the weakest active policy.** The emptiest venues are unattractive under the
-  choice model, so only 3.3% of its lists are followed. It sends a third of its redirects to three
-  Zaanstreek windmills.
+  choice model, so its follow rate is only 3.3%. It sends a third of its redirects to three Zaanse
+  Schans venues: two oil mills (De Bonte Hen, De Zoeker) and a cooperage (Kuiperij Tiemstra).
 - **The oracle herds** (47% to Rembrandthuis, Moco and Rijksmuseum), because the venues with spare
   room at busy hours are the large ones. The plan's 25% herding target therefore conflicts with pure
   overflow reduction, and Phase 4 has to trade the two.
-- **Extra distance comes out negative** (mean -1.2 km for legacy and random). Redirects are capped
+- **Extra distance comes out negative** (mean -1.2 km for random, -1.7 km for legacy). Redirects are capped
   at 2 km walking, while many actual next trips are longer (day trips, cross-city moves). The p90 is
   +0.3 km (legacy) to +0.8 km (oracle).
 - **Utility change is positive for random** (+0.024 per opportunity). The salience bonus moves
