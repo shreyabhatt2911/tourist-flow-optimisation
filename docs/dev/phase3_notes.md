@@ -60,3 +60,21 @@ Transitions are now same-day and at most 4 hours apart, the model has an hour-of
 candidates are restricted to venues active, open at the arrival hour and not yet visited. The
 arrival hour is the hour of the actual next scan, information a live system would only
 approximate. The gain over the unsmoothed Markov model is small in hit rate and clearer in log-loss.
+
+## 3.5 Response to a recommendation
+
+A shown list adds `delta * (1.0, 0.6, 0.36)` to the utilities of the venues in slots 1-3. For each
+scenario, `delta` is found by bisection so that random 3-venue lists, on a seeded sample of 20,000
+validation opportunities, change the next venue in that share of cases.
+
+| scenario | follow rate | delta, real data | delta, sample |
+|---|---:|---:|---:|
+| pessimistic | 5% | 0.86 | 0.93 |
+| central | 10% | 1.52 | 1.56 |
+| optimistic | 20% | 2.54 | 2.46 |
+
+**These follow rates are assumptions.** The data contain no recommendations, so nothing in them
+identifies how often a tourist follows one. Published field evidence suggests small effects. In the
+randomised trial of Chiang et al. (2026) on school-choice recommendations, 16.4% of treated
+applicants ranked a recommended programme against 10.5% of controls, about +6 percentage points.
+The three scenarios bracket that figure. Every result is reported for all three.

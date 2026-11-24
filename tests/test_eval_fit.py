@@ -1,7 +1,8 @@
 import numpy as np
 
+from tourist_flow.eval.choice import SCENARIOS
 from tourist_flow.eval.crowding import MIN_CAPACITY
-from tourist_flow.eval.fit import tune_alpha
+from tourist_flow.eval.fit import calibrate_scenarios, tune_alpha
 from tourist_flow.eval.opportunities import build_opportunities
 
 
@@ -32,3 +33,11 @@ def test_validation_opportunities_and_alpha_tuning(eval_visits, fitted):
     assert alpha in set(table["alpha"]) and len(table) == 4
     model = table.set_index("alpha").loc[alpha]
     assert model["top5"] > 0.2
+
+
+def test_scenarios_are_calibrated_in_order(eval_visits, fitted):
+    opps = build_opportunities(eval_visits, "validation", fitted.space, max_km=2.0)
+    deltas = calibrate_scenarios(fitted.choice, opps)
+    assert list(deltas) == list(SCENARIOS)
+    assert 0 < deltas["pessimistic"] < deltas["central"] < deltas["optimistic"]
+    assert calibrate_scenarios(fitted.choice, opps) == deltas, "calibration is seeded"

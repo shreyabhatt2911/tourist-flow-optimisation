@@ -9,7 +9,16 @@ import pandas as pd
 
 from ..data import CityData, build_city_data, build_transitions
 from ..venues import location_info
-from .choice import ALPHA_GRID, DEFAULT_ALPHA, ChoiceModel, evaluate_choice, fit_choice
+from .choice import (
+    ALPHA_GRID,
+    DEFAULT_ALPHA,
+    SCENARIOS,
+    ChoiceModel,
+    calibrate_delta,
+    evaluate_choice,
+    fit_choice,
+    random_lists,
+)
 from .crowding import CAPACITY_QUANTILE, arrivals_by_day, capacity, occupancy
 from .dwell import DwellModel, estimate_dwell
 from .opportunities import Opportunities, VenueSpace, venue_space
@@ -87,3 +96,25 @@ def tune_alpha(choice: ChoiceModel, validation: Opportunities, grid=ALPHA_GRID) 
         rows.append({"alpha": alpha, **scores["model"]})
     table = pd.DataFrame(rows)
     return float(table.loc[table["log_loss"].idxmin(), "alpha"]), table
+
+
+CALIBRATION_ROWS = 20_000
+CALIBRATION_SEED = 20231231
+
+
+def calibrate_scenarios(
+    choice: ChoiceModel, validation: Opportunities, k: int = 3, max_rows: int = CALIBRATION_ROWS
+) -> dict[str, float]:
+    """Salience ``delta`` per follow-rate scenario, so that random ``k``-lists reach that rate.
+
+    Calibrated on (a seeded sample of) validation opportunities where at least one venue can be
+    shown. The follow rates themselves are assumptions, not estimates (see :mod:`.choice`).
+    """
+    rng = np.random.default_rng(CALIBRATION_SEED)
+    rows = np.flatnonzero(validation.feasible.any(axis=1))
+    if len(rows) > max_rows:
+        rows = np.sort(rng.choice(rows, size=max_rows, replace=False))
+    u = choice.utilities(validation.origin[rows], validation.hour[rows])
+    lists = random_lists(validation.feasible[rows], k, rng)
+    support = validation.support[rows]
+    return {name: calibrate_delta(rate, u, support, lists) for name, rate in SCENARIOS.items()}
