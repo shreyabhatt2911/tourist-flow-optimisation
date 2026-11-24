@@ -30,3 +30,33 @@ under 3-4 h, and bike rentals at about 20 minutes, which cannot be right for a b
 Lovers (0.61 h) is also short for a cruise. The estimates are left as measured. The dwell
 sensitivity (multipliers 0.5, 1, 1.5) is what guards the conclusions, and the ranking of policies
 must hold across it.
+
+## 3.3 Occupancy and capacity
+
+Capacity is the 90th percentile of train occupancy over each venue's open hours, counting only
+days on which the venue was active. A long absence (Lookout in 2023) therefore does not make the
+venue look quiet. On the real data the median capacity across venues is the 10 card-holder floor:
+more than half the venues never reach that many card holders at once in a typical busy hour, so
+overflow is concentrated in the large venues. This is the weighting the research note intends.
+
+## 3.4 Choice model (real data, validation period)
+
+- **Opportunities:** 140,678 validation transitions. The actual next venue had to be added to the
+  model's support in 0.9% of them: a revisit, or a venue closed by the train opening table.
+- **Venues per opportunity:** the model considers 77 on average, and 34 lie within the 2 km
+  walking cap. In 0.9% of opportunities no venue is within reach, so nothing can be shown.
+- **Smoothing:** alpha was tuned over 5, 20, 50 and 100. Log-loss falls only slightly with alpha
+  (2.770 to 2.752), and 100, the edge of the grid, wins. Following the plan's grid, alpha = 100 is
+  used.
+
+| model | top-1 | top-5 | log-loss |
+|---|---:|---:|---:|
+| choice model (alpha 100) | 28.8% | 63.4% | 2.75 |
+| popularity only | 14.4% | 33.8% | 3.63 |
+| unsmoothed Markov (log-loss with p floored at 1e-6) | 28.7% | 62.6% | 2.83 |
+
+The top-5 rate is higher than the audit's 48% against 36% because the definitions differ.
+Transitions are now same-day and at most 4 hours apart, the model has an hour-of-day term, and the
+candidates are restricted to venues active, open at the arrival hour and not yet visited. The
+arrival hour is the hour of the actual next scan, information a live system would only
+approximate. The gain over the unsmoothed Markov model is small in hit rate and clearer in log-loss.

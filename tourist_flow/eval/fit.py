@@ -1,0 +1,89 @@
+"""Everything the replay needs, fitted on the training period only."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+
+import numpy as np
+import pandas as pd
+
+from ..data import CityData, build_city_data, build_transitions
+from ..venues import location_info
+from .choice import ALPHA_GRID, DEFAULT_ALPHA, ChoiceModel, evaluate_choice, fit_choice
+from .crowding import CAPACITY_QUANTILE, arrivals_by_day, capacity, occupancy
+from .dwell import DwellModel, estimate_dwell
+from .opportunities import Opportunities, VenueSpace, venue_space
+from .split import period_days, split_visits
+
+
+@dataclass(frozen=True)
+class Fitted:
+    space: VenueSpace
+    dwell: DwellModel
+    capacity: np.ndarray
+    """``(n,)`` card holders present at the venue's busy level (see :func:`.crowding.capacity`)."""
+    forecast: np.ndarray
+    """``(7, 12, n, 24)`` mean train occupancy by weekday and month: what a planner expects."""
+    choice: ChoiceModel
+    legacy_city: CityData
+    """The current recommender's lookups, built from train visits, with replay-safe activity."""
+    dwell_multiplier: float
+    capacity_quantile: float
+
+
+def _forecast(load: np.ndarray, days: pd.DatetimeIndex) -> np.ndarray:
+    overall = load.mean(axis=0)
+    table = np.broadcast_to(overall, (7, 12) + overall.shape).copy()
+    for (weekday, month), rows in pd.Series(range(len(days))).groupby([days.dayofweek, days.month]):
+        table[weekday, month - 1] = load[rows.to_numpy()].mean(axis=0)
+    return table
+
+
+def fit(
+    visits: pd.DataFrame,
+    *,
+    dwell_multiplier: float = 1.0,
+    capacity_quantile: float = CAPACITY_QUANTILE,
+    alpha: float = DEFAULT_ALPHA,
+) -> Fitted:
+    """Fit on the cards of the training period (see :mod:`.split`)."""
+    train = split_visits(visits)["train"]
+    if train.empty:
+        raise ValueError("the data has no cards in the training period (2022-04-01 to 2023-06-30)")
+    city = build_city_data(train)
+    open_of = {venue: city.open_by_hour[i] for i, venue in enumerate(city.locations)}
+    space = venue_space(visits, open_of)
+
+    moves = build_transitions(train)
+    coords = {v: tuple(info["coords"]) for v, info in location_info.items()}
+    categories = dict(zip(space.venues, space.category))
+    dwell = estimate_dwell(moves, space.venues, coords, categories, multiplier=dwell_multiplier)
+
+    days = period_days("train")
+    load = occupancy(arrivals_by_day(train, space.venues, days), dwell.kernel)
+    cap = capacity(load, space.open_by_hour, space.active_on_days(days), quantile=capacity_quantile)
+
+    # The legacy recommender keeps its own venue axis; give it the same past-only activity.
+    position = [space.index[v] for v in city.locations]
+    legacy_city = replace(city, active_by_day=space.active[:, position], date_min=space.first_day)
+
+    return Fitted(
+        space=space,
+        dwell=dwell,
+        capacity=cap,
+        forecast=_forecast(load, days),
+        choice=fit_choice(train, moves, space.venues, alpha=alpha),
+        legacy_city=legacy_city,
+        dwell_multiplier=dwell_multiplier,
+        capacity_quantile=capacity_quantile,
+    )
+
+
+def tune_alpha(choice: ChoiceModel, validation: Opportunities, grid=ALPHA_GRID) -> tuple[float, pd.DataFrame]:
+    """The smoothing ``alpha`` with the lowest validation log-loss, and the scores of every value tried."""
+    rows = []
+    for alpha in grid:
+        scores = evaluate_choice(choice.with_alpha(alpha), validation.origin, validation.hour, validation.support, validation.actual)
+        rows.append({"alpha": alpha, **scores["model"]})
+    table = pd.DataFrame(rows)
+    return float(table.loc[table["log_loss"].idxmin(), "alpha"]), table

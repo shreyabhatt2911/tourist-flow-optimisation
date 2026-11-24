@@ -59,6 +59,21 @@ def sample_city():
     return build_city_data(load_visits(SAMPLE_CSV))
 
 
+@pytest.fixture(scope="session")
+def eval_visits(tmp_path_factory):
+    """Synthetic cards spanning the train, validation and test periods, cleaned like the real data."""
+    path = tmp_path_factory.mktemp("eval") / "visits.csv"
+    write_csv(generate(n_cards=2500, seed=21, start="2022-04-01", end="2024-12-31"), path)
+    return load_visits(path)
+
+
+@pytest.fixture(scope="session")
+def fitted(eval_visits):
+    from tourist_flow.eval.fit import fit
+
+    return fit(eval_visits)
+
+
 @pytest.fixture
 def calm_weather():
     return dict(CALM_WEATHER)
