@@ -1,7 +1,6 @@
 import numpy as np
 
 from tourist_flow.eval.choice import SCENARIOS
-from tourist_flow.eval.crowding import MIN_CAPACITY
 from tourist_flow.eval.fit import calibrate_scenarios, tune_alpha
 from tourist_flow.eval.opportunities import build_opportunities
 
@@ -10,7 +9,7 @@ def test_fit_produces_aligned_tables(fitted):
     n = len(fitted.space.venues)
     assert fitted.space.dist_km.shape == (n, n)
     assert fitted.dwell.kernel.shape[0] == n
-    assert fitted.capacity.shape == (n,) and (fitted.capacity >= MIN_CAPACITY).all()
+    assert fitted.capacity.shape == (n,) and (fitted.capacity >= fitted.min_capacity).all()
     assert fitted.forecast.shape == (7, 12, n, 24)
     assert fitted.choice.counts.shape == (n, n)
     assert np.isclose(fitted.choice.pop.sum(), 1.0)

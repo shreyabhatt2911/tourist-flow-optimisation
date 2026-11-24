@@ -19,7 +19,7 @@ from .choice import (
     fit_choice,
     random_lists,
 )
-from .crowding import CAPACITY_QUANTILE, arrivals_by_day, capacity, occupancy
+from .crowding import CAPACITY_QUANTILE, MIN_CAPACITY, arrivals_by_day, capacity, occupancy
 from .dwell import DwellModel, estimate_dwell
 from .opportunities import Opportunities, VenueSpace, venue_space
 from .split import period_days, split_visits
@@ -38,6 +38,7 @@ class Fitted:
     """The current recommender's lookups, built from train visits, with replay-safe activity."""
     dwell_multiplier: float
     capacity_quantile: float
+    min_capacity: float
 
 
 def _forecast(load: np.ndarray, days: pd.DatetimeIndex) -> np.ndarray:
@@ -53,9 +54,16 @@ def fit(
     *,
     dwell_multiplier: float = 1.0,
     capacity_quantile: float = CAPACITY_QUANTILE,
+    min_capacity: float = MIN_CAPACITY,
     alpha: float = DEFAULT_ALPHA,
 ) -> Fitted:
-    """Fit on the cards of the training period (see :mod:`.split`)."""
+    """Fit on the cards of the training period (see :mod:`.split`).
+
+    ``min_capacity`` is the floor below which a venue never counts as crowded: 10 card holders on the
+    real data. A smaller dataset (the synthetic sample has about a tenth of the real scans per day)
+    needs a proportionally smaller floor to show any crowding at all; the value used is recorded with
+    every result.
+    """
     train = split_visits(visits)["train"]
     if train.empty:
         raise ValueError("the data has no cards in the training period (2022-04-01 to 2023-06-30)")
@@ -70,7 +78,7 @@ def fit(
 
     days = period_days("train")
     load = occupancy(arrivals_by_day(train, space.venues, days), dwell.kernel)
-    cap = capacity(load, space.open_by_hour, space.active_on_days(days), quantile=capacity_quantile)
+    cap = capacity(load, space.open_by_hour, space.active_on_days(days), quantile=capacity_quantile, min_capacity=min_capacity)
 
     # The legacy recommender keeps its own venue axis; give it the same past-only activity.
     position = [space.index[v] for v in city.locations]
@@ -85,6 +93,7 @@ def fit(
         legacy_city=legacy_city,
         dwell_multiplier=dwell_multiplier,
         capacity_quantile=capacity_quantile,
+        min_capacity=min_capacity,
     )
 
 

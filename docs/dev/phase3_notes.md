@@ -78,3 +78,40 @@ identifies how often a tourist follows one. Published field evidence suggests sm
 randomised trial of Chiang et al. (2026) on school-choice recommendations, 16.4% of treated
 applicants ranked a recommended programme against 10.5% of controls, about +6 percentage points.
 The three scenarios bracket that figure. Every result is reported for all three.
+
+## 3.6 Replay
+
+**Design choices beyond the plan** (each is also in the code's docstrings):
+
+- **Opportunities and load:** opportunities are the transitions of the period's own cards.
+  Occupancy on each day uses every scan with a known time, of any card, because that is the real
+  load.
+- **Activity:** "active" uses only the past: a scan in the 30 days *before* the day. A replayed day
+  never learns from its own scans. The current recommender (`legacy`) gets the same activity table.
+- **Arrival hour:** policies are told the hour of the actual next arrival, and moved arrivals keep
+  that hour.
+- **Common random numbers:** the response draws for each (seed, day) are shared by all policies, so
+  differences between policies are paired. Each policy draws its own choices from a separate stream.
+- **The oracle:** it knows the day's arrivals and the actual next venue, and shows the venues where
+  one more arrival removes the most overflow (nothing when none helps). Visitors still respond
+  through the choice model, so it is a hindsight reference under the same response, not a proven
+  upper bound. The plan's test (`oracle` never worse than `random`) holds on the sample.
+- **`least_loaded`:** adds its own redirects to its weekday-month forecast, so it sees what it
+  caused.
+- **`legacy`:** uses default weights, neutral weather and fresh counters each day. It is asked for
+  extra venues and filtered to the feasible ones, because it does not know what the card visited.
+  Its lists do not depend on the seed.
+
+**Capacity floor and the sample.** On the real data, 96 of 108 venues sit at the 10 card-holder
+floor. The validation period has 19,923 card-holder-hours of overflow over 3,390 venue-hours at 41
+venues, and the five largest carry 60.5% of it. The sample has about a tenth of the real scans per
+day, so with the same floor it has 8 card-holder-hours of overflow at a single venue, and sample
+results would show nothing. `fit(min_capacity=...)` is therefore a parameter. The tests and the
+committed sample results use a floor of 1, scaled to the sample's volume and recorded in every
+`summary.json`. Real-data runs use the plan's 10. Because most venues sit at the floor, redirecting
+visitors into a small venue only counts as harm once more than 10 card holders are there at once.
+Read the harm figures with that in mind.
+
+**Speed (real data):** 10 validation days with 20 seeds took 0.0-1.7 s per policy, and 6.8 s for
+`legacy`, whose recommender call is the slowest step. A full validation run projects to about
+2-3 minutes for all five policies.

@@ -60,18 +60,17 @@ def sample_city():
 
 
 @pytest.fixture(scope="session")
-def eval_visits(tmp_path_factory):
-    """Synthetic cards spanning the train, validation and test periods, cleaned like the real data."""
-    path = tmp_path_factory.mktemp("eval") / "visits.csv"
-    write_csv(generate(n_cards=2500, seed=21, start="2022-04-01", end="2024-12-31"), path)
-    return load_visits(path)
+def eval_visits():
+    """The committed sample: synthetic cards spanning the train, validation and test periods."""
+    return load_visits(SAMPLE_CSV)
 
 
 @pytest.fixture(scope="session")
 def fitted(eval_visits):
+    """Fitted on the sample with a capacity floor of 1, scaled to its volume (see ``fit``)."""
     from tourist_flow.eval.fit import fit
 
-    return fit(eval_visits)
+    return fit(eval_visits, min_capacity=1.0)
 
 
 @pytest.fixture
