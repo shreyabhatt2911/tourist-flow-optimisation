@@ -115,3 +115,87 @@ Read the harm figures with that in mind.
 **Speed (real data):** 10 validation days with 20 seeds took 0.0-1.7 s per policy, and 6.8 s for
 `legacy`, whose recommender call is the slowest step. A full validation run projects to about
 2-3 minutes for all five policies.
+
+## 3.7-3.9 Metrics, intervals and runner
+
+`python -m tourist_flow.eval.run` writes `summary.json`, `by_day.csv` and `receivers.csv`. Intervals
+are 95% percentile intervals from 1,000 paired resamples of days, using seed-averaged daily values.
+The test period runs only with `--confirm-test-run`.
+
+Sample run (validation, central, 20 seeds, all five policies): 20 s. Real-data run: 136 s,
+inside the 10-minute budget.
+
+## Phase 3 result (real data, validation, central scenario, 20 seeds)
+
+Command:
+
+```bash
+uv run python -m tourist_flow.eval.run --period validation --scenario central --seeds 20 \
+    --out results/real/validation_central
+```
+
+There are 184 days and 140,678 opportunities. Overflow without any policy (organic) is 19,923
+card-holder-hours.
+
+| policy | NOR [95% CI] | minus random [95% CI] | harm / relief | top-3 receiver share | effective receivers | overflow removed per 100 redirects | accepted per shown list |
+|---|---|---|---:|---:|---:|---|---:|
+| random | 6.6% [6.0, 7.3] | 0 | 0.32 | 14% | 36.6 | 9.4 [8.4, 10.4] | 10.0% |
+| legacy | 12.2% [11.3, 13.2] | +5.6 pp [+5.1, +6.1] | 0.20 | 19% | 26.7 | 13.7 [12.0, 15.3] | 12.9% |
+| least_loaded | 3.0% [2.7, 3.3] | -3.6 pp [-4.1, -3.2] | 0.07 | 34% | 18.0 | 14.0 [12.0, 15.9] | 3.3% |
+| oracle | 26.0% [23.8, 28.5] | +19.4 pp [+17.7, +21.2] | 0.00 | 47% | 9.8 | 71.9 [68.8, 74.8] | 19.8% |
+
+Legacy closes 29% [26, 32] of the gap between random and the oracle.
+
+**This does not confirm the audit's hypothesis.** The audit expected legacy below random and heavy
+herding. Here legacy beats random by 5.6 points, with an interval that excludes zero, and sends 19%
+of redirects to its top three receivers, not 57-59%. The lost prototype cannot be compared directly.
+These are the differences that are known:
+
+1. **Acceptance.** Legacy lists venues the choice model rates as attractive, and a salience bonus
+   moves more people toward attractive venues, so 12.9% of its lists are followed against random's
+   calibrated 10%. This is a property of the assumed response model. Under a response in which
+   acceptance does not depend on attractiveness, the gap would be smaller.
+2. **Targeting.** Per accepted redirect, legacy removes more overflow (13.7 against 9.4 per 100,
+   intervals not overlapping) and creates less harm (harm/relief 0.20 against 0.32). A likely reason
+   is its filter that drops the 10% most visited venues, so it rarely sends anyone into an already
+   crowded venue.
+3. **Load counters.** They are live here (the audit found them never active), and loads are per
+   day, not pooled by hour of day over three years.
+
+**Other findings:**
+
+- **`least_loaded` is the weakest active policy.** The emptiest venues are unattractive under the
+  choice model, so only 3.3% of its lists are followed. It sends a third of its redirects to three
+  Zaanstreek windmills.
+- **The oracle herds** (47% to Rembrandthuis, Moco and Rijksmuseum), because the venues with spare
+  room at busy hours are the large ones. The plan's 25% herding target therefore conflicts with pure
+  overflow reduction, and Phase 4 has to trade the two.
+- **Extra distance comes out negative** (mean -1.2 km for legacy and random). Redirects are capped
+  at 2 km walking, while many actual next trips are longer (day trips, cross-city moves). The p90 is
+  +0.3 km (legacy) to +0.8 km (oracle).
+- **Utility change is positive for random** (+0.024 per opportunity). The salience bonus moves
+  probability mostly onto listed venues that were already likely, and low-utility venues on a list
+  are rarely taken. The metric therefore does not capture any cost of being nudged; treat it as a
+  model-based quantity, not a welfare measure.
+- **Newly over-threshold venue-hours:** random 144, legacy 186, least_loaded 14, oracle 1, out of
+  184 days x about 1,000 open venue-hours.
+
+## Sensitivity (real data, validation, 20 seeds)
+
+Each row changes one setting from the central run (`results/real/<run>/`, same command with the
+flag shown). NOR in percent.
+
+| run | flag | organic OV | random | legacy | least_loaded | oracle | legacy minus random [95% CI] | legacy top-3 share |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| central | | 19,923 | 6.6 | 12.2 | 3.0 | 26.0 | +5.6 [+5.0, +6.1] | 19% |
+| follow rate 5% | `--scenario pessimistic` | 19,923 | 3.3 | 6.6 | 1.6 | 14.9 | +3.4 [+3.0, +3.7] | 21% |
+| follow rate 20% | `--scenario optimistic` | 19,923 | 13.6 | 21.3 | 5.4 | 40.9 | +7.7 [+6.9, +8.4] | 19% |
+| dwell x 0.5 | `--dwell-multiplier 0.5` | 8,288 | 6.0 | 11.9 | 1.9 | 22.4 | +5.8 [+5.2, +6.4] | 19% |
+| dwell x 1.5 | `--dwell-multiplier 1.5` | 30,317 | 6.5 | 11.0 | 3.3 | 26.9 | +4.6 [+4.0, +5.2] | 19% |
+| capacity quantile 0.80 | `--capacity-quantile 0.80` | 35,180 | 5.4 | 10.8 | 2.4 | 20.1 | +5.5 [+5.0, +5.9] | 19% |
+| capacity quantile 0.95 | `--capacity-quantile 0.95` | 11,421 | 7.7 | 13.2 | 3.5 | 30.7 | +5.4 [+4.8, +6.2] | 19% |
+| bike, 5 km | `--travel-mode bike` | 19,923 | 5.7 | 13.1 | 2.5 | 26.4 | +7.4 [+6.7, +8.1] | 18% |
+
+**The ranking oracle > legacy > random > least_loaded does not change in any run.** NOR rises
+with the follow rate for every policy, including legacy. The audit's prototype found the opposite
+(legacy worse at higher adoption), and this harness does not reproduce that.
