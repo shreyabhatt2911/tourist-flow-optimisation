@@ -84,6 +84,8 @@ def test_moves_conserve_arrivals_and_follow_the_scenario(test_opps, fitted, summ
     expected = rows["follow"].sum() / rows["shown"].sum()
     assert expected == pytest.approx(0.10, abs=0.03), "summer days are close to the validation calibration"
     assert realised == pytest.approx(expected, abs=0.02)
+    nor = 1 - rows["ov"].sum() / rows["ov_org"].sum()
+    assert nor == pytest.approx((rows["relief"].sum() - rows["harm"].sum()) / rows["ov_org"].sum())
 
 
 def test_identical_seeds_give_identical_results(test_opps, fitted, summer_days, deltas):
