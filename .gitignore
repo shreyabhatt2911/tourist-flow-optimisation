@@ -10,6 +10,8 @@ data/*
 !tourist_flow/venues.csv
 # ...and the saved venue research (public OSM lookups, no visit data)
 !docs/research/venue_facts.csv
+# ...and evaluation results on the synthetic sample
+!results/sample/*.csv
 
 # Secrets
 *key*.txt
