@@ -8,8 +8,20 @@
    "random",
    "legacy",
    "least_loaded",
-   "oracle"
+   "oracle",
+   "priced"
   ],
+  "priced_params": {
+   "eps": 0.5,
+   "lam": 32.0,
+   "theta": 0.5,
+   "a": 0.2,
+   "kappa": 0.5,
+   "guard": true,
+   "only_if_cheaper": true,
+   "learn_compliance": true,
+   "nowcast": true
+  },
   "scenarios": {
    "central": 0.1
   },
@@ -158,6 +170,30 @@
   {
    "policy": "organic",
    "scenario": "central",
+   "metric": "NOR_above_floor",
+   "value": 0.0,
+   "ci_low": -2.220446049250313e-16,
+   "ci_high": 2.220446049250313e-16
+  },
+  {
+   "policy": "organic",
+   "scenario": "central",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "central",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "central",
    "metric": "NOR_minus_random",
    "value": -0.00428377118330614,
    "ci_low": -0.007815345482042827,
@@ -207,6 +243,22 @@
    "policy": "organic",
    "scenario": "central",
    "metric": "harm",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "central",
+   "metric": "harm_floor_venues",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "central",
+   "metric": "harm_above_floor_venues",
    "value": 0.0,
    "ci_low": null,
    "ci_high": null
@@ -358,6 +410,30 @@
   {
    "policy": "random",
    "scenario": "central",
+   "metric": "NOR_above_floor",
+   "value": 0.008755672653929736,
+   "ci_low": 0.004587366359658923,
+   "ci_high": 0.013336967556195855
+  },
+  {
+   "policy": "random",
+   "scenario": "central",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.02700863790085092,
+   "ci_low": 0.02508856105451328,
+   "ci_high": 0.028992024353225666
+  },
+  {
+   "policy": "random",
+   "scenario": "central",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.0683092485182526,
+   "ci_low": 0.06523980174088742,
+   "ci_high": 0.07149017596630768
+  },
+  {
+   "policy": "random",
+   "scenario": "central",
    "metric": "NOR_minus_random",
    "value": 0.0,
    "ci_low": 0.0,
@@ -408,6 +484,22 @@
    "scenario": "central",
    "metric": "harm",
    "value": 541.384010421071,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "central",
+   "metric": "harm_floor_venues",
+   "value": 153.4029472546369,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "central",
+   "metric": "harm_above_floor_venues",
+   "value": 387.9810631664341,
    "ci_low": null,
    "ci_high": null
   },
@@ -558,6 +650,30 @@
   {
    "policy": "legacy",
    "scenario": "central",
+   "metric": "NOR_above_floor",
+   "value": 0.030757582189516408,
+   "ci_low": 0.025103733300644946,
+   "ci_high": 0.0362864555289006
+  },
+  {
+   "policy": "legacy",
+   "scenario": "central",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.037534698286305124,
+   "ci_low": 0.03495580563912405,
+   "ci_high": 0.04022351174085136
+  },
+  {
+   "policy": "legacy",
+   "scenario": "central",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.052816023815075004,
+   "ci_low": 0.050136283089643435,
+   "ci_high": 0.055918724178967066
+  },
+  {
+   "policy": "legacy",
+   "scenario": "central",
    "metric": "NOR_minus_random",
    "value": 0.0015152234662811903,
    "ci_low": -0.0024311525684321904,
@@ -608,6 +724,22 @@
    "scenario": "central",
    "metric": "harm",
    "value": 513.1716418953399,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "central",
+   "metric": "harm_floor_venues",
+   "value": 213.18858665032377,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "central",
+   "metric": "harm_above_floor_venues",
+   "value": 299.9830552450161,
    "ci_low": null,
    "ci_high": null
   },
@@ -758,6 +890,30 @@
   {
    "policy": "least_loaded",
    "scenario": "central",
+   "metric": "NOR_above_floor",
+   "value": 0.0275033268972823,
+   "ci_low": 0.025031253404296034,
+   "ci_high": 0.030159002909152806
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "central",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0155263493142141,
+   "ci_low": 0.013989205535893811,
+   "ci_high": 0.017168876094858933
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "central",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.005256916567645005,
+   "ci_low": 0.003963312043030928,
+   "ci_high": 0.006608920886835149
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "central",
    "metric": "NOR_minus_random",
    "value": 0.011018386466205676,
    "ci_low": 0.0076332457907368366,
@@ -808,6 +964,22 @@
    "scenario": "central",
    "metric": "harm",
    "value": 118.04424390292857,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "central",
+   "metric": "harm_floor_venues",
+   "value": 88.18614821114004,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "central",
+   "metric": "harm_above_floor_venues",
+   "value": 29.85809569178854,
    "ci_low": null,
    "ci_high": null
   },
@@ -958,6 +1130,30 @@
   {
    "policy": "oracle",
    "scenario": "central",
+   "metric": "NOR_above_floor",
+   "value": 0.17843156976297259,
+   "ci_low": 0.16997647614947003,
+   "ci_high": 0.18628338551708523
+  },
+  {
+   "policy": "oracle",
+   "scenario": "central",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0012698550521705256,
+   "ci_low": 0.0008024699535318129,
+   "ci_high": 0.0018288394666365149
+  },
+  {
+   "policy": "oracle",
+   "scenario": "central",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 1.1327789565909565e-05,
+   "ci_low": 7.174296710892155e-07,
+   "ci_high": 2.9388340550019046e-05
+  },
+  {
+   "policy": "oracle",
+   "scenario": "central",
    "metric": "NOR_minus_random",
    "value": 0.16072584495826436,
    "ci_low": 0.15385984659389432,
@@ -1008,6 +1204,22 @@
    "scenario": "central",
    "metric": "harm",
    "value": 7.276828421186253,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "central",
+   "metric": "harm_floor_venues",
+   "value": 7.212489141594663,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "central",
+   "metric": "harm_above_floor_venues",
+   "value": 0.06433927959158961,
    "ci_low": null,
    "ci_high": null
   },
@@ -1072,6 +1284,246 @@
    "scenario": "central",
    "metric": "extra_km_p90",
    "value": 0.934178021344608,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "NOR",
+   "value": 0.026496442728138447,
+   "ci_low": 0.021268526046557396,
+   "ci_high": 0.03167020994399086
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "relief_share",
+   "value": 0.1460585578189959,
+   "ci_low": 0.140500343856726,
+   "ci_high": 0.15170236250296146
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm_share_of_organic",
+   "value": 0.11956211509085748,
+   "ci_low": 0.11425550808938403,
+   "ci_high": 0.1252394231021432
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm_share",
+   "value": 0.8185902755456869,
+   "ci_low": 0.7884364518976059,
+   "ci_high": 0.8522078698159247
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 5.578286215269083,
+   "ci_low": 4.378088251692442,
+   "ci_high": 6.676530070792671
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.07585353359330495,
+   "ci_low": 0.07106135936715383,
+   "ci_high": 0.080421247662561
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.14888303919296272,
+   "ci_low": 0.14579177674141652,
+   "ci_high": 0.15170931989077052
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "follow_rate",
+   "value": 0.14877459084159672,
+   "ci_low": 0.1460126704891616,
+   "ci_high": 0.1513666106804403
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9818802492549443,
+   "ci_low": 0.9798000609227195,
+   "ci_high": 0.9838236000986953
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "extra_km_per_redirect",
+   "value": -0.6486519850171322,
+   "ci_low": -0.698148165788431,
+   "ci_high": -0.6019054321822963
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "NOR_above_floor",
+   "value": 0.029158242631312836,
+   "ci_low": 0.022850978497465688,
+   "ci_high": 0.03587372848819008
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.03072772537258518,
+   "ci_low": 0.02874986905861738,
+   "ci_high": 0.032934710330302014
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.08883438971827232,
+   "ci_low": 0.08402849291158918,
+   "ci_high": 0.09376140299708242
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "NOR_minus_random",
+   "value": 0.022212671544832308,
+   "ci_low": 0.017523119745467542,
+   "ci_high": 0.02669019053155155
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "NOR_minus_legacy",
+   "value": 0.020697448078551117,
+   "ci_low": 0.015618791476142702,
+   "ci_high": 0.0258598174548269
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "oracle_gap_closed",
+   "value": 0.13820223841784915,
+   "ci_low": 0.10980726106251906,
+   "ci_high": 0.1641117963978286
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "OV",
+   "value": 5529.27975844616,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "relief",
+   "value": 829.5795339049607,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm",
+   "value": 679.0857392463242,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm_floor_venues",
+   "value": 174.52652191827653,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "harm_above_floor_venues",
+   "value": 504.55921732804774,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "newly_over_venue_hours",
+   "value": 979.0999999999999,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "accepted_redirects",
+   "value": 2697.85,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "top3_receiver_share",
+   "value": 0.17099679843661422,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "effective_receivers",
+   "value": 34.873412813124204,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "central",
+   "metric": "extra_km_p90",
+   "value": 0.6960907722465155,
    "ci_low": null,
    "ci_high": null
   }
