@@ -79,4 +79,39 @@ the synthetic sample crowding is close to noise, and the property on the real da
 
 ## 4.3 Tuning (real data, validation, central, 5 seeds, all 184 days)
 
+Command: `uv run python scripts/tune_priced.py --seeds 5 --out results/real/tuning_validation`.
+
+### First sweep (2026-11-24, kept in `results/real/tuning_validation_v1/`, superseded)
+
+Baselines at 5 seeds: random NOR 6.6%, legacy 12.0%. The rule picked `lam = 128, eps = 0.5,
+theta = 0.5`: NOR 20.8% (legacy +8.8 pp), utility change +0.28 per opportunity (the floor was 0,
+because random's is +0.024), top-3 receiver share 19%, harm 5.3% of organic overflow (random 3.2%),
+of which 1.7 points at floor venues. NOR rose with `lam` and fell with `eps` throughout, and the
+pick sat at a corner of the grid in all three parameters.
+
+**Why it was not used.** With those settings the 4.2 mechanism test failed. With an exact forecast
+on the sample, NOR at follow rates 5 / 10 / 20 / 50% was 7.1 / 13.2 / 19.1 / -37.2%. The cause was
+structural, not noise. `priced` always filled three slots, and once the headroom guard (whose
+headroom `theta * C - forecast` is small at `theta = 0.5`) had closed the quiet venues, the venues
+still on offer were the busy, expensive ones, and they were shown anyway. The price ranked venues
+but could not decide to show nothing. Without the guard the same point gave +9.4% at 50%, and at
+`theta = 0.9` it gave +21.7%.
+
+### The fix: offer only venues cheaper than the organic choice
+
+Showing venue `j` moves expected load from the visitor's organic choice to `j`, so it changes the
+expected crowding cost by `price_j - sum_j' p0_j' price_j'`. `priced` now offers `j` only when that
+is at most zero (`PriceParams.only_if_cheaper`, `allocate.cheaper_than_organic`). Lists may be
+shorter than `k` or empty, as the oracle's are. On the same exact-forecast check, the first sweep's
+point gives 7.0 / 13.1 / 19.4 / 9.8%, and the plan's `theta = 0.9` with `lam = 8, eps = 1` gives
+6.0 / 10.2 / 17.3 / 29.0%. The unit test now fixes those last parameters explicitly.
+
+**A robustness step was added to the pick rule before the second sweep.** Candidates that meet the
+utility rule are taken in order of central NOR, and the first whose validation NOR does not fall
+from the pessimistic to the central to the optimistic scenario is chosen (at most 10 tried). This
+is the acceptance's monotonicity condition, checked on validation, so that the test run is not the
+first place it is seen.
+
+### Second sweep (2026-11-25)
+
 Pending.
