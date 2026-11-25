@@ -112,6 +112,39 @@ from the pessimistic to the central to the optimistic scenario is chosen (at mos
 is the acceptance's monotonicity condition, checked on validation, so that the test run is not the
 first place it is seen.
 
-### Second sweep (2026-11-25)
+### Second sweep (2026-11-25, `results/real/tuning_validation/`)
 
-Pending.
+Same grid, seeds and days, with `only_if_cheaper`. (The replay took 7 hours of wall-clock time
+against 41 minutes for the first sweep; a 10-day timing run afterwards took 11 s for 20 seeds, so
+the laptop was most likely asleep for most of it.) Baselines are unchanged: random 6.6%, legacy
+12.0%.
+
+| lam | eps | theta | NOR | minus legacy | utility change | top-3 share | harm / organic OV | of which at floor venues |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **32** | **0.5** | **0.5** | **21.0%** | **+9.0 pp** | **+0.30** | **20%** | **6.7%** | **2.0%** |
+| 128 | 0.5 | 0.5 | 20.9% | +8.9 pp | +0.28 | 19% | 5.3% | 1.7% |
+| 8 | 0.5 | 0.5 | 20.5% | +8.4 pp | +0.31 | 21% | 8.1% | 2.3% |
+| 128 | 1 | 0.5 | 18.9% | +6.8 pp | +0.21 | 18% | 4.4% | 1.5% |
+| 128 | 2 | 0.5 | 15.2% | +3.2 pp | +0.11 | 17% | 2.7% | 1.1% |
+| 128 | 0.5 | 0.9 | 17.4% | +5.4 pp | +0.43 | 26% | 10.0% | 2.6% |
+| 0 | 1 | 0.9 | 9.4% | -2.7 pp | +0.35 | 26% | 10.0% | 2.1% |
+
+(Selected rows; all 45 are in `grid.csv`, the plots in `frontier.html`.)
+
+**Reading the sweep.**
+
+- **Once the cheaper-only rule is in, `lam` matters little** (2 to 128 within a point at
+  `eps = 0.5, theta = 0.5`). Most of the gain comes from the rule itself, which drops any venue
+  priced above the visitor's organic choice, and from `theta = 0.5`, which starts pricing early
+  enough to cover forecast error. With `lam = 0` there are no prices, so the rule does nothing, and
+  NOR is 2-10%.
+- **The temperature `eps` is the real trade-off.** Lower `eps` concentrates lists on the best-scoring
+  venues: more NOR, more harm, a slightly higher top-3 share. At `eps = 2` harm falls to about
+  random's level (2.7% against 3.2%) and NOR is still 15%.
+- **Herding stays under the 25% target** for every point with `theta` at 0.5 or 0.7, and reaches
+  26-29% only at `theta = 0.9`. The utility rule (change at least 0, because random's is positive)
+  never binds: every point has a positive model utility change.
+
+**Robustness step:** the first candidate, `lam = 32, eps = 0.5, theta = 0.5`, passed: validation
+NOR 13.3% (pessimistic) <= 21.0% (central) <= 29.5% (optimistic), at 5 seeds. These are the new
+defaults in `PriceParams`.
