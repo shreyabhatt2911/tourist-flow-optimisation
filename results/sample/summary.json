@@ -23,7 +23,9 @@
    "nowcast": true
   },
   "scenarios": {
-   "central": 0.1
+   "pessimistic": 0.05,
+   "central": 0.1,
+   "optimistic": 0.2
   },
   "seeds": 20,
   "days": 184,
@@ -64,7 +66,9 @@
    }
   ],
   "salience_delta": {
-   "central": 1.562643
+   "pessimistic": 0.932264,
+   "central": 1.562643,
+   "optimistic": 2.46377
   },
   "choice_model_validation": {
    "model": {
@@ -87,6 +91,1446 @@
   "opportunities_with_nothing_to_show_share": 0.013221
  },
  "results": [
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "NOR",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "relief_share",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm_share",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "follow_rate",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "extra_km_per_redirect",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.0,
+   "ci_low": -2.220446049250313e-16,
+   "ci_high": 2.220446049250313e-16
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_random",
+   "value": -0.0014586653211660083,
+   "ci_low": -0.0034008063155954115,
+   "ci_high": 0.0004780233242010262
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_legacy",
+   "value": -0.0033104762177477154,
+   "ci_low": -0.005936809850407146,
+   "ci_high": -0.0005516062076629361
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "oracle_gap_closed",
+   "value": -0.01686924464563007,
+   "ci_low": -0.039733431289926624,
+   "ci_high": 0.005599881641689964
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "OV",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "relief",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_venues",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "top3_receiver_share",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "effective_receivers",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "pessimistic",
+   "metric": "extra_km_p90",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "NOR",
+   "value": 0.0014586653211660083,
+   "ci_low": -0.00047802332420102676,
+   "ci_high": 0.003400806315595411
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "relief_share",
+   "value": 0.05075747882950653,
+   "ci_low": 0.04871140323626825,
+   "ci_high": 0.052826723036761676
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.04929881350834065,
+   "ci_low": 0.047176442238848246,
+   "ci_high": 0.0515191131074805
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm_share",
+   "value": 0.9712620611818505,
+   "ci_low": 0.9346343206228925,
+   "ci_high": 1.0095556776402925
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 0.9348779862322114,
+   "ci_low": -0.30501289872184023,
+   "ci_high": 2.1988107377364465
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.02088652168663777,
+   "ci_low": 0.01927961283557955,
+   "ci_high": 0.0224692717675313
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.0486628960518368,
+   "ci_low": 0.04783239966044172,
+   "ci_high": 0.04958874213408025
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "follow_rate",
+   "value": 0.04996978148491702,
+   "ci_low": 0.049419153587656015,
+   "ci_high": 0.05047446086201575
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9867786507721484,
+   "ci_low": 0.9851630743520897,
+   "ci_high": 0.9883679130728381
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.6596078228733173,
+   "ci_low": -0.7614731621612634,
+   "ci_high": -0.5700177792106806
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.003208543083917159,
+   "ci_low": 0.0005567744001340857,
+   "ci_high": 0.005809271462328641
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0140316822164923,
+   "ci_low": 0.012750237976136076,
+   "ci_high": 0.015305898222654978
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.035267131291848344,
+   "ci_low": 0.03337242218972432,
+   "ci_high": 0.037291505265021764
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_legacy",
+   "value": -0.001851810896581707,
+   "ci_low": -0.004000528606333167,
+   "ci_high": 0.00034937724826741487
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "OV",
+   "value": 5671.488664390807,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "relief",
+   "value": 288.2909858781078,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm",
+   "value": 280.0060971641187,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_venues",
+   "value": 79.69677755880386,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 200.30931960531484,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 379.85,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects",
+   "value": 886.2,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.15669150929279352,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "effective_receivers",
+   "value": 39.29387418658556,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "pessimistic",
+   "metric": "extra_km_p90",
+   "value": 0.873159507494629,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "NOR",
+   "value": 0.0033104762177477154,
+   "ci_low": 0.0005516062076629358,
+   "ci_high": 0.0059368098504071435
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "relief_share",
+   "value": 0.04716118551991097,
+   "ci_low": 0.045113285910525866,
+   "ci_high": 0.04938732053073739
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.04385070930216335,
+   "ci_low": 0.04165403930613541,
+   "ci_high": 0.04609869346942915
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm_share",
+   "value": 0.9298050678486449,
+   "ci_low": 0.8760013052046739,
+   "ci_high": 0.9881748015653472
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 2.3266417459315516,
+   "ci_low": 0.38357114866624203,
+   "ci_high": 4.2750442820923675
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.024088228343492894,
+   "ci_low": 0.022051746029214964,
+   "ci_high": 0.025972750189400755
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.04476293342195634,
+   "ci_low": 0.04375842701355367,
+   "ci_high": 0.045793729155528186
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "follow_rate",
+   "value": 0.045802553301254954,
+   "ci_low": 0.04507675001772782,
+   "ci_high": 0.04644000814469374
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9782714711460309,
+   "ci_low": 0.9759425891137706,
+   "ci_high": 0.9803969098993479
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -1.0892952414315928,
+   "ci_low": -1.2088276413684529,
+   "ci_high": -0.9823754900094658
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.015377654156088605,
+   "ci_low": 0.012108281547857072,
+   "ci_high": 0.01836619777624959
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.018634139663746954,
+   "ci_low": 0.016975433747140847,
+   "ci_high": 0.020290181431398838
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.025216569638416387,
+   "ci_low": 0.02377310459918109,
+   "ci_high": 0.026719886980365648
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.001851810896581707,
+   "ci_low": -0.00034937724826741563,
+   "ci_high": 0.004000528606333167
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.021415913985607916,
+   "ci_low": -0.0040699309513193395,
+   "ci_high": 0.0463535122968633
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "OV",
+   "value": 5660.970797835051,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "relief",
+   "value": 267.8648542490592,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm",
+   "value": 249.06209897931387,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_venues",
+   "value": 105.83769364701106,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 143.22440533230278,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 391.6,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects",
+   "value": 808.1499999999999,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.23340728278664552,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "effective_receivers",
+   "value": 26.702789391209183,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "pessimistic",
+   "metric": "extra_km_p90",
+   "value": 0.40888731197868405,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "NOR",
+   "value": 0.007512275117332212,
+   "ci_low": 0.006069191739296884,
+   "ci_high": 0.008938816142724269
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "relief_share",
+   "value": 0.018407087276528875,
+   "ci_low": 0.016952896861996202,
+   "ci_high": 0.01991538174299844
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.010894812159196715,
+   "ci_low": 0.009663391959492697,
+   "ci_high": 0.01219622254518981
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm_share",
+   "value": 0.5918813767504018,
+   "ci_low": 0.529991591785153,
+   "ci_high": 0.6586104318690192
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 11.536574701925291,
+   "ci_low": 9.054746413840833,
+   "ci_high": 13.903659340999269
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.001140008454642198,
+   "ci_low": -0.00037452039409520725,
+   "ci_high": 0.0026073751843172805
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.02030915380813794,
+   "ci_low": 0.019255211997779464,
+   "ci_high": 0.021337889873487247
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "follow_rate",
+   "value": 0.02184606163692639,
+   "ci_low": 0.02088124994952912,
+   "ci_high": 0.022807203915569587
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9867786507721484,
+   "ci_low": 0.9851630743520897,
+   "ci_high": 0.9883679130728381
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -1.240894126897572,
+   "ci_low": -1.4738911039951803,
+   "ci_high": -1.0349368812677333
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.014212845390501716,
+   "ci_low": 0.012563697640102667,
+   "ci_high": 0.015831806174779285
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.008458295117302063,
+   "ci_low": 0.007490400517981153,
+   "ci_high": 0.009517100506114231
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.002436517041894651,
+   "ci_low": 0.0016773588147030762,
+   "ci_high": 0.0031700218645965713
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.006053609796166204,
+   "ci_low": 0.003945759113625857,
+   "ci_high": 0.008145104137185256
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.004201798899584497,
+   "ci_low": 0.001497296409854476,
+   "ci_high": 0.00665618523567027
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.07000908512658634,
+   "ci_low": 0.04584294644337587,
+   "ci_high": 0.0928036392909038
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "OV",
+   "value": 5637.105531569726,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "relief",
+   "value": 104.54808750292051,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm",
+   "value": 61.880065967850065,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_venues",
+   "value": 48.04120091160769,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 13.83886505624237,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 116.35,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects",
+   "value": 369.85,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.2284304737256348,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "effective_receivers",
+   "value": 27.653126417859465,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "pessimistic",
+   "metric": "extra_km_p90",
+   "value": 0.7794114777736947,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "NOR",
+   "value": 0.08792758267982625,
+   "ci_low": 0.08409092877728881,
+   "ci_high": 0.09166295751612187
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "relief_share",
+   "value": 0.08861754426526351,
+   "ci_low": 0.0847507875026488,
+   "ci_high": 0.09237219641026848
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.0006899615854372276,
+   "ci_low": 0.00043241148088720956,
+   "ci_high": 0.0010034616932299819
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm_share",
+   "value": 0.007785835086694906,
+   "ci_low": 0.004874196547550389,
+   "ci_high": 0.011371149970465068
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 61.98445559058121,
+   "ci_low": 59.93858889386902,
+   "ci_high": 63.91905353490411
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.01538529108252585,
+   "ci_low": 0.014089938434932853,
+   "ci_high": 0.016648792648215657
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.08006916735817461,
+   "ci_low": 0.07761704345580743,
+   "ci_high": 0.08248609343980344
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "follow_rate",
+   "value": 0.06935093462717543,
+   "ci_low": 0.0677116705589398,
+   "ci_high": 0.07095209416044562
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.5452479002980223,
+   "ci_low": 0.5285648001783938,
+   "ci_high": 0.561839145208882
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.4833105790036707,
+   "ci_low": -0.5545552320982394,
+   "ci_high": -0.4193044392061212
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.09455802994568052,
+   "ci_low": 0.08979384021384823,
+   "ci_high": 0.09921003505120082
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0006807652105842078,
+   "ci_low": 0.00042390476054141176,
+   "ci_high": 0.0009972747550693612
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 9.196374853019848e-06,
+   "ci_low": 0.0,
+   "ci_high": 2.5515003112070676e-05
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.08646891735866025,
+   "ci_low": 0.08286812241282536,
+   "ci_high": 0.09031234235015066
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.08461710646207854,
+   "ci_low": 0.0805336241884057,
+   "ci_high": 0.08869925900412409
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "oracle_gap_closed",
+   "value": 1.0,
+   "ci_low": 1.0,
+   "ci_high": 1.0
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "OV",
+   "value": 5180.364794411484,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "relief",
+   "value": 503.32758425893735,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm",
+   "value": 3.918825565624621,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_venues",
+   "value": 3.866592238950001,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 0.05223332667462015,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 18.65,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects",
+   "value": 805.7,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.4979831392437514,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "effective_receivers",
+   "value": 9.932601746158879,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "pessimistic",
+   "metric": "extra_km_p90",
+   "value": 0.9243874275347843,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "NOR",
+   "value": 0.015501099864037582,
+   "ci_low": 0.012267996977689169,
+   "ci_high": 0.018801946312212454
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "relief_share",
+   "value": 0.07805213943573368,
+   "ci_low": 0.07485690723516852,
+   "ci_high": 0.08152316709957542
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.06255103957169612,
+   "ci_low": 0.05942989866454785,
+   "ci_high": 0.06602977868986705
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm_share",
+   "value": 0.8014007050146166,
+   "ci_low": 0.7647695990121071,
+   "ci_high": 0.8404461200661594
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 6.4954618061748715,
+   "ci_low": 5.011028610202702,
+   "ci_high": 7.869939277154669
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.041902879006309776,
+   "ci_low": 0.039263946358866826,
+   "ci_high": 0.044460972377695814
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.07480057502821337,
+   "ci_low": 0.0729948970402427,
+   "ci_high": 0.07654068557045247
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "follow_rate",
+   "value": 0.07519285439644903,
+   "ci_low": 0.07369203929828373,
+   "ci_high": 0.07664234660931747
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9818937957193172,
+   "ci_low": 0.9798037105974521,
+   "ci_high": 0.9838342977356765
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.7028050650976574,
+   "ci_low": -0.7647195897901051,
+   "ci_high": -0.6434416659341238
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.017066337186754876,
+   "ci_low": 0.013003061960642154,
+   "ci_high": 0.021093540689906657
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.01639024357464988,
+   "ci_low": 0.015147653281096395,
+   "ci_high": 0.01792176675100753
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.04616079599704625,
+   "ci_low": 0.04341785745673949,
+   "ci_high": 0.049173505498658954
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.014042434542871574,
+   "ci_low": 0.011299501665352605,
+   "ci_high": 0.01692921033302536
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.012190623646289866,
+   "ci_low": 0.009316753116019302,
+   "ci_high": 0.015257735751839004
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.16239863955536343,
+   "ci_low": 0.13059692741678056,
+   "ci_high": 0.19439375033860515
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "OV",
+   "value": 5591.730816052999,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "relief",
+   "value": 443.31847733032805,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm",
+   "value": 355.2757402785312,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm_floor_venues",
+   "value": 93.09287198424221,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 262.18286829428905,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 514.85,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "accepted_redirects",
+   "value": 1355.45,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.17864504426030386,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "effective_receivers",
+   "value": 33.860047118440676,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "pessimistic",
+   "metric": "extra_km_p90",
+   "value": 0.682186887256248,
+   "ci_low": null,
+   "ci_high": null
+  },
   {
    "policy": "organic",
    "scenario": "central",
@@ -1524,6 +2968,1446 @@
    "scenario": "central",
    "metric": "extra_km_p90",
    "value": 0.6960907722465155,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "NOR",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "relief_share",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm_share",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "follow_rate",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "extra_km_per_redirect",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.0,
+   "ci_low": -2.220446049250313e-16,
+   "ci_high": 2.220446049250313e-16
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_random",
+   "value": -0.009136819379113592,
+   "ci_low": -0.015058938239405992,
+   "ci_high": -0.003033711782426586
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_legacy",
+   "value": -0.002650359912373279,
+   "ci_low": -0.01223475112150015,
+   "ci_high": 0.0070479172974818784
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "oracle_gap_closed",
+   "value": -0.032768212611904254,
+   "ci_low": -0.054388682610649254,
+   "ci_high": -0.010867278200802096
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "OV",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "relief",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm_floor_venues",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects",
+   "value": 0.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "top3_receiver_share",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "effective_receivers",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "organic",
+   "scenario": "optimistic",
+   "metric": "extra_km_p90",
+   "value": null,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "NOR",
+   "value": 0.009136819379113592,
+   "ci_low": 0.0030337117824265846,
+   "ci_high": 0.015058938239405992
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "relief_share",
+   "value": 0.1832987267498792,
+   "ci_low": 0.17820650591565854,
+   "ci_high": 0.18879772753992083
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.17416190737076553,
+   "ci_low": 0.16846756664187437,
+   "ci_high": 0.18022141855530618
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm_share",
+   "value": 0.950153394182703,
+   "ci_low": 0.9189587841794735,
+   "ci_high": 0.9832549270459618
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 1.4522398541741142,
+   "ci_low": 0.47636932344682537,
+   "ci_high": 2.443632865014565
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.040741996732029155,
+   "ci_low": 0.03702296097396406,
+   "ci_high": 0.04417223980319024
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.19622480918126406,
+   "ci_low": 0.19430774525217084,
+   "ci_high": 0.19806767450414076
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "follow_rate",
+   "value": 0.1998902546994752,
+   "ci_low": 0.19866039752004822,
+   "ci_high": 0.20106671582841507
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9867786507721484,
+   "ci_low": 0.9851630743520897,
+   "ci_high": 0.9883679130728381
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.48086834018104246,
+   "ci_low": -0.5365313980728947,
+   "ci_high": -0.42626038909425024
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.02098822348171392,
+   "ci_low": 0.01379610751646965,
+   "ci_high": 0.028939653692965066
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.05107441323396821,
+   "ci_low": 0.048186674339278104,
+   "ci_high": 0.053980570809826045
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.12308749413679732,
+   "ci_low": 0.11848015327563394,
+   "ci_high": 0.1279331095471785
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.006486459466740313,
+   "ci_low": -0.00024530729903856344,
+   "ci_high": 0.01326209973045554
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "OV",
+   "value": 5627.878488035812,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "relief",
+   "value": 1041.0952605117466,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm",
+   "value": 989.2001954427614,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm_floor_venues",
+   "value": 290.0911015266383,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 699.1090939161231,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 1406.9500000000003,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects",
+   "value": 3573.45,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.1375568172842298,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "effective_receivers",
+   "value": 43.65211033088825,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "random",
+   "scenario": "optimistic",
+   "metric": "extra_km_p90",
+   "value": 0.9296388435983147,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "NOR",
+   "value": 0.002650359912373279,
+   "ci_low": -0.007047917297481881,
+   "ci_high": 0.01223475112150015
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "relief_share",
+   "value": 0.19478123073219775,
+   "ci_low": 0.18845551233922947,
+   "ci_high": 0.2016081142952626
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.19213087081982466,
+   "ci_low": 0.18417490168226222,
+   "ci_high": 0.2004625636309764
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm_share",
+   "value": 0.9863931452614291,
+   "ci_low": 0.9382230560034531,
+   "ci_high": 1.0373146566447382
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 0.41813380377226217,
+   "ci_low": -1.0901170667853637,
+   "ci_high": 1.9611997445921816
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.05906800426335686,
+   "ci_low": 0.05431153323292839,
+   "ci_high": 0.06342375238246417
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.19941010302426054,
+   "ci_low": 0.19677329489661327,
+   "ci_high": 0.20194133858023078
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "follow_rate",
+   "value": 0.2004799521879285,
+   "ci_low": 0.19853697946488086,
+   "ci_high": 0.2021143700669039
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9782714711460309,
+   "ci_low": 0.9759425891137706,
+   "ci_high": 0.9803969098993479
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.8381289666442282,
+   "ci_low": -0.8982684771710813,
+   "ci_high": -0.7847577759957484
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.05542900640424964,
+   "ci_low": 0.04409752965260198,
+   "ci_high": 0.0665736296386007
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.07821190272030479,
+   "ci_low": 0.0735940534862554,
+   "ci_high": 0.08286510242071485
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.11391896809951987,
+   "ci_low": 0.10814200350847257,
+   "ci_high": 0.11991448448981018
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_random",
+   "value": -0.006486459466740313,
+   "ci_low": -0.01326209973045554,
+   "ci_high": 0.0002453072990385619
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "oracle_gap_closed",
+   "value": -0.02326298398658573,
+   "ci_low": -0.04768957588666107,
+   "ci_high": 0.000859133344688624
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "OV",
+   "value": 5664.720108968289,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "relief",
+   "value": 1106.31328295394,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm",
+   "value": 1091.2598388174342,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm_floor_venues",
+   "value": 444.22589660879225,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 647.033942208642,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 1706.6,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects",
+   "value": 3600.15,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.2390725662150553,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "effective_receivers",
+   "value": 26.277412798527706,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "legacy",
+   "scenario": "optimistic",
+   "metric": "extra_km_p90",
+   "value": 0.43049759149610006,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "NOR",
+   "value": 0.02879857223243698,
+   "ci_low": 0.024940009735974496,
+   "ci_high": 0.03270331655971731
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "relief_share",
+   "value": 0.06818723060593623,
+   "ci_low": 0.06439918774961326,
+   "ci_high": 0.07203293063088292
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.039388658373499315,
+   "ci_low": 0.03583908610068021,
+   "ci_high": 0.04274229822817898
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm_share",
+   "value": 0.5776544673170848,
+   "ci_low": 0.5299406785117646,
+   "ci_high": 0.6243394463999734
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 9.128009650546817,
+   "ci_low": 7.732107834758845,
+   "ci_high": 10.601312338783147
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": -0.021109197106054356,
+   "ci_low": -0.024728501717738948,
+   "ci_high": -0.01743256544160279
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.09839931909285597,
+   "ci_low": 0.09497589100888422,
+   "ci_high": 0.10199393250495968
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "follow_rate",
+   "value": 0.10090053914526605,
+   "ci_low": 0.09749213089196462,
+   "ci_high": 0.10409927832346352
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9867786507721484,
+   "ci_low": 0.9851630743520897,
+   "ci_high": 0.9883679130728381
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.7179924666690217,
+   "ci_low": -0.8246169550187818,
+   "ci_high": -0.6175008666707028
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.052554048241432505,
+   "ci_low": 0.048232158894531,
+   "ci_high": 0.05658291167803161
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.02822312250496845,
+   "ci_low": 0.025891527900300474,
+   "ci_high": 0.030712055050729138
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.011165535868530871,
+   "ci_low": 0.008894289566116141,
+   "ci_high": 0.01354724883375905
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.01966175285332339,
+   "ci_low": 0.01359783658171462,
+   "ci_high": 0.025074758600674315
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.026148212320063702,
+   "ci_low": 0.017566112984124218,
+   "ci_high": 0.03508086875963162
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.07051474600594773,
+   "ci_low": 0.049018132484129104,
+   "ci_high": 0.08955153745173337
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "OV",
+   "value": 5516.204184171823,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "relief",
+   "value": 387.28802905505455,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm",
+   "value": 223.7186601220812,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm_floor_venues",
+   "value": 160.30094478975658,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 63.41771533232464,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 430.45,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects",
+   "value": 1791.95,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.16567574827423748,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "effective_receivers",
+   "value": 44.390199022373,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "least_loaded",
+   "scenario": "optimistic",
+   "metric": "extra_km_p90",
+   "value": 0.8541159763141059,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "NOR",
+   "value": 0.287968609422929,
+   "ci_low": 0.2779562789529341,
+   "ci_high": 0.2977048744846129
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "relief_share",
+   "value": 0.28981330722565146,
+   "ci_low": 0.27956567067595006,
+   "ci_high": 0.29970895565266154
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.0018446978027226695,
+   "ci_low": 0.0011842158354226154,
+   "ci_high": 0.0025965296414622242
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm_share",
+   "value": 0.006365124570647716,
+   "ci_low": 0.004101350393988131,
+   "ci_high": 0.008934871812739444
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 59.498953852369695,
+   "ci_low": 57.69752520458839,
+   "ci_high": 61.14839430691321
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.03397281265993481,
+   "ci_low": 0.029921539539415343,
+   "ci_high": 0.038048405894322915
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.29242437942460814,
+   "ci_low": 0.28411354850579973,
+   "ci_high": 0.2998633509138153
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "follow_rate",
+   "value": 0.2597336395020069,
+   "ci_low": 0.25336827185899236,
+   "ci_high": 0.2657939293648197
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.5093768626388512,
+   "ci_low": 0.4923309896863283,
+   "ci_high": 0.5260868703787354
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.4079484924291346,
+   "ci_low": -0.4585898185056445,
+   "ci_high": -0.35738534330948324
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.3144108829606064,
+   "ci_low": 0.30198631326124614,
+   "ci_high": 0.3264283295431646
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.0018366594739965291,
+   "ci_low": 0.0011806409055950958,
+   "ci_high": 0.002591498692710347
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 8.038328726140533e-06,
+   "ci_low": 0.0,
+   "ci_high": 2.35084849982652e-05
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.2788317900438154,
+   "ci_low": 0.26853254280027483,
+   "ci_high": 0.2886771030341912
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.28531824951055573,
+   "ci_low": 0.27236570565515644,
+   "ci_high": 0.29744482838657105
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "oracle_gap_closed",
+   "value": 1.0,
+   "ci_low": 1.0,
+   "ci_high": 1.0
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "OV",
+   "value": 4044.17706118008,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "relief",
+   "value": 1646.0739577180905,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm",
+   "value": 10.477465793374748,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm_floor_venues",
+   "value": 10.431809906464853,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 0.04565588690989557,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 47.05,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects",
+   "value": 2748.95,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.4414519709270512,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "effective_receivers",
+   "value": 11.382017342095192,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "oracle",
+   "scenario": "optimistic",
+   "metric": "extra_km_p90",
+   "value": 0.9700832937385357,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "NOR",
+   "value": 0.05465627870272938,
+   "ci_low": 0.0466258113817311,
+   "ci_high": 0.06217928252772155
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "relief_share",
+   "value": 0.23195494602833105,
+   "ci_low": 0.2236942255934124,
+   "ci_high": 0.2409393391179968
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm_share_of_organic",
+   "value": 0.17729866732560182,
+   "ci_low": 0.1695747227152351,
+   "ci_high": 0.18503008861919942
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm_share",
+   "value": 0.764366832272447,
+   "ci_low": 0.7365347385545927,
+   "ci_high": 0.7957390443930047
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "overflow_removed_per_100_redirects",
+   "value": 6.682926166513547,
+   "ci_low": 5.550515031182432,
+   "ci_high": 7.770717220926604
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "utility_change_per_opportunity",
+   "value": 0.08588806690531285,
+   "ci_low": 0.0788328435085764,
+   "ci_high": 0.09283856141582997
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects_per_shown_list",
+   "value": 0.2620343027338957,
+   "ci_low": 0.2571812372682626,
+   "ci_high": 0.26667131902321634
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "follow_rate",
+   "value": 0.26117998001853215,
+   "ci_low": 0.2565833305158765,
+   "ci_high": 0.26559344688024283
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "share_of_opportunities_shown",
+   "value": 0.9605770793822813,
+   "ci_low": 0.9535714889104246,
+   "ci_high": 0.9667275293208115
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "extra_km_per_redirect",
+   "value": -0.5815898692042337,
+   "ci_low": -0.6219399253305324,
+   "ci_high": -0.5438205347030342
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "NOR_above_floor",
+   "value": 0.0621557170362903,
+   "ci_low": 0.05220143444704749,
+   "ci_high": 0.07217030406658743
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm_floor_share_of_organic",
+   "value": 0.04605488219806693,
+   "ci_low": 0.043321204558319996,
+   "ci_high": 0.04902494900152155
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_share_of_organic",
+   "value": 0.13124378512753487,
+   "ci_low": 0.12444956130143071,
+   "ci_high": 0.13841852875229185
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_random",
+   "value": 0.045519459323615785,
+   "ci_low": 0.038895603302365085,
+   "ci_high": 0.052445259140563215
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "NOR_minus_legacy",
+   "value": 0.0520059187903561,
+   "ci_low": 0.04329192809037717,
+   "ci_high": 0.06119870092724277
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "oracle_gap_closed",
+   "value": 0.1632506082483023,
+   "ci_low": 0.1400722863092418,
+   "ci_high": 0.18650953558689282
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "OV",
+   "value": 5369.338266817909,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "OV_organic",
+   "value": 5679.7735531047965,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "relief",
+   "value": 1317.4515679635651,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm",
+   "value": 1007.0162816766787,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm_floor_venues",
+   "value": 261.58130189993744,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "harm_above_floor_venues",
+   "value": 745.4349797767412,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "newly_over_venue_hours",
+   "value": 1495.15,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "accepted_redirects",
+   "value": 4645.2,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "opportunities",
+   "value": 18455.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "days",
+   "value": 184.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "seeds",
+   "value": 20.0,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "top3_receiver_share",
+   "value": 0.15265330221702475,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "effective_receivers",
+   "value": 38.607471686511026,
+   "ci_low": null,
+   "ci_high": null
+  },
+  {
+   "policy": "priced",
+   "scenario": "optimistic",
+   "metric": "extra_km_p90",
+   "value": 0.7495487405710668,
    "ci_low": null,
    "ci_high": null
   }

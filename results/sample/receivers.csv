@@ -1,4 +1,407 @@
 policy,scenario,venue,redirects,share
+least_loaded,pessimistic,Amsterdam Icebar Xtracold,43.55,0.11775
+least_loaded,pessimistic,Rembrandts Amsterdam Experience,23.4,0.063269
+least_loaded,pessimistic,Pijpenkabinet,16.55,0.044748
+least_loaded,pessimistic,Portugeese Synagoge,14.2,0.038394
+least_loaded,pessimistic,Museum van het Nederlands Uurwerk,12.7,0.034338
+least_loaded,pessimistic,Het Jonge Schaap Houtmolen,11.65,0.031499
+least_loaded,pessimistic,Outsider Art Museum,11.5,0.031094
+least_loaded,pessimistic,De Drie Fleschjes,10.7,0.028931
+least_loaded,pessimistic,NXT Museum,10.6,0.02866
+least_loaded,pessimistic,Huis Willet Holthuysen,10.5,0.02839
+least_loaded,pessimistic,Red Light Secrets,9.8,0.026497
+least_loaded,pessimistic,Oliemolen de Zoeker,9.25,0.02501
+least_loaded,pessimistic,De Kat Verfmolen,8.7,0.023523
+least_loaded,pessimistic,Amsterdam Circle Line,8.15,0.022036
+least_loaded,pessimistic,De Zaansche Molen Molenmuseum,7.25,0.019603
+least_loaded,pessimistic,Boom Chicago,6.95,0.018791
+least_loaded,pessimistic,Tony Chocolonely Super Store,6.7,0.018115
+least_loaded,pessimistic,De Oude Kerk,6.4,0.017304
+least_loaded,pessimistic,De Bonte Hen Oliemolen,6.3,0.017034
+least_loaded,pessimistic,Our House,5.6,0.015141
+least_loaded,pessimistic,Micropia,5.5,0.014871
+least_loaded,pessimistic,Verwey Museum Haarlem,5.45,0.014736
+least_loaded,pessimistic,Wevershuis,5.4,0.014601
+least_loaded,pessimistic,Amsterdam Tulip Museum,5.35,0.014465
+least_loaded,pessimistic,Rent  Event Volendam,5.2,0.01406
+least_loaded,pessimistic,Stromma,4.95,0.013384
+least_loaded,pessimistic,Hortus Botanicus,4.8,0.012978
+least_loaded,pessimistic,Architectuurcentrum Amsterdam,4.35,0.011762
+least_loaded,pessimistic,Amsterdam Boat Cruises,4.25,0.011491
+least_loaded,pessimistic,Kuiperij Tiemstra,4.2,0.011356
+least_loaded,pessimistic,Wereldmuseum Tropenmuseum,4.15,0.011221
+least_loaded,pessimistic,This is Holland,3.9,0.010545
+least_loaded,pessimistic,Diamant Museum Amsterdam,3.75,0.010139
+least_loaded,pessimistic,Madame Tussauds Amsterdam,3.7,0.010004
+least_loaded,pessimistic,Huis Marseille,3.7,0.010004
+least_loaded,pessimistic,Eye Film Institute Netherlands,3.6,0.009734
+least_loaded,pessimistic,Joods Historisch Museum,3.2,0.008652
+least_loaded,pessimistic,Museum Van Loon,2.85,0.007706
+least_loaded,pessimistic,Volendams Museum,2.7,0.0073
+least_loaded,pessimistic,Heineken Experience,2.65,0.007165
+least_loaded,pessimistic,Blue Boat Company,2.5,0.006759
+least_loaded,pessimistic,DIY Foodie Tour,2.35,0.006354
+least_loaded,pessimistic,Moco Museum,2.25,0.006084
+least_loaded,pessimistic,Amsterdam Museum aan de Amstel,2.25,0.006084
+least_loaded,pessimistic,Frans Hals Museum,1.9,0.005137
+least_loaded,pessimistic,The Amsterdam Dungeon,1.9,0.005137
+least_loaded,pessimistic,Grachtenmuseum,1.85,0.005002
+least_loaded,pessimistic,Rondvaart Haarlem Smidtje,1.85,0.005002
+least_loaded,pessimistic,Onze lieve heer op solder,1.7,0.004596
+least_loaded,pessimistic,Het Schip,1.7,0.004596
+least_loaded,pessimistic,Houseboat Museum   Woonbootmuseum,1.65,0.004461
+least_loaded,pessimistic,House of Bols,1.65,0.004461
+least_loaded,pessimistic,Zaans Museum,1.5,0.004056
+least_loaded,pessimistic,Body Worlds,1.45,0.003921
+least_loaded,pessimistic,Stedelijk Museum,1.4,0.003785
+least_loaded,pessimistic,Verzetsmuseum,1.4,0.003785
+least_loaded,pessimistic,Rembrandt Huis,1.35,0.00365
+least_loaded,pessimistic,Foam Fotografiemuseum,1.3,0.003515
+least_loaded,pessimistic,Fashion for Good,1.25,0.00338
+least_loaded,pessimistic,Yellowbike,1.2,0.003245
+least_loaded,pessimistic,Teylermuseum,1.2,0.003245
+least_loaded,pessimistic,Luther Museum,1.05,0.002839
+least_loaded,pessimistic,"NEMO ""De Studio""",1.0,0.002704
+least_loaded,pessimistic,Het Scheepvaart museum,0.95,0.002569
+least_loaded,pessimistic,A Bike,0.9,0.002433
+least_loaded,pessimistic,Allard Pierson Museum,0.85,0.002298
+least_loaded,pessimistic,De Nieuwe Kerk,0.8,0.002163
+least_loaded,pessimistic,Artis Royal zoo,0.65,0.001757
+least_loaded,pessimistic,Rederij Lovers,0.55,0.001487
+least_loaded,pessimistic,Embassy of the Free Mind,0.55,0.001487
+least_loaded,pessimistic,Vincent meets Rembrandt,0.55,0.001487
+least_loaded,pessimistic,NEMO Science Museum,0.35,0.000946
+least_loaded,pessimistic,Volendam Marken Express,0.3,0.000811
+least_loaded,pessimistic,Fabrique des Lumieres,0.25,0.000676
+least_loaded,pessimistic,MacBike Amsterdam CS,0.25,0.000676
+least_loaded,pessimistic,MacBike Waterlooplein,0.25,0.000676
+least_loaded,pessimistic,ARTIS Groote Museum,0.25,0.000676
+least_loaded,pessimistic,WIA Walking Tour,0.15,0.000406
+least_loaded,pessimistic,Multatuli Museum,0.15,0.000406
+least_loaded,pessimistic,Rijksmuseum,0.1,0.00027
+least_loaded,pessimistic,MacBike Oosterdok,0.1,0.00027
+least_loaded,pessimistic,MacBike Vondelpark,0.05,0.000135
+least_loaded,pessimistic,Mokumboot,0.05,0.000135
+least_loaded,pessimistic,Amsterbike,0.05,0.000135
+legacy,pessimistic,Eye Film Institute Netherlands,73.75,0.091258
+legacy,pessimistic,Blue Boat Company,68.55,0.084823
+legacy,pessimistic,NXT Museum,45.0,0.055683
+legacy,pessimistic,Red Light Secrets,39.4,0.048753
+legacy,pessimistic,Diamant Museum Amsterdam,32.9,0.04071
+legacy,pessimistic,Micropia,32.0,0.039597
+legacy,pessimistic,Wereldmuseum Tropenmuseum,29.7,0.036751
+legacy,pessimistic,Stromma,25.7,0.031801
+legacy,pessimistic,Amsterdam Icebar Xtracold,25.5,0.031554
+legacy,pessimistic,Zaans Museum,25.2,0.031182
+legacy,pessimistic,Joods Historisch Museum,23.6,0.029202
+legacy,pessimistic,Onze lieve heer op solder,23.3,0.028831
+legacy,pessimistic,Foam Fotografiemuseum,18.85,0.023325
+legacy,pessimistic,Rederij Lovers,18.3,0.022644
+legacy,pessimistic,Hortus Botanicus,18.2,0.022521
+legacy,pessimistic,De Oude Kerk,17.55,0.021716
+legacy,pessimistic,De Kat Verfmolen,17.25,0.021345
+legacy,pessimistic,Fabrique des Lumieres,15.25,0.01887
+legacy,pessimistic,Amsterdam Museum aan de Amstel,14.75,0.018252
+legacy,pessimistic,The Amsterdam Dungeon,14.0,0.017324
+legacy,pessimistic,House of Bols,13.55,0.016767
+legacy,pessimistic,Verzetsmuseum,13.4,0.016581
+legacy,pessimistic,De Nieuwe Kerk,13.2,0.016334
+legacy,pessimistic,Grachtenmuseum,11.05,0.013673
+legacy,pessimistic,Tony Chocolonely Super Store,10.75,0.013302
+legacy,pessimistic,Amsterdam Circle Line,10.35,0.012807
+legacy,pessimistic,Portugeese Synagoge,10.05,0.012436
+legacy,pessimistic,Huis Marseille,9.6,0.011879
+legacy,pessimistic,Amsterdam Boat Cruises,8.2,0.010147
+legacy,pessimistic,Het Schip,8.0,0.009899
+legacy,pessimistic,Huis Willet Holthuysen,7.8,0.009652
+legacy,pessimistic,Het Jonge Schaap Houtmolen,7.65,0.009466
+legacy,pessimistic,Amsterdam Tulip Museum,6.0,0.007424
+legacy,pessimistic,Museum Van Loon,5.95,0.007362
+legacy,pessimistic,ARTIS Groote Museum,5.9,0.007301
+legacy,pessimistic,Allard Pierson Museum,5.65,0.006991
+legacy,pessimistic,Straat Museum,5.5,0.006806
+legacy,pessimistic,De Bonte Hen Oliemolen,5.25,0.006496
+legacy,pessimistic,Volendams Museum,5.2,0.006434
+legacy,pessimistic,Frans Hals Museum,5.2,0.006434
+legacy,pessimistic,Houseboat Museum   Woonbootmuseum,4.65,0.005754
+legacy,pessimistic,Oliemolen de Zoeker,4.6,0.005692
+legacy,pessimistic,Wevershuis,4.3,0.005321
+legacy,pessimistic,De Drie Fleschjes,4.3,0.005321
+legacy,pessimistic,Our House,4.3,0.005321
+legacy,pessimistic,Boom Chicago,4.1,0.005073
+legacy,pessimistic,Rembrandts Amsterdam Experience,3.4,0.004207
+legacy,pessimistic,Kuiperij Tiemstra,3.1,0.003836
+legacy,pessimistic,De Zaansche Molen Molenmuseum,2.95,0.00365
+legacy,pessimistic,Rent  Event Volendam,2.9,0.003588
+legacy,pessimistic,MacBike Vondelpark,2.8,0.003465
+legacy,pessimistic,Teylermuseum,2.6,0.003217
+legacy,pessimistic,A Bike,2.5,0.003093
+legacy,pessimistic,Verwey Museum Haarlem,2.35,0.002908
+legacy,pessimistic,Museum van het Nederlands Uurwerk,1.75,0.002165
+legacy,pessimistic,Fashion for Good,1.3,0.001609
+legacy,pessimistic,Mokumboot,1.15,0.001423
+legacy,pessimistic,"NEMO ""De Studio""",1.1,0.001361
+legacy,pessimistic,De Dageraad,0.9,0.001114
+legacy,pessimistic,Volendam Marken Express,0.7,0.000866
+legacy,pessimistic,Vincent meets Rembrandt,0.65,0.000804
+legacy,pessimistic,Amsterbike,0.6,0.000742
+legacy,pessimistic,Outsider Art Museum,0.55,0.000681
+legacy,pessimistic,Pijpenkabinet,0.45,0.000557
+legacy,pessimistic,DIY Foodie Tour,0.45,0.000557
+legacy,pessimistic,Luther Museum,0.45,0.000557
+legacy,pessimistic,MacBike Waterlooplein,0.3,0.000371
+legacy,pessimistic,Architectuurcentrum Amsterdam,0.3,0.000371
+legacy,pessimistic,Multatuli Museum,0.3,0.000371
+legacy,pessimistic,Cultuurferry,0.3,0.000371
+legacy,pessimistic,Rondvaart Haarlem Smidtje,0.25,0.000309
+legacy,pessimistic,MacBike Amsterdam CS,0.2,0.000247
+legacy,pessimistic,Embassy of the Free Mind,0.2,0.000247
+legacy,pessimistic,WIA Walking Tour,0.15,0.000186
+legacy,pessimistic,MacBike Oosterdok,0.15,0.000186
+legacy,pessimistic,Geelvinck Pianola Museum,0.05,6.2e-05
+legacy,pessimistic,Yellowbike Noord Tour,0.05,6.2e-05
+oracle,pessimistic,Rijksmuseum,156.8,0.194613
+oracle,pessimistic,Rembrandt Huis,147.7,0.183319
+oracle,pessimistic,Moco Museum,96.7,0.12002
+oracle,pessimistic,Stedelijk Museum,53.4,0.066278
+oracle,pessimistic,Onze lieve heer op solder,46.4,0.05759
+oracle,pessimistic,Hortus Botanicus,32.7,0.040586
+oracle,pessimistic,Artis Royal zoo,25.85,0.032084
+oracle,pessimistic,Amsterdam Circle Line,16.75,0.020789
+oracle,pessimistic,Micropia,16.4,0.020355
+oracle,pessimistic,Huis Willet Holthuysen,16.35,0.020293
+oracle,pessimistic,NEMO Science Museum,15.25,0.018928
+oracle,pessimistic,Museum Van Loon,13.2,0.016383
+oracle,pessimistic,Rederij Lovers,12.6,0.015639
+oracle,pessimistic,De Oude Kerk,11.5,0.014273
+oracle,pessimistic,Diamant Museum Amsterdam,11.35,0.014087
+oracle,pessimistic,Verwey Museum Haarlem,11.1,0.013777
+oracle,pessimistic,Het Jonge Schaap Houtmolen,10.15,0.012598
+oracle,pessimistic,De Kat Verfmolen,9.65,0.011977
+oracle,pessimistic,Madame Tussauds Amsterdam,8.6,0.010674
+oracle,pessimistic,Amsterdam Tulip Museum,8.45,0.010488
+oracle,pessimistic,This is Holland,7.1,0.008812
+oracle,pessimistic,Museum van het Nederlands Uurwerk,7.0,0.008688
+oracle,pessimistic,Amsterdam Icebar Xtracold,6.85,0.008502
+oracle,pessimistic,Heineken Experience,5.2,0.006454
+oracle,pessimistic,Stromma,4.6,0.005709
+oracle,pessimistic,Red Light Secrets,4.45,0.005523
+oracle,pessimistic,Wevershuis,4.1,0.005089
+oracle,pessimistic,Rondvaart Haarlem Smidtje,4.05,0.005027
+oracle,pessimistic,Eye Film Institute Netherlands,3.95,0.004903
+oracle,pessimistic,NXT Museum,3.7,0.004592
+oracle,pessimistic,Volendams Museum,3.5,0.004344
+oracle,pessimistic,Oliemolen de Zoeker,3.45,0.004282
+oracle,pessimistic,Rent  Event Volendam,2.7,0.003351
+oracle,pessimistic,Outsider Art Museum,2.25,0.002793
+oracle,pessimistic,Blue Boat Company,2.05,0.002544
+oracle,pessimistic,Joods Historisch Museum,1.95,0.00242
+oracle,pessimistic,De Bonte Hen Oliemolen,1.8,0.002234
+oracle,pessimistic,Volendam Marken Express,1.8,0.002234
+oracle,pessimistic,Frans Hals Museum,1.6,0.001986
+oracle,pessimistic,Zaans Museum,1.55,0.001924
+oracle,pessimistic,De Zaansche Molen Molenmuseum,1.5,0.001862
+oracle,pessimistic,De Nieuwe Kerk,1.05,0.001303
+oracle,pessimistic,Amsterdam Boat Cruises,0.9,0.001117
+oracle,pessimistic,Amsterdam Museum aan de Amstel,0.85,0.001055
+oracle,pessimistic,Teylermuseum,0.85,0.001055
+oracle,pessimistic,De Drie Fleschjes,0.8,0.000993
+oracle,pessimistic,Kuiperij Tiemstra,0.75,0.000931
+oracle,pessimistic,Het Schip,0.6,0.000745
+oracle,pessimistic,Portugeese Synagoge,0.45,0.000559
+oracle,pessimistic,A Bike,0.4,0.000496
+oracle,pessimistic,Body Worlds,0.35,0.000434
+oracle,pessimistic,Tony Chocolonely Super Store,0.3,0.000372
+oracle,pessimistic,House of Bols,0.3,0.000372
+oracle,pessimistic,Boom Chicago,0.3,0.000372
+oracle,pessimistic,Yellowbike,0.25,0.00031
+oracle,pessimistic,Pijpenkabinet,0.2,0.000248
+oracle,pessimistic,Fabrique des Lumieres,0.2,0.000248
+oracle,pessimistic,Houseboat Museum   Woonbootmuseum,0.2,0.000248
+oracle,pessimistic,Verzetsmuseum,0.2,0.000248
+oracle,pessimistic,Het Scheepvaart museum,0.15,0.000186
+oracle,pessimistic,Straat Museum,0.15,0.000186
+oracle,pessimistic,Grachtenmuseum,0.1,0.000124
+oracle,pessimistic,Huis Marseille,0.1,0.000124
+oracle,pessimistic,Our House,0.1,0.000124
+oracle,pessimistic,MacBike Vondelpark,0.05,6.2e-05
+oracle,pessimistic,Embassy of the Free Mind,0.05,6.2e-05
+priced,pessimistic,Moco Museum,93.15,0.068723
+priced,pessimistic,Madame Tussauds Amsterdam,74.15,0.054705
+priced,pessimistic,This is Holland,69.4,0.051201
+priced,pessimistic,Stedelijk Museum,66.4,0.048987
+priced,pessimistic,Red Light Secrets,62.55,0.046147
+priced,pessimistic,Heineken Experience,60.6,0.044708
+priced,pessimistic,Body Worlds,56.3,0.041536
+priced,pessimistic,Rembrandt Huis,49.9,0.036814
+priced,pessimistic,Rijksmuseum,48.95,0.036113
+priced,pessimistic,Amsterdam Icebar Xtracold,30.6,0.022576
+priced,pessimistic,Blue Boat Company,28.45,0.020989
+priced,pessimistic,Tony Chocolonely Super Store,28.15,0.020768
+priced,pessimistic,Stromma,25.8,0.019034
+priced,pessimistic,The Amsterdam Dungeon,25.8,0.019034
+priced,pessimistic,Rederij Lovers,25.65,0.018924
+priced,pessimistic,Het Scheepvaart museum,24.45,0.018038
+priced,pessimistic,Portugeese Synagoge,24.2,0.017854
+priced,pessimistic,De Nieuwe Kerk,24.1,0.01778
+priced,pessimistic,Onze lieve heer op solder,23.4,0.017264
+priced,pessimistic,De Oude Kerk,23.3,0.01719
+priced,pessimistic,Eye Film Institute Netherlands,23.15,0.017079
+priced,pessimistic,Diamant Museum Amsterdam,20.55,0.015161
+priced,pessimistic,Artis Royal zoo,19.4,0.014313
+priced,pessimistic,Huis Willet Holthuysen,19.4,0.014313
+priced,pessimistic,House of Bols,19.25,0.014202
+priced,pessimistic,NEMO Science Museum,19.1,0.014091
+priced,pessimistic,Micropia,18.85,0.013907
+priced,pessimistic,NXT Museum,18.75,0.013833
+priced,pessimistic,Hortus Botanicus,18.65,0.013759
+priced,pessimistic,Foam Fotografiemuseum,18.45,0.013612
+priced,pessimistic,Joods Historisch Museum,18.0,0.01328
+priced,pessimistic,Grachtenmuseum,18.0,0.01328
+priced,pessimistic,Verzetsmuseum,15.0,0.011066
+priced,pessimistic,Museum Van Loon,14.1,0.010402
+priced,pessimistic,Verwey Museum Haarlem,13.95,0.010292
+priced,pessimistic,Houseboat Museum   Woonbootmuseum,13.45,0.009923
+priced,pessimistic,De Kat Verfmolen,12.75,0.009406
+priced,pessimistic,Het Jonge Schaap Houtmolen,12.35,0.009111
+priced,pessimistic,Amsterdam Tulip Museum,11.3,0.008337
+priced,pessimistic,De Drie Fleschjes,10.8,0.007968
+priced,pessimistic,Huis Marseille,9.2,0.006787
+priced,pessimistic,Our House,8.4,0.006197
+priced,pessimistic,Wevershuis,8.1,0.005976
+priced,pessimistic,Zaans Museum,7.85,0.005791
+priced,pessimistic,De Zaansche Molen Molenmuseum,7.75,0.005718
+priced,pessimistic,Amsterdam Boat Cruises,7.1,0.005238
+priced,pessimistic,Amsterdam Circle Line,7.05,0.005201
+priced,pessimistic,Kuiperij Tiemstra,7.0,0.005164
+priced,pessimistic,Oliemolen de Zoeker,6.7,0.004943
+priced,pessimistic,Amsterdam Museum aan de Amstel,6.1,0.0045
+priced,pessimistic,Het Schip,5.9,0.004353
+priced,pessimistic,ARTIS Groote Museum,5.2,0.003836
+priced,pessimistic,Volendams Museum,5.05,0.003726
+priced,pessimistic,Museum van het Nederlands Uurwerk,5.05,0.003726
+priced,pessimistic,Allard Pierson Museum,5.05,0.003726
+priced,pessimistic,Boom Chicago,4.5,0.00332
+priced,pessimistic,"NEMO ""De Studio""",4.5,0.00332
+priced,pessimistic,Fabrique des Lumieres,4.0,0.002951
+priced,pessimistic,Wereldmuseum Tropenmuseum,3.75,0.002767
+priced,pessimistic,Rembrandts Amsterdam Experience,3.7,0.00273
+priced,pessimistic,Rent  Event Volendam,3.6,0.002656
+priced,pessimistic,De Bonte Hen Oliemolen,3.6,0.002656
+priced,pessimistic,Frans Hals Museum,3.25,0.002398
+priced,pessimistic,Vincent meets Rembrandt,2.45,0.001808
+priced,pessimistic,Rondvaart Haarlem Smidtje,2.4,0.001771
+priced,pessimistic,Embassy of the Free Mind,2.05,0.001512
+priced,pessimistic,Fashion for Good,1.95,0.001439
+priced,pessimistic,Straat Museum,1.85,0.001365
+priced,pessimistic,Pijpenkabinet,1.65,0.001217
+priced,pessimistic,Outsider Art Museum,1.6,0.00118
+priced,pessimistic,Luther Museum,1.55,0.001144
+priced,pessimistic,Volendam Marken Express,1.45,0.00107
+priced,pessimistic,Architectuurcentrum Amsterdam,1.4,0.001033
+priced,pessimistic,Teylermuseum,1.4,0.001033
+priced,pessimistic,DIY Foodie Tour,0.85,0.000627
+priced,pessimistic,Geelvinck Pianola Museum,0.5,0.000369
+priced,pessimistic,De Dageraad,0.25,0.000184
+priced,pessimistic,Yellowbike,0.2,0.000148
+priced,pessimistic,Mokumboot,0.2,0.000148
+priced,pessimistic,Cultuurferry,0.2,0.000148
+priced,pessimistic,A Bike,0.15,0.000111
+priced,pessimistic,WIA Walking Tour,0.1,7.4e-05
+priced,pessimistic,Multatuli Museum,0.1,7.4e-05
+priced,pessimistic,MacBike Amsterdam CS,0.05,3.7e-05
+priced,pessimistic,MacBike Vondelpark,0.05,3.7e-05
+priced,pessimistic,MacBike Oosterdok,0.05,3.7e-05
+priced,pessimistic,Yellowbike Noord Tour,0.05,3.7e-05
+random,pessimistic,Madame Tussauds Amsterdam,54.15,0.061104
+random,pessimistic,Heineken Experience,42.1,0.047506
+random,pessimistic,Red Light Secrets,38.95,0.043952
+random,pessimistic,Amsterdam Icebar Xtracold,38.25,0.043162
+random,pessimistic,Body Worlds,34.45,0.038874
+random,pessimistic,Rembrandt Huis,32.35,0.036504
+random,pessimistic,Moco Museum,32.15,0.036278
+random,pessimistic,The Amsterdam Dungeon,29.75,0.03357
+random,pessimistic,This is Holland,22.85,0.025784
+random,pessimistic,Blue Boat Company,20.7,0.023358
+random,pessimistic,Stedelijk Museum,20.25,0.02285
+random,pessimistic,House of Bols,19.05,0.021496
+random,pessimistic,Onze lieve heer op solder,19.0,0.02144
+random,pessimistic,De Oude Kerk,17.8,0.020086
+random,pessimistic,Rederij Lovers,17.8,0.020086
+random,pessimistic,Stromma,17.65,0.019916
+random,pessimistic,Foam Fotografiemuseum,17.55,0.019804
+random,pessimistic,De Nieuwe Kerk,17.35,0.019578
+random,pessimistic,Joods Historisch Museum,16.3,0.018393
+random,pessimistic,NXT Museum,15.45,0.017434
+random,pessimistic,Hortus Botanicus,14.25,0.01608
+random,pessimistic,NEMO Science Museum,14.25,0.01608
+random,pessimistic,Het Scheepvaart museum,13.2,0.014895
+random,pessimistic,Rijksmuseum,13.15,0.014839
+random,pessimistic,Eye Film Institute Netherlands,12.95,0.014613
+random,pessimistic,Tony Chocolonely Super Store,12.8,0.014444
+random,pessimistic,Portugeese Synagoge,12.55,0.014162
+random,pessimistic,Museum Van Loon,11.8,0.013315
+random,pessimistic,Huis Willet Holthuysen,11.2,0.012638
+random,pessimistic,Verzetsmuseum,10.8,0.012187
+random,pessimistic,Micropia,10.65,0.012018
+random,pessimistic,Amsterdam Museum aan de Amstel,10.1,0.011397
+random,pessimistic,Amsterdam Circle Line,10.05,0.011341
+random,pessimistic,Grachtenmuseum,9.75,0.011002
+random,pessimistic,Amsterdam Tulip Museum,9.6,0.010833
+random,pessimistic,Diamant Museum Amsterdam,9.4,0.010607
+random,pessimistic,Artis Royal zoo,9.25,0.010438
+random,pessimistic,Het Jonge Schaap Houtmolen,8.8,0.00993
+random,pessimistic,Houseboat Museum   Woonbootmuseum,8.7,0.009817
+random,pessimistic,Huis Marseille,8.4,0.009479
+random,pessimistic,Allard Pierson Museum,7.95,0.008971
+random,pessimistic,De Kat Verfmolen,7.65,0.008632
+random,pessimistic,De Drie Fleschjes,7.65,0.008632
+random,pessimistic,Amsterdam Boat Cruises,7.4,0.00835
+random,pessimistic,Oliemolen de Zoeker,7.2,0.008125
+random,pessimistic,Kuiperij Tiemstra,7.15,0.008068
+random,pessimistic,De Zaansche Molen Molenmuseum,7.05,0.007955
+random,pessimistic,Zaans Museum,7.0,0.007899
+random,pessimistic,Wevershuis,6.9,0.007786
+random,pessimistic,Our House,6.9,0.007786
+random,pessimistic,Verwey Museum Haarlem,6.75,0.007617
+random,pessimistic,De Bonte Hen Oliemolen,5.5,0.006206
+random,pessimistic,Museum van het Nederlands Uurwerk,4.95,0.005586
+random,pessimistic,Rent  Event Volendam,4.8,0.005416
+random,pessimistic,ARTIS Groote Museum,4.35,0.004909
+random,pessimistic,Wereldmuseum Tropenmuseum,3.35,0.00378
+random,pessimistic,Volendams Museum,3.15,0.003555
+random,pessimistic,Frans Hals Museum,3.1,0.003498
+random,pessimistic,Rembrandts Amsterdam Experience,3.05,0.003442
+random,pessimistic,Boom Chicago,2.95,0.003329
+random,pessimistic,Fashion for Good,2.6,0.002934
+random,pessimistic,Vincent meets Rembrandt,2.35,0.002652
+random,pessimistic,Embassy of the Free Mind,2.3,0.002595
+random,pessimistic,"NEMO ""De Studio""",2.05,0.002313
+random,pessimistic,Fabrique des Lumieres,1.85,0.002088
+random,pessimistic,Het Schip,1.85,0.002088
+random,pessimistic,Luther Museum,1.65,0.001862
+random,pessimistic,Outsider Art Museum,1.25,0.001411
+random,pessimistic,Pijpenkabinet,1.25,0.001411
+random,pessimistic,Teylermuseum,1.15,0.001298
+random,pessimistic,Rondvaart Haarlem Smidtje,1.05,0.001185
+random,pessimistic,Architectuurcentrum Amsterdam,1.0,0.001128
+random,pessimistic,DIY Foodie Tour,0.75,0.000846
+random,pessimistic,Volendam Marken Express,0.6,0.000677
+random,pessimistic,Straat Museum,0.55,0.000621
+random,pessimistic,MacBike Waterlooplein,0.45,0.000508
+random,pessimistic,Multatuli Museum,0.45,0.000508
+random,pessimistic,MacBike Vondelpark,0.4,0.000451
+random,pessimistic,Mokumboot,0.4,0.000451
+random,pessimistic,Yellowbike,0.35,0.000395
+random,pessimistic,A Bike,0.3,0.000339
+random,pessimistic,Geelvinck Pianola Museum,0.3,0.000339
+random,pessimistic,MacBike Amsterdam CS,0.25,0.000282
+random,pessimistic,MacBike Oosterdok,0.2,0.000226
+random,pessimistic,Cultuurferry,0.15,0.000169
+random,pessimistic,De Dageraad,0.15,0.000169
+random,pessimistic,Yellowbike Noord Tour,0.1,0.000113
+random,pessimistic,WIA Walking Tour,0.05,5.6e-05
+random,pessimistic,Amsterbike,0.05,5.6e-05
 least_loaded,central,Amsterdam Icebar Xtracold,78.7,0.099981
 least_loaded,central,Rembrandts Amsterdam Experience,46.95,0.059646
 least_loaded,central,Pijpenkabinet,32.95,0.04186
@@ -410,3 +813,427 @@ random,central,De Dageraad,0.25,0.00014
 random,central,Amsterbike,0.15,8.4e-05
 random,central,WIA Walking Tour,0.1,5.6e-05
 random,central,Yellowbike Noord Tour,0.1,5.6e-05
+least_loaded,optimistic,Amsterdam Icebar Xtracold,130.6,0.072881
+least_loaded,optimistic,Rembrandts Amsterdam Experience,95.8,0.053461
+least_loaded,optimistic,Pijpenkabinet,70.45,0.039315
+least_loaded,optimistic,Outsider Art Museum,45.8,0.025559
+least_loaded,optimistic,Red Light Secrets,43.3,0.024164
+least_loaded,optimistic,NXT Museum,43.15,0.02408
+least_loaded,optimistic,Portugeese Synagoge,41.8,0.023327
+least_loaded,optimistic,De Drie Fleschjes,41.35,0.023075
+least_loaded,optimistic,Tony Chocolonely Super Store,41.05,0.022908
+least_loaded,optimistic,Museum van het Nederlands Uurwerk,40.5,0.022601
+least_loaded,optimistic,Huis Willet Holthuysen,40.1,0.022378
+least_loaded,optimistic,De Oude Kerk,36.15,0.020174
+least_loaded,optimistic,Amsterdam Circle Line,34.95,0.019504
+least_loaded,optimistic,Het Jonge Schaap Houtmolen,33.7,0.018806
+least_loaded,optimistic,Madame Tussauds Amsterdam,33.0,0.018416
+least_loaded,optimistic,Stromma,31.8,0.017746
+least_loaded,optimistic,Amsterdam Tulip Museum,30.2,0.016853
+least_loaded,optimistic,This is Holland,30.0,0.016742
+least_loaded,optimistic,Micropia,29.65,0.016546
+least_loaded,optimistic,Heineken Experience,28.75,0.016044
+least_loaded,optimistic,De Kat Verfmolen,27.95,0.015598
+least_loaded,optimistic,Oliemolen de Zoeker,27.0,0.015067
+least_loaded,optimistic,Joods Historisch Museum,25.5,0.01423
+least_loaded,optimistic,Body Worlds,24.45,0.013644
+least_loaded,optimistic,Onze lieve heer op solder,24.2,0.013505
+least_loaded,optimistic,The Amsterdam Dungeon,24.15,0.013477
+least_loaded,optimistic,Moco Museum,24.0,0.013393
+least_loaded,optimistic,Eye Film Institute Netherlands,23.75,0.013254
+least_loaded,optimistic,Hortus Botanicus,23.55,0.013142
+least_loaded,optimistic,Amsterdam Boat Cruises,23.4,0.013058
+least_loaded,optimistic,De Zaansche Molen Molenmuseum,23.35,0.01303
+least_loaded,optimistic,Rembrandt Huis,23.05,0.012863
+least_loaded,optimistic,Blue Boat Company,23.0,0.012835
+least_loaded,optimistic,Boom Chicago,22.6,0.012612
+least_loaded,optimistic,Huis Marseille,21.85,0.012193
+least_loaded,optimistic,Architectuurcentrum Amsterdam,21.7,0.01211
+least_loaded,optimistic,Our House,21.7,0.01211
+least_loaded,optimistic,Wevershuis,21.3,0.011886
+least_loaded,optimistic,Wereldmuseum Tropenmuseum,21.2,0.011831
+least_loaded,optimistic,De Nieuwe Kerk,20.8,0.011607
+least_loaded,optimistic,Museum Van Loon,20.35,0.011356
+least_loaded,optimistic,Amsterdam Museum aan de Amstel,20.15,0.011245
+least_loaded,optimistic,Diamant Museum Amsterdam,20.1,0.011217
+least_loaded,optimistic,Foam Fotografiemuseum,19.3,0.01077
+least_loaded,optimistic,De Bonte Hen Oliemolen,18.85,0.010519
+least_loaded,optimistic,Verzetsmuseum,17.9,0.009989
+least_loaded,optimistic,Grachtenmuseum,17.3,0.009654
+least_loaded,optimistic,Rent  Event Volendam,17.15,0.009571
+least_loaded,optimistic,Het Scheepvaart museum,16.25,0.009068
+least_loaded,optimistic,Verwey Museum Haarlem,16.0,0.008929
+least_loaded,optimistic,Houseboat Museum   Woonbootmuseum,15.65,0.008734
+least_loaded,optimistic,House of Bols,15.45,0.008622
+least_loaded,optimistic,Rederij Lovers,14.5,0.008092
+least_loaded,optimistic,Kuiperij Tiemstra,13.9,0.007757
+least_loaded,optimistic,Stedelijk Museum,13.5,0.007534
+least_loaded,optimistic,Allard Pierson Museum,11.85,0.006613
+least_loaded,optimistic,DIY Foodie Tour,11.75,0.006557
+least_loaded,optimistic,Het Schip,11.7,0.006529
+least_loaded,optimistic,Rondvaart Haarlem Smidtje,8.55,0.004771
+least_loaded,optimistic,Fashion for Good,7.8,0.004353
+least_loaded,optimistic,Vincent meets Rembrandt,7.7,0.004297
+least_loaded,optimistic,Zaans Museum,7.55,0.004213
+least_loaded,optimistic,ARTIS Groote Museum,7.15,0.00399
+least_loaded,optimistic,Yellowbike,6.4,0.003572
+least_loaded,optimistic,Embassy of the Free Mind,6.15,0.003432
+least_loaded,optimistic,Luther Museum,5.9,0.003293
+least_loaded,optimistic,"NEMO ""De Studio""",5.4,0.003013
+least_loaded,optimistic,Artis Royal zoo,5.1,0.002846
+least_loaded,optimistic,Volendams Museum,4.8,0.002679
+least_loaded,optimistic,Fabrique des Lumieres,4.3,0.0024
+least_loaded,optimistic,NEMO Science Museum,4.25,0.002372
+least_loaded,optimistic,Frans Hals Museum,4.0,0.002232
+least_loaded,optimistic,A Bike,3.6,0.002009
+least_loaded,optimistic,Teylermuseum,3.2,0.001786
+least_loaded,optimistic,MacBike Amsterdam CS,3.15,0.001758
+least_loaded,optimistic,Rijksmuseum,3.0,0.001674
+least_loaded,optimistic,MacBike Waterlooplein,2.6,0.001451
+least_loaded,optimistic,MacBike Vondelpark,1.65,0.000921
+least_loaded,optimistic,WIA Walking Tour,1.4,0.000781
+least_loaded,optimistic,Volendam Marken Express,1.3,0.000725
+least_loaded,optimistic,Mokumboot,1.0,0.000558
+least_loaded,optimistic,MacBike Oosterdok,1.0,0.000558
+least_loaded,optimistic,Straat Museum,0.75,0.000419
+least_loaded,optimistic,Multatuli Museum,0.55,0.000307
+least_loaded,optimistic,Geelvinck Pianola Museum,0.5,0.000279
+least_loaded,optimistic,Cultuurferry,0.5,0.000279
+least_loaded,optimistic,De Dageraad,0.35,0.000195
+least_loaded,optimistic,Amsterbike,0.1,5.6e-05
+legacy,optimistic,Blue Boat Company,327.6,0.090996
+legacy,optimistic,Eye Film Institute Netherlands,321.75,0.089371
+legacy,optimistic,NXT Museum,211.35,0.058706
+legacy,optimistic,Diamant Museum Amsterdam,179.6,0.049887
+legacy,optimistic,Wereldmuseum Tropenmuseum,171.2,0.047554
+legacy,optimistic,Micropia,137.85,0.03829
+legacy,optimistic,Red Light Secrets,127.7,0.035471
+legacy,optimistic,Joods Historisch Museum,113.55,0.03154
+legacy,optimistic,Stromma,111.3,0.030915
+legacy,optimistic,Onze lieve heer op solder,104.85,0.029124
+legacy,optimistic,Hortus Botanicus,97.0,0.026943
+legacy,optimistic,De Oude Kerk,92.35,0.025652
+legacy,optimistic,Foam Fotografiemuseum,91.9,0.025527
+legacy,optimistic,Rederij Lovers,87.2,0.024221
+legacy,optimistic,Fabrique des Lumieres,86.45,0.024013
+legacy,optimistic,De Nieuwe Kerk,73.75,0.020485
+legacy,optimistic,Zaans Museum,73.0,0.020277
+legacy,optimistic,Amsterdam Museum aan de Amstel,72.75,0.020207
+legacy,optimistic,Verzetsmuseum,63.4,0.01761
+legacy,optimistic,Amsterdam Icebar Xtracold,62.3,0.017305
+legacy,optimistic,The Amsterdam Dungeon,61.95,0.017208
+legacy,optimistic,Portugeese Synagoge,55.2,0.015333
+legacy,optimistic,De Kat Verfmolen,54.9,0.015249
+legacy,optimistic,House of Bols,54.9,0.015249
+legacy,optimistic,Amsterdam Circle Line,54.8,0.015222
+legacy,optimistic,Tony Chocolonely Super Store,51.8,0.014388
+legacy,optimistic,Huis Marseille,50.2,0.013944
+legacy,optimistic,Grachtenmuseum,49.75,0.013819
+legacy,optimistic,Amsterdam Boat Cruises,44.75,0.01243
+legacy,optimistic,Het Schip,43.5,0.012083
+legacy,optimistic,Huis Willet Holthuysen,39.4,0.010944
+legacy,optimistic,Museum Van Loon,30.9,0.008583
+legacy,optimistic,Allard Pierson Museum,30.0,0.008333
+legacy,optimistic,Amsterdam Tulip Museum,29.65,0.008236
+legacy,optimistic,ARTIS Groote Museum,29.15,0.008097
+legacy,optimistic,Straat Museum,27.45,0.007625
+legacy,optimistic,Houseboat Museum   Woonbootmuseum,21.5,0.005972
+legacy,optimistic,Het Jonge Schaap Houtmolen,20.4,0.005666
+legacy,optimistic,De Bonte Hen Oliemolen,19.25,0.005347
+legacy,optimistic,Rembrandts Amsterdam Experience,18.1,0.005028
+legacy,optimistic,MacBike Vondelpark,17.7,0.004916
+legacy,optimistic,Our House,14.8,0.004111
+legacy,optimistic,De Drie Fleschjes,13.8,0.003833
+legacy,optimistic,Frans Hals Museum,13.4,0.003722
+legacy,optimistic,Volendams Museum,11.55,0.003208
+legacy,optimistic,Oliemolen de Zoeker,11.0,0.003055
+legacy,optimistic,Wevershuis,10.85,0.003014
+legacy,optimistic,Boom Chicago,10.2,0.002833
+legacy,optimistic,A Bike,9.0,0.0025
+legacy,optimistic,Kuiperij Tiemstra,8.8,0.002444
+legacy,optimistic,Teylermuseum,8.3,0.002305
+legacy,optimistic,Rent  Event Volendam,7.7,0.002139
+legacy,optimistic,De Zaansche Molen Molenmuseum,7.2,0.002
+legacy,optimistic,Fashion for Good,6.95,0.00193
+legacy,optimistic,Mokumboot,6.85,0.001903
+legacy,optimistic,Verwey Museum Haarlem,6.55,0.001819
+legacy,optimistic,"NEMO ""De Studio""",5.25,0.001458
+legacy,optimistic,Museum van het Nederlands Uurwerk,5.15,0.00143
+legacy,optimistic,Vincent meets Rembrandt,3.2,0.000889
+legacy,optimistic,Amsterbike,3.0,0.000833
+legacy,optimistic,De Dageraad,2.75,0.000764
+legacy,optimistic,Embassy of the Free Mind,2.55,0.000708
+legacy,optimistic,Outsider Art Museum,2.35,0.000653
+legacy,optimistic,Volendam Marken Express,2.25,0.000625
+legacy,optimistic,Cultuurferry,1.7,0.000472
+legacy,optimistic,Luther Museum,1.65,0.000458
+legacy,optimistic,Pijpenkabinet,1.5,0.000417
+legacy,optimistic,DIY Foodie Tour,1.5,0.000417
+legacy,optimistic,MacBike Amsterdam CS,1.25,0.000347
+legacy,optimistic,Architectuurcentrum Amsterdam,1.1,0.000306
+legacy,optimistic,MacBike Oosterdok,1.05,0.000292
+legacy,optimistic,WIA Walking Tour,0.85,0.000236
+legacy,optimistic,MacBike Waterlooplein,0.85,0.000236
+legacy,optimistic,Multatuli Museum,0.85,0.000236
+legacy,optimistic,Rondvaart Haarlem Smidtje,0.6,0.000167
+legacy,optimistic,Yellowbike Noord Tour,0.6,0.000167
+legacy,optimistic,Geelvinck Pianola Museum,0.55,0.000153
+legacy,optimistic,Yellowbike,0.25,6.9e-05
+legacy,optimistic,DIY Foodie Tour Jordaan,0.25,6.9e-05
+legacy,optimistic,De Schoolmeester Molen,0.05,1.4e-05
+oracle,optimistic,Rijksmuseum,572.05,0.208098
+oracle,optimistic,Rembrandt Huis,393.45,0.143127
+oracle,optimistic,Moco Museum,248.0,0.090216
+oracle,optimistic,Stedelijk Museum,169.15,0.061533
+oracle,optimistic,Onze lieve heer op solder,138.35,0.050328
+oracle,optimistic,Artis Royal zoo,125.35,0.045599
+oracle,optimistic,Hortus Botanicus,109.2,0.039724
+oracle,optimistic,Huis Willet Holthuysen,92.7,0.033722
+oracle,optimistic,NEMO Science Museum,75.7,0.027538
+oracle,optimistic,Micropia,67.6,0.024591
+oracle,optimistic,Museum Van Loon,59.2,0.021535
+oracle,optimistic,Amsterdam Circle Line,57.0,0.020735
+oracle,optimistic,Diamant Museum Amsterdam,54.6,0.019862
+oracle,optimistic,Rederij Lovers,53.7,0.019535
+oracle,optimistic,De Oude Kerk,50.45,0.018352
+oracle,optimistic,This is Holland,38.8,0.014114
+oracle,optimistic,Amsterdam Tulip Museum,38.25,0.013914
+oracle,optimistic,Madame Tussauds Amsterdam,35.85,0.013041
+oracle,optimistic,De Kat Verfmolen,29.65,0.010786
+oracle,optimistic,Het Jonge Schaap Houtmolen,24.95,0.009076
+oracle,optimistic,Verwey Museum Haarlem,24.05,0.008749
+oracle,optimistic,Museum van het Nederlands Uurwerk,24.0,0.008731
+oracle,optimistic,Heineken Experience,22.9,0.00833
+oracle,optimistic,Eye Film Institute Netherlands,21.4,0.007785
+oracle,optimistic,Rondvaart Haarlem Smidtje,16.65,0.006057
+oracle,optimistic,Amsterdam Icebar Xtracold,16.4,0.005966
+oracle,optimistic,Stromma,16.1,0.005857
+oracle,optimistic,Joods Historisch Museum,15.3,0.005566
+oracle,optimistic,Outsider Art Museum,14.2,0.005166
+oracle,optimistic,Wevershuis,13.15,0.004784
+oracle,optimistic,NXT Museum,12.1,0.004402
+oracle,optimistic,Amsterdam Museum aan de Amstel,10.2,0.003711
+oracle,optimistic,Oliemolen de Zoeker,9.35,0.003401
+oracle,optimistic,Blue Boat Company,8.45,0.003074
+oracle,optimistic,Rent  Event Volendam,7.7,0.002801
+oracle,optimistic,Red Light Secrets,6.8,0.002474
+oracle,optimistic,De Bonte Hen Oliemolen,6.7,0.002437
+oracle,optimistic,Volendams Museum,5.85,0.002128
+oracle,optimistic,De Zaansche Molen Molenmuseum,5.25,0.00191
+oracle,optimistic,De Nieuwe Kerk,5.1,0.001855
+oracle,optimistic,Zaans Museum,4.45,0.001619
+oracle,optimistic,Het Schip,4.4,0.001601
+oracle,optimistic,Portugeese Synagoge,4.3,0.001564
+oracle,optimistic,Frans Hals Museum,4.1,0.001491
+oracle,optimistic,Volendam Marken Express,4.0,0.001455
+oracle,optimistic,Kuiperij Tiemstra,3.7,0.001346
+oracle,optimistic,Amsterdam Boat Cruises,3.15,0.001146
+oracle,optimistic,Houseboat Museum   Woonbootmuseum,2.8,0.001019
+oracle,optimistic,Pijpenkabinet,2.65,0.000964
+oracle,optimistic,Teylermuseum,2.25,0.000818
+oracle,optimistic,Grachtenmuseum,2.0,0.000728
+oracle,optimistic,De Drie Fleschjes,1.95,0.000709
+oracle,optimistic,Het Scheepvaart museum,1.85,0.000673
+oracle,optimistic,Body Worlds,1.75,0.000637
+oracle,optimistic,A Bike,1.35,0.000491
+oracle,optimistic,Tony Chocolonely Super Store,1.25,0.000455
+oracle,optimistic,Yellowbike,1.1,0.0004
+oracle,optimistic,Fabrique des Lumieres,0.9,0.000327
+oracle,optimistic,Huis Marseille,0.85,0.000309
+oracle,optimistic,Boom Chicago,0.75,0.000273
+oracle,optimistic,Verzetsmuseum,0.65,0.000236
+oracle,optimistic,House of Bols,0.55,0.0002
+oracle,optimistic,Our House,0.45,0.000164
+oracle,optimistic,Embassy of the Free Mind,0.4,0.000146
+oracle,optimistic,Straat Museum,0.4,0.000146
+oracle,optimistic,Rembrandts Amsterdam Experience,0.35,0.000127
+oracle,optimistic,DIY Foodie Tour,0.3,0.000109
+oracle,optimistic,Wereldmuseum Tropenmuseum,0.15,5.5e-05
+oracle,optimistic,MacBike Vondelpark,0.1,3.6e-05
+oracle,optimistic,Foam Fotografiemuseum,0.1,3.6e-05
+oracle,optimistic,Architectuurcentrum Amsterdam,0.1,3.6e-05
+oracle,optimistic,MacBike Amsterdam CS,0.05,1.8e-05
+oracle,optimistic,Allard Pierson Museum,0.05,1.8e-05
+oracle,optimistic,"NEMO ""De Studio""",0.05,1.8e-05
+oracle,optimistic,The Amsterdam Dungeon,0.05,1.8e-05
+priced,optimistic,Moco Museum,263.25,0.056671
+priced,optimistic,Madame Tussauds Amsterdam,220.65,0.047501
+priced,optimistic,Stedelijk Museum,215.4,0.04637
+priced,optimistic,This is Holland,213.9,0.046048
+priced,optimistic,Rijksmuseum,206.0,0.044347
+priced,optimistic,Heineken Experience,197.7,0.04256
+priced,optimistic,Body Worlds,176.2,0.037932
+priced,optimistic,Rembrandt Huis,173.85,0.037426
+priced,optimistic,Red Light Secrets,149.4,0.032162
+priced,optimistic,Tony Chocolonely Super Store,120.15,0.025865
+priced,optimistic,De Oude Kerk,97.9,0.021076
+priced,optimistic,Het Scheepvaart museum,91.85,0.019773
+priced,optimistic,Stromma,91.55,0.019709
+priced,optimistic,Rederij Lovers,91.35,0.019665
+priced,optimistic,Eye Film Institute Netherlands,90.65,0.019515
+priced,optimistic,De Nieuwe Kerk,86.85,0.018697
+priced,optimistic,Onze lieve heer op solder,86.6,0.018643
+priced,optimistic,Artis Royal zoo,86.0,0.018514
+priced,optimistic,The Amsterdam Dungeon,84.45,0.01818
+priced,optimistic,Portugeese Synagoge,84.35,0.018159
+priced,optimistic,Blue Boat Company,80.9,0.017416
+priced,optimistic,NEMO Science Museum,74.5,0.016038
+priced,optimistic,Huis Willet Holthuysen,73.75,0.015877
+priced,optimistic,NXT Museum,71.2,0.015328
+priced,optimistic,Diamant Museum Amsterdam,70.0,0.015069
+priced,optimistic,Amsterdam Icebar Xtracold,69.7,0.015005
+priced,optimistic,Grachtenmuseum,68.45,0.014736
+priced,optimistic,Foam Fotografiemuseum,67.45,0.01452
+priced,optimistic,Micropia,65.6,0.014122
+priced,optimistic,Joods Historisch Museum,63.45,0.013659
+priced,optimistic,Hortus Botanicus,63.25,0.013616
+priced,optimistic,Verzetsmuseum,55.85,0.012023
+priced,optimistic,House of Bols,55.45,0.011937
+priced,optimistic,Museum Van Loon,53.55,0.011528
+priced,optimistic,Houseboat Museum   Woonbootmuseum,46.4,0.009989
+priced,optimistic,Amsterdam Tulip Museum,43.0,0.009257
+priced,optimistic,Het Jonge Schaap Houtmolen,37.7,0.008116
+priced,optimistic,De Drie Fleschjes,37.65,0.008105
+priced,optimistic,Huis Marseille,37.45,0.008062
+priced,optimistic,Het Schip,35.4,0.007621
+priced,optimistic,Verwey Museum Haarlem,34.1,0.007341
+priced,optimistic,Our House,31.75,0.006835
+priced,optimistic,De Kat Verfmolen,31.05,0.006684
+priced,optimistic,"NEMO ""De Studio""",30.3,0.006523
+priced,optimistic,Amsterdam Circle Line,30.1,0.00648
+priced,optimistic,Amsterdam Boat Cruises,27.5,0.00592
+priced,optimistic,Rembrandts Amsterdam Experience,26.0,0.005597
+priced,optimistic,Oliemolen de Zoeker,25.1,0.005403
+priced,optimistic,De Zaansche Molen Molenmuseum,24.6,0.005296
+priced,optimistic,Wevershuis,23.55,0.00507
+priced,optimistic,Kuiperij Tiemstra,23.05,0.004962
+priced,optimistic,ARTIS Groote Museum,22.8,0.004908
+priced,optimistic,Amsterdam Museum aan de Amstel,21.25,0.004575
+priced,optimistic,Allard Pierson Museum,20.75,0.004467
+priced,optimistic,Fabrique des Lumieres,20.65,0.004445
+priced,optimistic,Zaans Museum,19.0,0.00409
+priced,optimistic,Wereldmuseum Tropenmuseum,18.35,0.00395
+priced,optimistic,Museum van het Nederlands Uurwerk,18.2,0.003918
+priced,optimistic,Vincent meets Rembrandt,16.9,0.003638
+priced,optimistic,Boom Chicago,16.7,0.003595
+priced,optimistic,De Bonte Hen Oliemolen,13.6,0.002928
+priced,optimistic,Embassy of the Free Mind,13.6,0.002928
+priced,optimistic,Fashion for Good,13.25,0.002852
+priced,optimistic,Pijpenkabinet,12.35,0.002659
+priced,optimistic,Straat Museum,11.7,0.002519
+priced,optimistic,Rondvaart Haarlem Smidtje,11.0,0.002368
+priced,optimistic,Rent  Event Volendam,10.55,0.002271
+priced,optimistic,Luther Museum,10.25,0.002207
+priced,optimistic,Outsider Art Museum,9.4,0.002024
+priced,optimistic,Architectuurcentrum Amsterdam,8.65,0.001862
+priced,optimistic,Volendams Museum,8.25,0.001776
+priced,optimistic,Frans Hals Museum,8.1,0.001744
+priced,optimistic,DIY Foodie Tour,4.8,0.001033
+priced,optimistic,Teylermuseum,4.45,0.000958
+priced,optimistic,Mokumboot,4.1,0.000883
+priced,optimistic,Geelvinck Pianola Museum,3.55,0.000764
+priced,optimistic,De Dageraad,3.45,0.000743
+priced,optimistic,Cultuurferry,3.0,0.000646
+priced,optimistic,Volendam Marken Express,2.9,0.000624
+priced,optimistic,Multatuli Museum,2.75,0.000592
+priced,optimistic,Yellowbike,1.05,0.000226
+priced,optimistic,A Bike,0.85,0.000183
+priced,optimistic,WIA Walking Tour,0.7,0.000151
+priced,optimistic,MacBike Waterlooplein,0.65,0.00014
+priced,optimistic,MacBike Vondelpark,0.6,0.000129
+priced,optimistic,MacBike Amsterdam CS,0.5,0.000108
+priced,optimistic,MacBike Oosterdok,0.2,4.3e-05
+priced,optimistic,Amsterbike,0.2,4.3e-05
+priced,optimistic,Yellowbike Noord Tour,0.15,3.2e-05
+priced,optimistic,Zaanferry,0.1,2.2e-05
+priced,optimistic,DIY Foodie Tour Jordaan,0.05,1.1e-05
+random,optimistic,Madame Tussauds Amsterdam,192.35,0.053828
+random,optimistic,Heineken Experience,152.8,0.04276
+random,optimistic,Body Worlds,141.9,0.03971
+random,optimistic,Rembrandt Huis,131.7,0.036855
+random,optimistic,The Amsterdam Dungeon,125.8,0.035204
+random,optimistic,Red Light Secrets,123.2,0.034476
+random,optimistic,Moco Museum,112.4,0.031454
+random,optimistic,Amsterdam Icebar Xtracold,111.7,0.031258
+random,optimistic,This is Holland,89.45,0.025032
+random,optimistic,Blue Boat Company,86.35,0.024164
+random,optimistic,De Nieuwe Kerk,81.4,0.022779
+random,optimistic,De Oude Kerk,81.2,0.022723
+random,optimistic,Onze lieve heer op solder,80.7,0.022583
+random,optimistic,Stromma,80.5,0.022527
+random,optimistic,Stedelijk Museum,78.1,0.021856
+random,optimistic,Rederij Lovers,76.75,0.021478
+random,optimistic,Foam Fotografiemuseum,75.55,0.021142
+random,optimistic,House of Bols,71.0,0.019869
+random,optimistic,NEMO Science Museum,68.1,0.019057
+random,optimistic,Joods Historisch Museum,67.35,0.018847
+random,optimistic,NXT Museum,63.5,0.01777
+random,optimistic,Het Scheepvaart museum,61.9,0.017322
+random,optimistic,Hortus Botanicus,61.3,0.017154
+random,optimistic,Eye Film Institute Netherlands,56.9,0.015923
+random,optimistic,Portugeese Synagoge,56.85,0.015909
+random,optimistic,Tony Chocolonely Super Store,56.15,0.015713
+random,optimistic,Rijksmuseum,53.7,0.015027
+random,optimistic,Museum Van Loon,51.2,0.014328
+random,optimistic,Huis Willet Holthuysen,50.5,0.014132
+random,optimistic,Amsterdam Museum aan de Amstel,49.0,0.013712
+random,optimistic,Micropia,47.45,0.013278
+random,optimistic,Grachtenmuseum,46.05,0.012887
+random,optimistic,Houseboat Museum   Woonbootmuseum,45.35,0.012691
+random,optimistic,Verzetsmuseum,45.25,0.012663
+random,optimistic,Amsterdam Tulip Museum,44.45,0.012439
+random,optimistic,Diamant Museum Amsterdam,44.2,0.012369
+random,optimistic,Amsterdam Circle Line,43.4,0.012145
+random,optimistic,Allard Pierson Museum,39.95,0.01118
+random,optimistic,Amsterdam Boat Cruises,39.15,0.010956
+random,optimistic,Artis Royal zoo,39.0,0.010914
+random,optimistic,Huis Marseille,38.35,0.010732
+random,optimistic,De Drie Fleschjes,35.35,0.009892
+random,optimistic,Our House,31.55,0.008829
+random,optimistic,Het Jonge Schaap Houtmolen,27.4,0.007668
+random,optimistic,De Kat Verfmolen,23.8,0.00666
+random,optimistic,De Zaansche Molen Molenmuseum,23.5,0.006576
+random,optimistic,Oliemolen de Zoeker,23.15,0.006478
+random,optimistic,ARTIS Groote Museum,22.8,0.00638
+random,optimistic,Kuiperij Tiemstra,22.35,0.006254
+random,optimistic,Wevershuis,21.9,0.006129
+random,optimistic,Museum van het Nederlands Uurwerk,20.7,0.005793
+random,optimistic,Verwey Museum Haarlem,20.35,0.005695
+random,optimistic,Zaans Museum,20.1,0.005625
+random,optimistic,De Bonte Hen Oliemolen,17.95,0.005023
+random,optimistic,Wereldmuseum Tropenmuseum,15.8,0.004421
+random,optimistic,Rembrandts Amsterdam Experience,15.5,0.004338
+random,optimistic,Rent  Event Volendam,15.0,0.004198
+random,optimistic,Fashion for Good,14.35,0.004016
+random,optimistic,Het Schip,12.5,0.003498
+random,optimistic,Embassy of the Free Mind,11.1,0.003106
+random,optimistic,"NEMO ""De Studio""",10.3,0.002882
+random,optimistic,Vincent meets Rembrandt,10.25,0.002868
+random,optimistic,Boom Chicago,8.85,0.002477
+random,optimistic,Frans Hals Museum,8.45,0.002365
+random,optimistic,Luther Museum,7.95,0.002225
+random,optimistic,Fabrique des Lumieres,7.65,0.002141
+random,optimistic,Outsider Art Museum,7.35,0.002057
+random,optimistic,Pijpenkabinet,7.2,0.002015
+random,optimistic,Volendams Museum,6.85,0.001917
+random,optimistic,Architectuurcentrum Amsterdam,4.9,0.001371
+random,optimistic,DIY Foodie Tour,4.5,0.001259
+random,optimistic,Rondvaart Haarlem Smidtje,3.95,0.001105
+random,optimistic,Teylermuseum,3.6,0.001007
+random,optimistic,MacBike Waterlooplein,2.9,0.000812
+random,optimistic,MacBike Vondelpark,2.6,0.000728
+random,optimistic,Straat Museum,2.35,0.000658
+random,optimistic,A Bike,2.15,0.000602
+random,optimistic,MacBike Amsterdam CS,2.05,0.000574
+random,optimistic,Yellowbike,2.0,0.00056
+random,optimistic,Volendam Marken Express,1.85,0.000518
+random,optimistic,Geelvinck Pianola Museum,1.6,0.000448
+random,optimistic,Mokumboot,1.55,0.000434
+random,optimistic,Multatuli Museum,1.4,0.000392
+random,optimistic,Cultuurferry,1.35,0.000378
+random,optimistic,De Dageraad,0.95,0.000266
+random,optimistic,MacBike Oosterdok,0.9,0.000252
+random,optimistic,Amsterbike,0.45,0.000126
+random,optimistic,WIA Walking Tour,0.3,8.4e-05
+random,optimistic,Yellowbike Noord Tour,0.15,4.2e-05
+random,optimistic,DIY Foodie Tour Jordaan,0.05,1.4e-05
