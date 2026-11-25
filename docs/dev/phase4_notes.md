@@ -148,3 +148,32 @@ the laptop was most likely asleep for most of it.) Baselines are unchanged: rand
 **Robustness step:** the first candidate, `lam = 32, eps = 0.5, theta = 0.5`, passed: validation
 NOR 13.3% (pessimistic) <= 21.0% (central) <= 29.5% (optimistic), at 5 seeds. These are the new
 defaults in `PriceParams`.
+
+### Confirmation on validation (20 seeds, all policies, all scenarios)
+
+Command: `uv run python -m tourist_flow.eval.run --policies organic,random,legacy,least_loaded,oracle,priced
+--scenario all --period validation --seeds 20 --out results/real/validation_priced_all`. The
+baselines reproduce the Phase 3 table exactly.
+
+| scenario | random | legacy | least_loaded | oracle | priced | priced minus legacy | priced harm / organic OV (floor venues) | priced top-3 share |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| pessimistic (5%) | 3.3 | 6.6 | 1.6 | 14.9 | **13.3** [12.2, 14.6] | +6.6 pp [+5.9, +7.5] | 3.7% (1.1) | 22% |
+| central (10%) | 6.6 | 12.2 | 3.0 | 26.0 | **21.1** [19.4, 23.2] | +8.9 pp [+7.8, +10.2] | 6.7% (2.0) | 20% |
+| optimistic (20%) | 13.6 | 21.3 | 5.4 | 40.9 | **29.6** [27.2, 32.4] | +8.3 pp [+6.7, +10.2] | 9.5% (2.8) | 17% |
+
+NOR in percent. NOR over venues above the capacity floor is within half a point of NOR for priced
+in every scenario (13.3, 21.4, 30.1), so the result is not driven by the floor venues. Harm is
+roughly twice that of random and legacy, and is reported, not hidden: priced removes much more
+overflow than it creates (relief about 28% of organic overflow, harm 6.7%, central).
+
+**Frozen for the test run (2026-11-25, before the test period was opened):** `PriceParams()`
+defaults, i.e. `lam = 32, eps = 0.5, theta = 0.5, a = 0.20, kappa = 0.5`, guard on, cheaper-only on,
+learnt compliance on, nowcast on; `k = 3`, walk 2 km, alpha tuned on validation (100), capacity floor
+10. The command is:
+
+```bash
+uv run python -m tourist_flow.eval.run --policies organic,random,legacy,least_loaded,oracle,priced \
+    --scenario all --period test --seeds 20 --confirm-test-run --out results/real/test_all
+```
+
+It is run once. Whatever it shows is the result; nothing is retuned after it.
