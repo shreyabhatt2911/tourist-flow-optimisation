@@ -35,8 +35,9 @@ from .replay import replay
 from .split import PERIODS
 
 SAMPLE_MIN_CAPACITY = 1.0  # the sample has about a tenth of the real scans per day
-HEADLINE = ["NOR", "NOR_minus_random", "relief_share", "harm_share_of_organic", "top3_receiver_share",
-            "effective_receivers", "accepted_redirects_per_shown_list", "utility_change_per_opportunity"]
+HEADLINE = ["NOR", "NOR_minus_random", "NOR_minus_legacy", "relief_share", "harm_share_of_organic", "top3_receiver_share",
+            "effective_receivers", "accepted_redirects_per_shown_list", "utility_change_per_opportunity",
+            "harm_floor_share_of_organic", "NOR_above_floor"]
 
 
 def _parser() -> argparse.ArgumentParser:

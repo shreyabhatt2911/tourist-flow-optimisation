@@ -45,7 +45,7 @@ class PriceParams:
 
     eps: float = 0.5
     """Temperature, in logit-utility units. ``eps = 1`` with ``lam = 0`` samples from organic choice."""
-    lam: float = 128.0
+    lam: float = 32.0
     """Steering strength: price per unit of load / capacity above ``theta``."""
     theta: float = 0.5
     """Prices start at this share of capacity."""

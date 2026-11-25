@@ -155,4 +155,5 @@ def table(records: list[dict], metrics: Sequence[str]) -> pd.DataFrame:
         return text
 
     frame = frame.assign(text=frame.apply(fmt, axis=1))
-    return frame.pivot_table(index=["scenario", "policy"], columns="metric", values="text", aggfunc="first", sort=False)[list(metrics)]
+    wide = frame.pivot_table(index=["scenario", "policy"], columns="metric", values="text", aggfunc="first", sort=False)
+    return wide[[m for m in metrics if m in wide.columns]]
