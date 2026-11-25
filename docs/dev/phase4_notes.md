@@ -177,3 +177,72 @@ uv run python -m tourist_flow.eval.run --policies organic,random,legacy,least_lo
 ```
 
 It is run once. Whatever it shows is the result; nothing is retuned after it.
+
+## 4.4 The test run (real data, 2024, run once on 2026-11-25)
+
+Command as frozen above; output in `results/real/test_all/`. 366 days, 313,038 opportunities, 20
+seeds, organic overflow 43,049 card-holder-hours, 96 of 108 venues at the capacity floor, alpha 100.
+NOR in percent with 95% day-bootstrap intervals (paired across policies).
+
+| scenario | random | legacy | least_loaded | oracle | **priced** | priced minus random | priced minus legacy |
+|---|---:|---:|---:|---:|---:|---|---|
+| pessimistic (5%) | 3.0 | 6.8 | 1.5 | 14.7 | **12.9** [12.1, 13.7] | +9.9 pp [+9.3, +10.5] | +6.0 pp [+5.5, +6.5] |
+| central (10%) | 6.2 | 12.6 | 2.8 | 25.6 | **20.3** [19.2, 21.4] | +14.1 pp [+13.3, +14.9] | +7.7 pp [+7.0, +8.5] |
+| optimistic (20%) | 13.3 | 21.4 | 5.5 | 40.8 | **27.5** [26.1, 29.0] | +14.2 pp [+13.2, +15.3] | +6.1 pp [+5.1, +7.1] |
+
+Central scenario, side by side:
+
+| metric | random | legacy | oracle | priced |
+|---|---:|---:|---:|---:|
+| relief / organic OV | 9.8% | 16.0% | 25.6% | 27.9% |
+| harm / organic OV | 3.6% | 3.4% | 0.0% | 7.6% |
+| of which at floor venues | 1.4% | 1.6% | 0.0% | 2.1% |
+| NOR over venues above the floor | 6.6% | 13.3% | 24.1% | 20.3% |
+| newly over-threshold venue-hours | 319 | 432 | 0 | 757 |
+| top-3 receiver share | 14% | 25% | 41% | 19.5% |
+| effective number of receivers | 36.5 | 21.0 | 12.3 | 26.2 |
+| shown lists that changed the next venue | 10.3% | 13.6% | 19.1% | 23.4% |
+| utility change per opportunity (model) | +0.01 | +0.15 | 0.00 | +0.30 |
+| extra distance per redirect, p90 | 0.8 km | 0.2 km | 0.9 km | 0.3 km |
+| share of the random-to-oracle gap closed | 0% | 33% | 100% | 73% |
+
+The validation figures carried over: central NOR 21.1% on validation, 20.3% on test; minus legacy
++8.9 against +7.7 pp.
+
+### Phase 4 acceptance
+
+| condition (plan, with the decisions of 2026-11-24) | result | |
+|---|---|---|
+| priced NOR > random, interval excludes zero (central, test) | +14.1 pp [+13.3, +14.9] | met |
+| priced NOR > legacy, interval excludes zero (central, test) | +7.7 pp [+7.0, +8.5] | met |
+| NOR does not fall with the follow rate (5 / 10 / 20%) | 12.9 / 20.3 / 27.5% | met |
+| top-3 receiver share against the 25% target (reported) | 19.5% central (17-21% across scenarios) | below target |
+| harm at floor venues (reported) | 2.1% of organic OV, central | reported |
+
+**What has to be said with it.**
+
+1. **Priced creates more new crowding than either baseline.** Harm is 7.6% of organic overflow
+   against 3.4-3.6%, and 757 venue-hours cross the threshold that did not before, against 432 for
+   legacy. It removes far more than it creates (relief 27.9%), so the net is clearly better, but a
+   partner venue could see new busy hours. The temperature is the dial: on validation, `eps = 2`
+   brought harm down to random's level at a NOR of 15%.
+2. **Legacy herds more on the test year than on validation** (top-3 share 25% against 19%); priced
+   stays at 19.5%.
+3. **Every figure depends on the response model.** The follow rates are assumptions, the salience
+   model makes attractive venues easier to accept (priced's lists are accepted in 23% of cases at a
+   calibrated 10% follow rate for random lists, because it lists venues the choice model likes), and
+   only the next visit is moved. The utility change is a model quantity, not a welfare measure.
+4. **Card-holder occupancy relative to each venue's own busy level**, not headcounts.
+5. Three design changes were made on validation and are beyond the plan's text: the same-day
+   nowcast, learnt compliance and the cheaper-only rule. The grid was extended and the pick rule got
+   a robustness step. All of these were recorded and committed before the test period was opened.
+
+## 4.5 Dashboard
+
+`recommend(..., method="priced", fitted=...)` returns the top `k` by `(u - a * price) / eps` with
+`utility`, `crowding_price`, `load_ratio` and `sampling_prob` columns. It uses the weekday-month
+forecast only, because the dashboard has no live scans. The default of `recommend` stays `"legacy"`,
+so the replay's legacy policy is unchanged. The dashboard fits the model once per server process
+(`_load_fitted`, floor 1 on the sample and 10 on the real data), defaults to "Priced", shows the four
+numbers per suggestion, and says that live users would get random draws from the probabilities.
+Tests: `tests/test_recommend.py` and `tests/test_app_smoke.py`.
