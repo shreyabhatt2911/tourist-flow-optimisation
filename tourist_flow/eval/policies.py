@@ -152,7 +152,7 @@ class Oracle(Policy):
 
 
 class Priced(Policy):
-    """The capacity-priced allocation (``docs/PLAN.md`` task 4.1), one projection per seed.
+    """The capacity-priced allocation (task 4.1, ``docs/dev/phase4_notes.md``), one projection per seed.
 
     It sees only the past: hours before the origin scan's hour hold actual arrivals (including the
     moves it caused), later hours the weekday-month forecast plus the expected load of its own lists.

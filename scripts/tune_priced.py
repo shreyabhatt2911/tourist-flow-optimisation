@@ -8,7 +8,7 @@ comparisons are paired. Writes ``grid.csv`` (one row per grid point, with 95% da
 intervals), ``frontier.html`` (NOR against utility change and against top-3 receiver share) and
 ``choice.json`` (the point picked by the rule below).
 
-Pick rule, fixed before the sweep (``docs/PLAN.md`` 4.3): the highest NOR among points whose utility
+Pick rule, fixed before the sweep (task 4.3, ``docs/dev/phase4_notes.md``): the highest NOR among points whose utility
 change per opportunity is at least ``min(0, 0.5 * random's)``. The top-3 receiver share is reported
 as a trade-off, not used as a filter (decision of 2026-11-24). Robustness step (added
 2026-11-25, before the second sweep): candidates are taken in order of central NOR, and the first
