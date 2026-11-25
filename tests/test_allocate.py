@@ -186,7 +186,8 @@ def test_nor_does_not_fall_as_the_follow_rate_rises_when_the_projection_is_right
 
     It is tested with an exact forecast, because on the synthetic sample crowding is close to
     unpredictable noise; the property on the real data is a result, reported in Phase 4.4. Tolerance:
-    one percentage point, for 3 seeds and 40 days.
+    one percentage point, for 3 seeds and 40 days. The parameters are fixed here (the plan's starting
+    values with ``lam = 8``) so the test does not move with the tuned defaults.
     """
 
     class ExactForecast(Priced):
@@ -201,9 +202,18 @@ def test_nor_does_not_fall_as_the_follow_rate_rises_when_the_projection_is_right
     nors = []
     for rate in (0.05, 0.10, 0.20, 0.50):
         delta = calibrate_delta(rate, u, validation.support[rows], lists)
-        result = replay(test_opps, fitted, [Organic(), ExactForecast(PriceParams(lam=8.0, nowcast=False))], delta, SEEDS,
+        result = replay(test_opps, fitted, [Organic(), ExactForecast(PriceParams(lam=8.0, eps=1.0, theta=0.9, nowcast=False))], delta, SEEDS,
                         days=summer_days)
         rows_p = result.by_day[result.by_day["policy"] == "priced"]
         nors.append(1 - rows_p["ov"].sum() / rows_p["ov_org"].sum())
     assert all(b >= a - 0.01 for a, b in zip(nors, nors[1:])), nors
     assert nors[-1] > nors[0]
+
+
+def test_only_venues_cheaper_than_the_organic_choice_are_offered():
+    from tourist_flow.allocate import cheaper_than_organic
+
+    price = np.array([[0.0, 2.0, 1.0, 5.0]])
+    p0 = np.array([0.1, 0.2, 0.3, 0.4])  # expected organic price 2.7
+    assert list(cheaper_than_organic(price, p0)[0]) == [True, True, True, False]
+    assert cheaper_than_organic(np.zeros((1, 4)), p0).all(), "no prices: everything may be offered"

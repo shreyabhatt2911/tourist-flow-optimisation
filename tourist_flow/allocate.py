@@ -36,19 +36,28 @@ SLOT_SHARES = np.array([1.0, 0.6, 0.36]) / 1.96
 
 @dataclass(frozen=True)
 class PriceParams:
-    """Settings of the priced allocation. Defaults from ``docs/PLAN.md`` task 4.1."""
+    """Settings of the priced allocation.
 
-    eps: float = 1.0
+    ``eps``, ``lam`` and ``theta`` were chosen by the Phase 4.3 sweep on the validation period
+    (``scripts/tune_priced.py``; the plan's starting values were 1.0, 2.0 and 0.9). ``a`` and
+    ``kappa`` are the plan's values.
+    """
+
+    eps: float = 0.5
     """Temperature, in logit-utility units. ``eps = 1`` with ``lam = 0`` samples from organic choice."""
-    lam: float = 2.0
+    lam: float = 128.0
     """Steering strength: price per unit of load / capacity above ``theta``."""
-    theta: float = 0.9
+    theta: float = 0.5
     """Prices start at this share of capacity."""
     a: float = 0.20
     """Planned compliance (the optimistic follow rate: underestimating it causes overshoot)."""
     kappa: float = 0.5
     """Share of a below-threshold venue-hour's headroom that planned redirects may fill."""
     guard: bool = True
+    only_if_cheaper: bool = True
+    """Offer a venue only if its price is at most the expected price of where the user would go anyway
+    (``sum p0 * price``): redirecting there does not raise the expected crowding cost. Lists can then be
+    shorter than ``k``, or empty. Not in the plan's text; see ``docs/dev/phase4_notes.md``."""
     learn_compliance: bool = True
     """Plan with the 80th percentile of a Beta posterior of compliance learnt from earlier days, with
     ``a`` as prior mean (:class:`ComplianceEstimate`; research note section 1.5, item 4)."""
@@ -155,6 +164,12 @@ def sampling_probabilities(score: np.ndarray) -> np.ndarray:
     e = np.where(finite, np.exp(np.where(finite, score, 0.0) - top), 0.0)
     total = e.sum(axis=-1, keepdims=True)
     return np.divide(e, total, out=np.zeros_like(e), where=total > 0)
+
+
+def cheaper_than_organic(price: np.ndarray, p0: np.ndarray, tol: float = 1e-12) -> np.ndarray:
+    """``price[..., j] <= sum_j p0[j] * price[..., j]``: moving the visitor to ``j`` does not add expected cost."""
+    expected = (price * p0).sum(axis=-1, keepdims=True)
+    return price <= expected + tol
 
 
 def gumbel_top_k(score: np.ndarray, k: int, gumbel: np.ndarray) -> np.ndarray:

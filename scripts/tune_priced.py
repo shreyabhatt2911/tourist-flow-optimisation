@@ -10,8 +10,10 @@ intervals), ``frontier.html`` (NOR against utility change and against top-3 rece
 
 Pick rule, fixed before the sweep (``docs/PLAN.md`` 4.3): the highest NOR among points whose utility
 change per opportunity is at least ``min(0, 0.5 * random's)``. The top-3 receiver share is reported
-as a trade-off, not used as a filter (decision of 2026-11-24). This script cannot run on the
-test period.
+as a trade-off, not used as a filter (decision of 2026-11-24). Robustness step (added
+2026-11-25, before the second sweep): candidates are taken in order of central NOR, and the first
+whose validation NOR does not fall from the pessimistic to the central to the optimistic scenario is
+chosen. This script cannot run on the test period.
 """
 
 from __future__ import annotations
@@ -52,13 +54,22 @@ def grid_name(lam: float, eps: float, theta: float) -> str:
     return f"priced_l{lam:g}_e{eps:g}_t{theta:g}"
 
 
-def pick(grid: pd.DataFrame, random_utility: float) -> pd.Series:
-    """The pick rule of the module docstring."""
+MAX_ROBUSTNESS_CANDIDATES = 10
+
+
+def candidates(grid: pd.DataFrame, random_utility: float) -> pd.DataFrame:
+    """Grid points that meet the utility rule, best central NOR first."""
     floor = min(0.0, 0.5 * random_utility)
     allowed = grid[grid["utility_change_per_opportunity"] >= floor]
     if allowed.empty:
         raise SystemExit("no grid point meets the utility rule; stop and review the design")
-    return allowed.sort_values(["NOR", "lam"], ascending=[False, True], kind="stable").iloc[0]
+    return allowed.sort_values(["NOR", "lam"], ascending=[False, True], kind="stable")
+
+
+def scenario_nor(opps, fitted, params: PriceParams, delta: float, seeds: int, days) -> float:
+    result = replay(opps, fitted, [make_policy("organic"), Priced(params)], delta, range(seeds), days=days)
+    rows = result.by_day[result.by_day["policy"] == "priced"]
+    return float(1 - rows["ov"].sum() / rows["ov_org"].sum())
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -82,7 +93,8 @@ def main(argv: list[str] | None = None) -> int:
     opps = build_opportunities(visits, "validation", fitted.space, config.DISTANCE_CAPS_KM["walk"])
     alpha, _ = tune_alpha(fitted.choice, opps)
     fitted = dataclasses.replace(fitted, choice=fitted.choice.with_alpha(alpha))
-    delta = calibrate_scenarios(fitted.choice, opps)["central"]
+    deltas = calibrate_scenarios(fitted.choice, opps)
+    delta = deltas["central"]
     days = [d for d in range(len(opps.days)) if opps.arrivals[d].any()]
     if args.max_days:
         days = days[: args.max_days]
@@ -115,7 +127,22 @@ def main(argv: list[str] | None = None) -> int:
     grid = pd.DataFrame([{"policy": grid_name(*pt), "lam": pt[0], "eps": pt[1], "theta": pt[2], **row(grid_name(*pt))}
                          for pt in points])
     random_utility = float(baselines.set_index("policy").at["random", "utility_change_per_opportunity"])
-    chosen = pick(grid, random_utility)
+    robustness = []
+    chosen = None
+    for _, cand in candidates(grid, random_utility).head(MAX_ROBUSTNESS_CANDIDATES).iterrows():
+        params = PriceParams(lam=cand["lam"], eps=cand["eps"], theta=cand["theta"])
+        pess = scenario_nor(opps, fitted, params, deltas["pessimistic"], args.seeds, days)
+        opt = scenario_nor(opps, fitted, params, deltas["optimistic"], args.seeds, days)
+        ok = pess <= cand["NOR"] <= opt
+        robustness.append({"lam": cand["lam"], "eps": cand["eps"], "theta": cand["theta"], "NOR_pessimistic": pess,
+                           "NOR_central": cand["NOR"], "NOR_optimistic": opt, "passes": bool(ok)})
+        print(f"robustness lam={cand['lam']:g} eps={cand['eps']:g} theta={cand['theta']:g}: "
+              f"{pess:.4f} / {cand['NOR']:.4f} / {opt:.4f} -> {'pass' if ok else 'fail'}", flush=True)
+        if ok:
+            chosen = cand
+            break
+    if chosen is None:
+        raise SystemExit("no candidate passes the robustness step; stop and review the design")
 
     out.mkdir(parents=True, exist_ok=True)
     pd.concat([baselines, grid], ignore_index=True).round(6).to_csv(out / "grid.csv", index=False)
@@ -124,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
         "min_capacity": min_capacity, "alpha": alpha, "salience_delta": delta,
         "rule": "highest NOR with utility change per opportunity >= min(0, 0.5 * random's)",
         "random_utility_change": random_utility, "utility_floor": min(0.0, 0.5 * random_utility),
+        "robustness_rule": "first candidate (by central NOR) with NOR pessimistic <= central <= optimistic",
+        "robustness": robustness,
         "chosen": {"lam": float(chosen["lam"]), "eps": float(chosen["eps"]), "theta": float(chosen["theta"])},
         "chosen_metrics": {m: (None if pd.isna(chosen[m]) else float(chosen[m])) for m in METRICS},
         "grid": {"lam": [p[0] for p in points], "eps": [p[1] for p in points], "theta": [p[2] for p in points]},

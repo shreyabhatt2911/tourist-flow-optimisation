@@ -17,7 +17,15 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..allocate import ComplianceEstimate, DayProjection, PriceParams, gumbel_noise, gumbel_top_k, scores
+from ..allocate import (
+    ComplianceEstimate,
+    DayProjection,
+    PriceParams,
+    cheaper_than_organic,
+    gumbel_noise,
+    gumbel_top_k,
+    scores,
+)
 from ..recommend import Counters, record_recommendation
 from ..recommend import recommend as legacy_recommend
 from .replay import POLICY_STREAM, DayContext, DayState, Policy, apply_move
@@ -181,8 +189,11 @@ class Priced(Policy):
         proj = self.projection
         proj.observe_hours(int(day.now_hour[i]), state.arrivals)
         hour = int(day.hour[i])
+        price = proj.price(hour)
         mask = feasible[None, :] & proj.allowed(hour, day.k)
-        score = scores(day.u[i][None, :], proj.price(hour), mask, self.params, proj.a)
+        if self.params.only_if_cheaper:
+            mask &= cheaper_than_organic(price, day.p0[i][None, :])
+        score = scores(day.u[i][None, :], price, mask, self.params, proj.a)
         lists = gumbel_top_k(score, day.k, self.noise[:, i])
         proj.commit(lists, day.p0[i], hour)
         self.last_shown = (lists >= 0).any(axis=1)

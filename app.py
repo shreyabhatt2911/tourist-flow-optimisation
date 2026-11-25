@@ -741,7 +741,7 @@ method_label = st.sidebar.radio(
     index=0,
     key="rec_method",
     help="**Priced**: ranks venues by how likely visitors are to go there minus a crowding price "
-         "that rises once a venue-hour is forecast to pass 70-90% of its usual busy level. "
+         "that rises once a venue-hour is forecast to pass half of its usual busy level. "
          "**Legacy**: the original weighted score; the sliders below only affect this method.",
 )
 rec_method = "priced" if method_label.startswith("Priced") else "legacy"
